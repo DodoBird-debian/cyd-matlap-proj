@@ -29,15 +29,17 @@ try:
  cmd('INVERT OFF','DEVICE SAVED');assert device()['inversion']=='0'
  cmd('INVERT ON','DEVICE SAVED');cmd('THEME LIGHT','DEVICE SAVED');assert device()['theme']=='light'
  cmd('THEME DARK','DEVICE SAVED')
- cmd('CAL RESET','DEVICE SAVED');cmd('ROTATE 3','DEVICE SAVED')
+ cmd('AUTOBRIGHT OFF','DEVICE SAVED');cmd('CAL RESET','DEVICE SAVED');cmd('ROTATE 3','DEVICE SAVED')
  assert 'e8' in cmd('LCDID','LCD D3=')
  assert 'MAPPED 319 239' in cmd('MAPTOUCH 200 200','MAPPED')
  cmd('ROTATE 1','DEVICE SAVED');assert '28' in cmd('LCDID','LCD D3=')
  assert 'MAPPED 0 0' in cmd('MAPTOUCH 200 200','MAPPED')
  cmd('ROTATE 180','DEVICE SAVED');assert device()['rotation']=='3'
- for c in ['CAL 200 200 200 3800 0 1','CAL 200 3800 200 3800 7 1','ROTATE 2','RGB 12 16 17 0','RGB 4 4 17 0','RGB 4 -1 17 0','LDR 27 300 3500','AUTOBRIGHT ON','BRIGHTNESS 0']:
+ for c in ['CAL 200 200 200 3800 0 1','CAL 200 3800 200 3800 7 1','ROTATE 2','RGB 12 16 17 0','RGB 4 4 17 0','RGB 4 -1 17 0','LDR 27 300 3500','BRIGHTNESS 0']:
   assert 'ERROR' in cmd(c,'ERROR'),c
  d=device();assert d['rotation']=='3' and d['led_enabled']=='0' and d['auto']=='0'
+ cmd('AUTOBRIGHT ON','DEVICE SAVED');assert device()['auto_active']=='0'
+ cmd('AUTOBRIGHT OFF','DEVICE SAVED')
  cmd('BRIGHTNESS 64','DEVICE SAVED');d=device();assert d['duty']=='64' and d['pwm']=='64',d
  cmd('BRIGHTNESS 255','DEVICE SAVED');assert device()['pwm']=='256' # ESP32 LEDC represents 100% duty as 2**8.
  cmd('BRIGHTNESS 180','DEVICE SAVED')

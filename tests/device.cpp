@@ -86,9 +86,18 @@ int main() {
   assert(b.valid());
   assert(b.target(0) == 255 && b.target(4095) == 40);
   b.ldrPin = -1;
-  assert(!b.valid());
+  assert(b.valid() && b.target(0) == 180);  // Auto request is safe while waiting for a pin.
   b.automatic = false;
   assert(b.valid() && b.target(0) == 180);
+  Brightness inverse{34, 4095, 0, true, 180, 40, 255};
+  assert(inverse.valid() && inverse.target(0) == 255 && inverse.target(4095) == 40);
+  for (int adc = 1; adc <= 4095; ++adc) assert(inverse.target(adc) <= inverse.target(adc - 1));
+  Settings pending;
+  pending.brightness.automatic = true;
+  auto pendingBlob = StoredSettings::encode(pending, 321);
+  Settings restored;
+  assert(pendingBlob.decode(321, restored) && restored.brightness.automatic &&
+         restored.brightness.ldrPin == -1);
   auto error = phaseColor(Phase::Error, 4000);
   assert(error.red && !error.green && !error.blue);
   assert(phaseColor(Phase::Running, 0).blue && !phaseColor(Phase::Running, 400).blue);

@@ -147,8 +147,25 @@ void loadDeviceSettings() {
   device::StoredSettings blob;
   if (prefs.isKey("device") && prefs.getBytesLength("device") == sizeof blob) {
     prefs.getBytes("device", &blob, sizeof blob);
-    if (!blob.decode(config::profile(), deviceSettings))
-      Serial.println("Ignoring invalid/outdated device settings; using static profile");
+    device::Settings saved;
+    uint32_t previousProfile = uint32_t(blob.words[2]);
+    if (blob.decode(previousProfile, saved)) {
+      bool legacy = previousProfile == config::legacyProfile();
+      if (previousProfile != config::profile() && !legacy)
+        saved.calibration = config::TouchCalibration;
+      if (legacy && saved.brightness.ldrPin < 0 && saved.brightness.darkAdc == 300 &&
+          saved.brightness.brightAdc == 3500) {
+        saved.brightness.darkAdc = 4095;
+        saved.brightness.brightAdc = 0;
+      }
+      deviceSettings = saved;
+      if (previousProfile != config::profile()) {
+        auto upgraded = device::StoredSettings::encode(deviceSettings, config::profile());
+        if (prefs.putBytes("device", &upgraded, sizeof upgraded) != sizeof upgraded)
+          Serial.println("Device settings migration will retry next boot");
+      }
+    } else
+      Serial.println("Ignoring corrupt device settings; using static defaults");
   } else if (!prefs.isKey("device") && prefs.isKey("x0")) {
     device::Calibration legacy{prefs.getInt("x0", 200),
                                prefs.getInt("x1", 3800),
@@ -171,12 +188,13 @@ void printDeviceSettings() {
   Serial.printf(
       "DEVICE rotation=%d touch_rotation=%d cal=%d,%d,%d,%d swap=%d reference=%d phase=%s "
       "rgb=%d,%d,%d active_low=%d led_enabled=%d ldr=%d dark=%d bright=%d auto=%d duty=%d adc=%d "
-      "pwm=%u inversion=%d theme=%s\n",
+      "pwm=%u inversion=%d theme=%s auto_active=%d ldr_mode=%s\n",
       deviceSettings.screenRotation, config::TouchRotation, c.x0, c.x1, c.y0, c.y1, c.swapAxes,
       c.referenceRotation, device::phaseName(phase), r.red, r.green, r.blue, r.activeLow,
       device::rgbEnabled(r), b.ldrPin, b.darkAdc, b.brightAdc, b.automatic, brightnessDuty,
       filteredAdc, ledcRead(0), deviceSettings.inverted,
-      deviceSettings.lightTheme ? "light" : "dark");
+      deviceSettings.lightTheme ? "light" : "dark", b.automatic && b.ldrPin >= 0,
+      b.darkAdc > b.brightAdc ? "inverse" : "normal");
 }
 void splashWait() {
   uint32_t start = millis();
@@ -566,8 +584,10 @@ void draw() {
            deviceSettings.inverted ? "Screen inversion: ON" : "Screen inversion: OFF");
     button(10, 140, 300, 25,
            deviceSettings.lightTheme ? "Screen colours: LIGHT" : "Screen colours: DARK");
-    button(10, 168, 300, 25,
-           deviceSettings.brightness.automatic ? "Auto brightness: ON" : "Auto brightness: OFF");
+    const auto& light = deviceSettings.brightness;
+    button(10, 168, 145, 25,
+           light.automatic ? (light.ldrPin < 0 ? "Auto: WAIT PIN" : "Auto: ON") : "Auto: OFF");
+    button(165, 168, 145, 25, light.darkAdc > light.brightAdc ? "LDR: INVERSE" : "LDR: NORMAL");
     button(10, 196, 145, 22, "Brightness -");
     button(165, 196, 145, 22, "Brightness +");
     text(5, 225, status.substr(0, 51), ACCENT);
@@ -844,12 +864,12 @@ void tap(int x, int y) {
       next.lightTheme = !next.lightTheme;
       saveDeviceSettings(next);
     } else if (y >= 168 && y < 193) {
-      if (next.brightness.ldrPin < 0)
-        status = "Configure an LDR input first";
-      else {
+      if (x < 160)
         next.brightness.automatic = !next.brightness.automatic;
-        saveDeviceSettings(next);
-      }
+      else
+        std::swap(next.brightness.darkAdc, next.brightness.brightAdc);
+      if (saveDeviceSettings(next) && next.brightness.automatic && next.brightness.ldrPin < 0)
+        status = "Auto saved; waiting for LDR pin";
     } else if (y >= 196 && y < 218) {
       next.brightness.automatic = false;
       next.brightness.manualDuty = std::clamp(next.brightness.manualDuty + (x < 160 ? -20 : 20),
@@ -1091,7 +1111,7 @@ void command(const std::string& s) {
     return;
   }
   if (cmd == "ROTATE" || cmd == "CAL" || cmd == "RGB" || cmd == "LDR" || cmd == "BRIGHTNESS" ||
-      cmd == "AUTOBRIGHT" || cmd == "INVERT" || cmd == "THEME") {
+      cmd == "AUTOBRIGHT" || cmd == "INVERT" || cmd == "THEME" || cmd == "LDRMODE") {
     auto next = deviceSettings;
     std::istringstream in(arg);
     std::string extra;
@@ -1127,12 +1147,23 @@ void command(const std::string& s) {
       }
     } else if (cmd == "LDR") {
       int pin, dark, bright;
-      if ((in >> pin >> dark >> bright) && !(in >> extra)) {
-        next.brightness.ldrPin = pin;
-        next.brightness.darkAdc = dark;
-        next.brightness.brightAdc = bright;
-        if (pin == -1)
-          next.brightness.automatic = false;
+      if (in >> pin) {
+        in >> std::ws;
+        if (in.eof()) {
+          next.brightness.ldrPin = pin;
+          valid = true;
+        } else if ((in >> dark >> bright) && !(in >> extra)) {
+          next.brightness.ldrPin = pin;
+          next.brightness.darkAdc = dark;
+          next.brightness.brightAdc = bright;
+          valid = true;
+        }
+      }
+    } else if (cmd == "LDRMODE") {
+      if (arg == "INVERSE" || arg == "NORMAL") {
+        bool inverse = arg == "INVERSE";
+        if ((next.brightness.darkAdc > next.brightness.brightAdc) != inverse)
+          std::swap(next.brightness.darkAdc, next.brightness.brightAdc);
         valid = true;
       }
     } else if (cmd == "BRIGHTNESS") {
@@ -1192,7 +1223,8 @@ void command(const std::string& s) {
         "LOAD name | SAVE name | REMOVE name | PUT name ... .END | BEGIN ... .END | RUN | LIST | "
         "TEST | STATUS | "
         "SCREEN | TAP x y | DEVICE | ROTATE 180/1/3 | CAL RESET/x0 x1 y0 y1 swap ref | RGB r g b "
-        "activeLow | LDR pin dark bright | BRIGHTNESS duty | AUTOBRIGHT ON/OFF | INVERT ON/OFF | "
+        "activeLow | LDR pin [dark bright] | LDRMODE INVERSE/NORMAL | BRIGHTNESS duty | AUTOBRIGHT "
+        "ON/OFF | INVERT ON/OFF | "
         "THEME DARK/LIGHT | STOP | MATLAB "
         "expression");
   } else if (cmd == "STATUS") {

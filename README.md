@@ -38,7 +38,8 @@ Commands are uppercase and line oriented. Script filenames are case sensitive; `
 | `CAL x0 x1 y0 y1 swap ref` | Set validated raw endpoints, axis swap and reference screen rotation |
 | `BRIGHTNESS 40..255` | Set manual backlight duty and disable automatic brightness |
 | `RGB r g b activeLow` | Configure three free output GPIOs; all `-1` disables RGB |
-| `LDR pin dark bright` | Configure an ADC1 input and measured dark/bright endpoints |
+| `LDR pin [dark bright]` | Set an ADC1 input; optional measured endpoints override the range |
+| `LDRMODE INVERSE/NORMAL` | Select voltage-to-brightness direction and save it |
 | `AUTOBRIGHT ON/OFF` | Enable/disable filtered LDR brightness when an input is configured |
 | `EDITOR` | Return to the editor |
 | any MATLAB expression | Execute in the current interpreter workspace |
@@ -77,14 +78,14 @@ LightTheme = false;
 TouchRotation = 1; // XPT2046 sampling rotation, independent of TFT rotation
 TouchCalibration{200, 3800, 200, 3800, false, 1};
 StatusRgb{-1, -1, -1, false};
-Backlight{-1, 300, 3500, false, 180, 40, 255};
+Backlight{-1, 4095, 0, false, 180, 40, 255};
 ```
 
-Calibration fields are `x0, x1, y0, y1, swapAxes, referenceRotation`. Endpoints may be reversed; the reference says which screen orientation those endpoints were measured against. Switching the screen between 1 and 3 rotates both display and touch coordinates together. Changing the static profile invalidates older saved device settings, preventing stale NVS calibration from overriding an edited profile. Interactive calibration and runtime settings are stored together in a versioned, checksummed NVS blob. Invalid settings fall back to the static profile.
+Calibration fields are `x0, x1, y0, y1, swapAxes, referenceRotation`. Endpoints may be reversed; the reference says which screen orientation those endpoints were measured against. Switching the screen between 1 and 3 rotates both display and touch coordinates together. Saved settings survive reboots and firmware updates. Static fields are first-boot defaults; editing the static touch calibration or sampling rotation resets only calibration, while preserving colour, orientation, brightness and GPIO preferences. Older settings are migrated without discarding display preferences. Interactive calibration and runtime settings are stored together in a versioned, checksummed NVS blob. Invalid settings fall back to the static profile.
 
 **Display inversion and theme are separate controls.** Inversion defaults to ON for the reported white-background/magenta-text panel behavior. Theme defaults to DARK. Both can be changed from the device settings menu or over Serial, and persist across reboot.
 
-RGB output and LDR sampling are **disabled until their pins are supplied**. RGB configuration is R/G/B GPIO order plus an active-low/common-anode flag. GPIO validation rejects flash, display/touch, UART, SD, input-only, duplicate and conflicting assignments. LDR inputs use ADC1 (32, 34, 35 or 39), with a divider output within 0–3.3 V. Dark/bright ADC endpoints can be reversed for the opposite divider orientation. Automatic brightness uses smoothing and hysteresis, and never intentionally turns the backlight off. Manual brightness overrides automatic mode. LEDC raw readback uses 256 for 100% duty even though the user setting is 255.
+RGB output and LDR sampling are **disabled until their pins are supplied**. RGB configuration is R/G/B GPIO order plus an active-low/common-anode flag. GPIO validation rejects flash, display/touch, UART, SD, input-only, duplicate and conflicting assignments. LDR inputs use ADC1 (32, 34, 35 or 39), with a divider output within 0–3.3 V. The default uses the complete nominal 0–3.3 V / 0–4095 ADC range in **inverse** mode: 0 V requests maximum brightness and 3.3 V requests minimum brightness. The adjacent **LDR: INVERSE/NORMAL** button or `LDRMODE` command reverses it. Measured dark/bright ADC endpoints can also be supplied. Automatic brightness uses smoothing and hysteresis, and never intentionally turns the backlight off. Its ON/OFF choice persists even before a pin is assigned: **Auto: WAIT PIN** keeps manual brightness and performs no ADC sampling until a valid pin is configured. Manual brightness overrides automatic mode. LEDC raw readback uses 256 for 100% duty even though the user setting is 255.
 
 | Phase | RGB status colour |
 | --- | --- |
@@ -170,6 +171,6 @@ Compiled application and merged flash images are in `output/firmware/`; address 
 
 Native tests use AddressSanitizer, UndefinedBehaviorSanitizer and float-cast-overflow checks, numerical residual checks, symbolic examples, user functions, control flow, resource-limit/error recovery checks, and 3000 malformed scripts. Hardware verification installs and reads back the `.m` files, executes every lab from LittleFS, repeats the ROM suite, exercises keyboard/menu dispatch, saving/loading, input, cancellation, and recovery from errors. **The hardware verifier overwrites the named bundled lab files and creates test scripts.** Close serial monitors before running it.
 
-Device-specific edge cases are exercised by `tools/verify_device_review.py`; calibration/rotation, colour settings, startup timing, empty files, quick-save recovery, input hitboxes, oversized USB lines/uploads, and numeric conversion failures are checked on the ESP32.
+Device-specific edge cases are exercised by `tools/verify_device_review.py`; calibration/rotation, colour settings, startup timing, empty files, quick-save recovery, input hitboxes, oversized USB lines/uploads, and numeric conversion failures are checked on the ESP32. `tools/verify_settings_persistence.py` additionally tests preservation across a firmware upgrade and repeated real reboots, including pending-auto mode and inverse/normal direction.
 
 The [verification report](docs/verification/README.md) links the test output, firmware hashes, and LCD readbacks. LCD memory readback verifies rendered content; injected taps exercise firmware event routing. These do not substitute for physically pressing the resistive panel with a stylus.

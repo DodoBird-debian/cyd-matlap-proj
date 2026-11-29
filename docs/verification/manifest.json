@@ -1,30 +1,30 @@
 {
-  "verified_at": "2026-11-29T08:03:50.825606+03:00",
+  "verified_at": "2026-11-29T08:15:56.535395+03:00",
   "target": "ESP32-2432S024R profile; connected ESP32-D0WD-V3 revision 3.1, 4 MiB flash",
   "application": {
     "path": "output/firmware/minimat-cyd-2.4-app.bin",
-    "bytes": 795520,
-    "sha256": "98fc5819787c4cc0f78466ee3e71baae37336bb9732c06d3d13255a6fbcaa09e",
+    "bytes": 796320,
+    "sha256": "ab6b87427d6f42bea2f94a65e7c2e4209c0824dde0720ec9393acbc1c38bbdc3",
     "flash_address": "0x10000"
   },
   "merged_image": {
     "path": "output/firmware/minimat-cyd-2.4-full.bin",
-    "bytes": 861056,
-    "sha256": "3492f7024d29fa7b5c7f6900d7c5eee3ca46730b7f2e4ed6788664976ec5f6ad",
+    "bytes": 861856,
+    "sha256": "f14df38eb06872177b948cad6f7075b7a5e453165a62648ef9365a89cccaaba7",
     "flash_address": "0x0"
   },
   "source_sha256": {
     "platformio.ini": "be1a4777eb60f4a55265acfd2a50bb69050d1a8051ec16c864ec68e6b807bebb",
     "partitions.csv": "d7646ed2e14014c713ff841963924d0a368e4f6f767cf2c08afb353cdbc84ca0",
-    "src/main.cpp": "7b8446e711ff4184bd46fbfb302cc0bf2a5ad1f2ddc1f79a13792b53d280cd83",
+    "src/main.cpp": "a05e890bd3b131cb3278b38a7f532919bb46411aef0e767d1eb883fda8bd9640",
     "lib/MiniMat/MiniMat.cpp": "23d72a2e3e519cad1c17768d0ab33c834f4a58f218bf08327d3313b683154d02",
     "lib/MiniMat/Symbolic.cpp": "d6978b74d12d599a6896af3d7344d4159540377fb018d6f9a5289b9047b16061",
     "lib/MiniMat/MiniMat.h": "9425f0fc43b1fbb57b56d607d5912d85e59d5b387b40439ac0440afe6a83c4d2",
     "lib/MiniMat/Symbolic.h": "04d2fc732a111d49ff4b6bb7c7ac248f2a8523d4b2edad72fbec5ecff5981bd2",
-    "lib/DeviceSupport/DeviceSupport.h": "ca04199f7b9e15f9131a158ea04d69e592ded704ec820ad032425760dd93b3b7",
+    "lib/DeviceSupport/DeviceSupport.h": "10e23ef59d4fba9415ab4f5e7b08989d0e583205ded4343039a7a34e39763bda",
     "lib/DeviceSupport/PlotMath.h": "345ce808af2d90df5cb0d2624d14435490f07ca5e6857c6620166887fa7b8c0b",
     "include/BuiltinLabs.h": "5d53984e8feaea126b7564490cae8dad7275e79a3bddd9c2c59145fd55b952f9",
-    "include/DeviceConfig.h": "fd4d86a6abe94ee02689bd7a35463456f8a4a0faef143566a6eaac826525f462",
+    "include/DeviceConfig.h": "c513bf44ddb590fd9a93d6e302df442146ab90dfb290c69e017de55d1ea70f11",
     "data/lab01_matrices.m": "aaf4c041133c5f49d5f86b881cb0020a8da139cf8fcd14033d7b9ebcb54e8576",
     "data/lab02_statistics.m": "ab842f4614edcaa7c22d7127a0d3d99448a3288a3f3c7ff454201c325b504a1c",
     "data/lab03_plotting.m": "6249282b650d2813d6394c99d76e5bca5164f1659eaf954fa83a68949a86d70d",
@@ -61,8 +61,8 @@
   "physical_stylus_tested": false,
   "rgb_pins_pending": true,
   "ldr_pin_pending": true,
+  "settings_upgrade_and_reboot_tested": true,
   "default_rotation": 3,
   "default_inversion": true,
-  "boot_lab_provisioning_verified": true,
-  "left_ready_status": "READY heap=301792 min_heap=273196 stack=17936 file=lab03_plotting.m view=0 bytes=315 fs=1 scroll=0 dirty=0 input=0"
+  "boot_lab_provisioning_verified": true
 }

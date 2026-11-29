@@ -102,14 +102,13 @@ inline bool adcPin(int pin) {
   return pin == 32 || pin == 34 || pin == 35 || pin == 39;
 }
 struct Brightness {
-  int ldrPin = -1, darkAdc = 300, brightAdc = 3500;
+  int ldrPin = -1, darkAdc = 4095, brightAdc = 0;
   bool automatic = false;
   int manualDuty = 180, minDuty = 40, maxDuty = 255;
   bool valid() const {
     return (ldrPin == -1 || adcPin(ldrPin)) && darkAdc >= 0 && darkAdc <= 4095 && brightAdc >= 0 &&
            brightAdc <= 4095 && std::abs(brightAdc - darkAdc) >= 32 && minDuty >= 1 &&
-           maxDuty <= 255 && minDuty <= maxDuty && manualDuty >= minDuty && manualDuty <= maxDuty &&
-           (!automatic || ldrPin >= 0);
+           maxDuty <= 255 && minDuty <= maxDuty && manualDuty >= minDuty && manualDuty <= maxDuty;
   }
   int target(int adc) const {
     if (!automatic || ldrPin < 0)
