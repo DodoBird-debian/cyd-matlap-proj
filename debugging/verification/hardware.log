@@ -8,303 +8,342 @@ load:0x3fff0030,len:1184
 load:0x40078000,len:13232
 load:0x40080400,len:3028
 entry 0x400805e4
-E (175) esp_core_dump_flash: No core �f~�p partition found!
-E (175) esp_core_dump_flash: No core dump partition found!
+E (176) esp_core_dump_flash: No core �ff�partition found!
+E (176) esp_core_dump_flash: No core dump partition found!
 CYD HARDWARE DEBUG READY; HELP for commands.
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=1 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=1 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=5 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=5 heap=346672 floor=1 ceiling=0 atten=0 swap=1
+
+> ATTEN 2
+ATTEN OK
+DEBUG raw=0 mv=78 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=9 heap=346672 floor=1 ceiling=0 atten=2 swap=1
+
+> STATUS
+DEBUG raw=0 mv=78 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=12 heap=346672 floor=1 ceiling=0 atten=2 swap=1
+
+> ATTEN 6
+ATTEN OK
+DEBUG raw=0 mv=107 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=16 heap=346672 floor=1 ceiling=0 atten=6 swap=1
+
+> STATUS
+DEBUG raw=0 mv=107 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=19 heap=346672 floor=1 ceiling=0 atten=6 swap=1
+
+> ATTEN 11
+ATTEN OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=0 saved_high=618 mask=0 levels=1,1,1 samples=23 heap=346672 floor=1 ceiling=0 atten=11 swap=1
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=0 saved_high=618 mask=0 levels=1,1,1 samples=26 heap=346672 floor=1 ceiling=0 atten=11 swap=1
+
+> ATTEN 0
+ATTEN OK
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=30 heap=346672 floor=1 ceiling=0 atten=0 swap=1
+
+> STATUS
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=33 heap=346672 floor=1 ceiling=0 atten=0 swap=1
+
+> TAP 264 12
+TAP OK
+DEBUG raw=0 mv=78 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=37 heap=346672 floor=1 ceiling=0 atten=2 swap=1
+
+> STATUS
+DEBUG raw=0 mv=78 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=40 heap=346672 floor=1 ceiling=0 atten=2 swap=1
+
+> ATTEN 0
+ATTEN OK
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=44 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > LED 17 0
 LED OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=8 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=47 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > LED 4 0
 LED OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=11 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=51 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > LED 16 0
 LED OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=15 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=54 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=18 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=57 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > LED 17 1
 LED OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=1 levels=0,1,1 samples=21 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=1 levels=0,1,1 samples=60 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > LED 4 0
 LED OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=1 levels=0,1,1 samples=24 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=1 levels=0,1,1 samples=63 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > LED 16 0
 LED OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=1 levels=0,1,1 samples=28 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=1 levels=0,1,1 samples=67 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=1 levels=0,1,1 samples=31 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=1 levels=0,1,1 samples=70 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > LED 17 0
 LED OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=34 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=73 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > LED 4 1
 LED OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=2 levels=1,0,1 samples=38 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=2 levels=1,0,1 samples=76 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > LED 16 0
 LED OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=2 levels=1,0,1 samples=41 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=2 levels=1,0,1 samples=80 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=2 levels=1,0,1 samples=44 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=2 levels=1,0,1 samples=83 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > LED 17 1
 LED OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=3 levels=0,0,1 samples=48 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=3 levels=0,0,1 samples=86 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > LED 4 1
 LED OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=3 levels=0,0,1 samples=51 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=3 levels=0,0,1 samples=89 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > LED 16 0
 LED OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=3 levels=0,0,1 samples=55 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=3 levels=0,0,1 samples=92 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=3 levels=0,0,1 samples=58 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=3 levels=0,0,1 samples=95 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > LED 17 0
 LED OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=2 levels=1,0,1 samples=61 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=2 levels=1,0,1 samples=99 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > LED 4 0
 LED OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=65 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=102 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > LED 16 1
 LED OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=4 levels=1,1,0 samples=68 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=4 levels=1,1,0 samples=105 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=4 levels=1,1,0 samples=71 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=4 levels=1,1,0 samples=108 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > LED 17 1
 LED OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=5 levels=0,1,0 samples=74 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=5 levels=0,1,0 samples=112 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > LED 4 0
 LED OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=5 levels=0,1,0 samples=77 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=5 levels=0,1,0 samples=115 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > LED 16 1
 LED OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=5 levels=0,1,0 samples=80 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=5 levels=0,1,0 samples=118 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=5 levels=0,1,0 samples=83 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=5 levels=0,1,0 samples=121 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > LED 17 0
 LED OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=4 levels=1,1,0 samples=87 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=4 levels=1,1,0 samples=125 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > LED 4 1
 LED OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=6 levels=1,0,0 samples=90 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=6 levels=1,0,0 samples=128 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > LED 16 1
 LED OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=6 levels=1,0,0 samples=93 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=6 levels=1,0,0 samples=131 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=6 levels=1,0,0 samples=97 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=6 levels=1,0,0 samples=134 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > LED 17 1
 LED OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=7 levels=0,0,0 samples=100 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=7 levels=0,0,0 samples=138 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > LED 4 1
 LED OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=7 levels=0,0,0 samples=104 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=7 levels=0,0,0 samples=140 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > LED 16 1
 LED OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=7 levels=0,0,0 samples=107 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=7 levels=0,0,0 samples=143 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=7 levels=0,0,0 samples=110 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=7 levels=0,0,0 samples=146 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > OFF
 OFF OK
 
 > TAP 56 160
 TAP OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=1 levels=0,1,1 samples=117 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=1 levels=0,1,1 samples=152 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=1 levels=0,1,1 samples=120 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=1 levels=0,1,1 samples=155 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > TAP 160 160
 TAP OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=3 levels=0,0,1 samples=124 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=3 levels=0,0,1 samples=159 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=3 levels=0,0,1 samples=127 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=3 levels=0,0,1 samples=162 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > TAP 264 160
 TAP OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=7 levels=0,0,0 samples=131 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=7 levels=0,0,0 samples=165 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=7 levels=0,0,0 samples=134 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=7 levels=0,0,0 samples=168 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > TAP 264 211
 TAP OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=137 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=172 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=140 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=175 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > TAP 104 160
 TAP OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=143 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=178 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=147 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=181 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > TAP 56 211
 TAP OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=150 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=184 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=154 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=187 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=159 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=192 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=164 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=197 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=170 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=202 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=174 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=207 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=180 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=212 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=185 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=217 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=190 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=222 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=195 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=228 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=201 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=232 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=205 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=237 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > TAP 160 211
 TAP OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=209 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=241 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > LED 12 1
 ERROR use GPIO17, GPIO4 or GPIO16
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=216 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=247 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > LED 17 2
 ERROR invalid command; HELP lists commands
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=222 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=254 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > LED 17 1 junk
 ERROR invalid command; HELP lists commands
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=229 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=260 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > LED 99999999999999999999999 1
 ERROR invalid command; HELP lists commands
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=236 heap=347024 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=267 heap=346624 floor=1 ceiling=0 atten=0 swap=1
 
 > LED -1 1
 ERROR invalid command; HELP lists commands
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=243 heap=347024 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=273 heap=346624 floor=1 ceiling=0 atten=0 swap=1
 
 > CAL -1 2000
 ERROR invalid command; HELP lists commands
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=249 heap=347024 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=280 heap=346624 floor=1 ceiling=0 atten=0 swap=1
 
 > CAL 0 4096
 ERROR invalid command; HELP lists commands
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=256 heap=347024 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=286 heap=346624 floor=1 ceiling=0 atten=0 swap=1
 
 > CAL 4095 0
 CAL ERROR
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=263 heap=347024 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=292 heap=346624 floor=1 ceiling=0 atten=0 swap=1
 
 > CAL 0 31
 CAL ERROR
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=270 heap=347024 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=299 heap=346624 floor=1 ceiling=0 atten=0 swap=1
 
 > CAL 0 2000 junk
 ERROR invalid command; HELP lists commands
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=276 heap=347024 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=305 heap=346624 floor=1 ceiling=0 atten=0 swap=1
 
 > TAP 320 160
 ERROR invalid command; HELP lists commands
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=283 heap=347024 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=312 heap=346624 floor=1 ceiling=0 atten=0 swap=1
 
 > TAP 1 -1
 ERROR invalid command; HELP lists commands
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=290 heap=347024 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=318 heap=346624 floor=1 ceiling=0 atten=0 swap=1
 
 > XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 ERROR command too long
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=297 heap=346944 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=326 heap=346544 floor=1 ceiling=0 atten=0 swap=1
 
 > CAL 0 32
 CAL OK
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=0 saved_high=32 mask=0 levels=1,1,1 samples=303 heap=346944 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=0 saved_high=32 mask=0 levels=1,1,1 samples=332 heap=346544 floor=1 ceiling=0 atten=0 swap=1
 
 > CAL 123 2048
 CAL OK
 
 > LED 17 1
 LED OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=123 saved_high=2048 mask=1 levels=0,1,1 samples=309 heap=346944 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=123 saved_high=2048 mask=1 levels=0,1,1 samples=339 heap=346544 floor=1 ceiling=0 atten=0 swap=1
 
 ets Jul 29 2019 12:21:46
 
@@ -316,22 +355,22 @@ load:0x3fff0030,len:1184
 load:0x40078000,len:13232
 load:0x40080400,len:3028
 entry 0x400805e4
-E (175) esp_core_dump_flash: No core �f~�p partition found!
-E (175) esp_core_dump_flash: No core dump partition found!
+E (176) esp_core_dump_flash: No core �ff�partition found!
+E (176) esp_core_dump_flash: No core dump partition found!
 CYD HARDWARE DEBUG READY; HELP for commands.
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=123 saved_high=2048 mask=0 levels=1,1,1 samples=1 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=0 span=0 saved_low=123 saved_high=2048 mask=0 levels=1,1,1 samples=1 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=123 saved_high=2048 mask=0 levels=1,1,1 samples=5 heap=347072 floor=1 ceiling=0
+DEBUG raw=140 mv=109 min=0 max=140 span=140 saved_low=123 saved_high=2048 mask=0 levels=1,1,1 samples=5 heap=346672 floor=0 ceiling=0 atten=0 swap=1
 
 > TOUCH
-TOUCH raw_x=0 raw_y=0 pressure=0 irq=0
+TOUCH raw_x=0 raw_y=0 pressure=0 irq=1
 
 > STREAM ON
 STREAM OK
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=123 saved_high=2048 mask=0 levels=1,1,1 samples=11 heap=347072 floor=1 ceiling=0
+DEBUG raw=334 mv=155 min=0 max=334 span=334 saved_low=123 saved_high=2048 mask=0 levels=1,1,1 samples=11 heap=346672 floor=0 ceiling=0 atten=0 swap=1
 
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=123 saved_high=2048 mask=0 levels=1,1,1 samples=23 heap=347072 floor=1 ceiling=0
+DEBUG raw=348 mv=171 min=0 max=961 span=961 saved_low=123 saved_high=2048 mask=0 levels=1,1,1 samples=23 heap=346672 floor=0 ceiling=0 atten=0 swap=1
 
 > STREAM OFF
 STREAM OK
@@ -346,10 +385,10 @@ CLEAR OK
 RESET OK
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=45 heap=347072 floor=1 ceiling=0
+DEBUG raw=346 mv=160 min=199 max=804 span=605 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=45 heap=346672 floor=0 ceiling=0 atten=0 swap=1
 
 > STATUS
-DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=54 heap=347072 floor=1 ceiling=0
+DEBUG raw=0 mv=75 min=0 max=839 span=839 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=54 heap=346672 floor=1 ceiling=0 atten=0 swap=1
 
 HARDWARE DEBUG VERIFIED: eight LED latch patterns, three production button toggles, live ADC tracking, parser recovery, persisted range, all-off reset and LCD readback
 > STREAM OFF

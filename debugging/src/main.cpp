@@ -15,6 +15,8 @@ XPT2046_Touchscreen touch(33, 36);
 Preferences prefs;
 constexpr int LdrPin = 34;
 constexpr int LedPins[] = {17, 4, 16};
+constexpr const char* LedNames[] = {"GREEN", "RED", "BLUE"};
+int adcDb = 0;
 constexpr uint16_t Background = TFT_BLACK, Panel = 0x2104, Accent = TFT_GREEN;
 bool leds[3] = {}, pressed = false, streaming = false, prefsReady = false;
 bool overflow = false, capturing = false;
@@ -51,7 +53,8 @@ void button(int index, int y, int height, const String& first, const String& sec
 }
 void drawLeds() {
   for (int i = 0; i < 3; ++i)
-    button(i, 138, 47, "IO" + String(LedPins[i]), leds[i] ? "ON / LOW" : "OFF / HIGH", leds[i]);
+    button(i, 138, 47, LedNames[i], "IO" + String(LedPins[i]) + (leds[i] ? " ON/LOW" : " OFF/HIGH"),
+           leds[i]);
 }
 void drawMessage() {
   tft.fillRect(0, 231, 320, 9, Background);
@@ -82,7 +85,8 @@ void drawReadings() {
 }
 void draw() {
   tft.fillScreen(Background);
-  label(8, 5, "CYD PIN CALIBRATOR", 2, Accent);
+  label(8, 5, "LDR / LED TEST", 2, Accent);
+  label(226, 9, "ADC " + (adcDb == 2 ? String("2.5") : String(adcDb)) + " dB");
   drawReadings();
   drawLeds();
   button(0, 196, 30, "RESET MIN/MAX");
@@ -111,7 +115,7 @@ bool saveRange(int low, int high) {
     return false;
   }
   uint32_t packed = 0xCA000000u | uint32_t(high << 12) | uint32_t(low);
-  if (!prefsReady || prefs.putUInt("range", packed) != sizeof(packed)) {
+  if (!prefsReady || prefs.putUInt(("range" + String(adcDb)).c_str(), packed) != sizeof(packed)) {
     message = "Save failed. Range remains in RAM.";
     drawMessage();
     return false;
@@ -123,7 +127,34 @@ bool saveRange(int low, int high) {
   drawMessage();
   return true;
 }
+void sample();
+void setAdc(int db) {
+  adcDb = db;
+  analogSetPinAttenuation(LdrPin, db == 0   ? ADC_0db
+                                  : db == 2 ? ADC_2_5db
+                                  : db == 6 ? ADC_6db
+                                            : ADC_11db);
+  analogRead(LdrPin);  // Discard first conversion after changing attenuation.
+  uint32_t packed = prefsReady ? prefs.getUInt(("range" + String(adcDb)).c_str(), 0) : 0;
+  if (prefsReady && adcDb == 11 && !prefs.isKey("range11") && prefs.isKey("range"))
+    packed = prefs.getUInt("range", 0);
+  int lo = int(packed & 4095), hi = int((packed >> 12) & 4095);
+  savedLow = savedHigh = -1;
+  if ((packed >> 24) == 0xCA && validRange(lo, hi)) {
+    savedLow = lo;
+    savedHigh = hi;
+  }
+  minimum = 4095;
+  maximum = 0;
+  sample();
+  message = "ADC " + String(db) + " dB; fresh range for this mode.";
+  draw();
+}
 void tap(int x, int y) {
+  if (x >= 216 && y < 26) {
+    setAdc(adcDb == 0 ? 2 : adcDb == 2 ? 6 : adcDb == 6 ? 11 : 0);
+    return;
+  }
   if (x < 8 || x >= 312)
     return;
   int index = (x - 8) / 104;
@@ -160,11 +191,11 @@ void status() {
   unsigned outputs = REG_READ(GPIO_OUT_REG);
   Serial.printf(
       "DEBUG raw=%d mv=%d min=%d max=%d span=%d saved_low=%d saved_high=%d "
-      "mask=%d levels=%d,%d,%d samples=%u heap=%u floor=%d ceiling=%d\n",
+      "mask=%d levels=%d,%d,%d samples=%u heap=%u floor=%d ceiling=%d atten=%d swap=%d\n",
       raw, millivolts, minimum, maximum, maximum - minimum, savedLow, savedHigh,
       int(leds[0]) | (int(leds[1]) << 1) | (int(leds[2]) << 2), int((outputs >> 17) & 1),
       int((outputs >> 4) & 1), int((outputs >> 16) & 1), unsigned(samples), ESP.getFreeHeap(),
-      int(raw == 0), int(raw == 4095));
+      int(raw == 0), int(raw == 4095), adcDb, int(display.calibration.swapAxes));
 }
 void prepareTouch() {
   digitalWrite(TFT_CS, HIGH);
@@ -211,7 +242,11 @@ void command(String value) {
   int pin = 0, on = 0, x = 0, y = 0, low = 0, high = 0;
   if (value == "STATUS")
     status();
-  else if (value == "RESET") {
+  else if (value == "ATTEN 0" || value == "ATTEN 2" || value == "ATTEN 6" || value == "ATTEN 11") {
+    setAdc(value.substring(6).toInt());
+    Serial.println("ATTEN OK");
+    status();
+  } else if (value == "RESET") {
     resetRange();
     Serial.println("RESET OK");
   } else if (value == "OFF") {
@@ -220,7 +255,10 @@ void command(String value) {
   } else if (value == "SAVE")
     Serial.println(saveRange(minimum, maximum) ? "SAVE OK" : "SAVE ERROR");
   else if (value == "CLEAR SAVED") {
-    bool ok = prefsReady && (!prefs.isKey("range") || prefs.remove("range"));
+    bool ok = prefsReady && (!prefs.isKey(("range" + String(adcDb)).c_str()) ||
+                             prefs.remove(("range" + String(adcDb)).c_str()));
+    if (ok && adcDb == 11 && prefs.isKey("range"))
+      ok = prefs.remove("range");
     if (ok) {
       savedLow = savedHigh = -1;
       message = "Saved range cleared.";
@@ -261,7 +299,7 @@ void command(String value) {
   } else if (value == "HELP") {
     Serial.println(
         "STATUS | RESET | SAVE | CAL low high | CLEAR SAVED | LED pin 0/1 | OFF | TAP x y | TOUCH "
-        "| SCREEN | STREAM ON/OFF");
+        "| SCREEN | STREAM ON/OFF | ATTEN 0/2/6/11");
   } else
     Serial.println("ERROR invalid command; HELP lists commands");
 }
@@ -296,7 +334,7 @@ void setup() {
   digitalWrite(33, HIGH);
   pinMode(LdrPin, INPUT);
   analogReadResolution(12);
-  analogSetPinAttenuation(LdrPin, ADC_11db);
+  analogSetPinAttenuation(LdrPin, ADC_0db);
   // Read existing display/touch settings without writing the interpreter namespace.
   Preferences original;
   if (original.begin("minimat", true)) {
@@ -312,6 +350,7 @@ void setup() {
     }
     original.end();
   }
+  display.calibration.swapAxes = true;
   tft.init();
   tft.setRotation(display.screenRotation);
   tft.invertDisplay(display.inverted);
@@ -321,7 +360,9 @@ void setup() {
   touch.begin(tft.getSPIinstance());
   touch.setRotation(config::TouchRotation);
   prefsReady = prefs.begin("cyd-debug", false);
-  uint32_t packed = prefsReady ? prefs.getUInt("range", 0) : 0;
+  uint32_t packed = prefsReady ? prefs.getUInt(("range" + String(adcDb)).c_str(), 0) : 0;
+  if (prefsReady && adcDb == 11 && !prefs.isKey("range11") && prefs.isKey("range"))
+    packed = prefs.getUInt("range", 0);
   int lo = int(packed & 4095), hi = int((packed >> 12) & 4095);
   if ((packed >> 24) == 0xCA && validRange(lo, hi)) {
     savedLow = lo;

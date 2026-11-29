@@ -45,6 +45,13 @@ def mask(expected):
 
 try:
     initial = mask(0)
+    assert initial['atten'] == 0 and initial['swap'] == 1, initial
+    for attenuation in [2, 6, 11, 0]:
+        cmd(f'ATTEN {attenuation}', 'ATTEN OK')
+        assert state()['atten'] == attenuation
+    cmd('TAP 264 12', 'TAP OK')
+    assert state()['atten'] == 2
+    cmd('ATTEN 0', 'ATTEN OK')
     original = (initial['saved_low'], initial['saved_high'])
     for pattern in range(8):
         for index, pin in enumerate([17, 4, 16]):

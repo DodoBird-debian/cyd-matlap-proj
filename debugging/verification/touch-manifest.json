@@ -1,0 +1,47 @@
+{
+  "verified_at": "2026-11-29T20:27:53.321156+03:00",
+  "application": {
+    "path": "debugging/output/cyd-touch-debug-app.bin",
+    "bytes": 322736,
+    "sha256": "168a655a08b392fb2bf3b8f0a5c0f79ab474a75450dc71705654e9819887d063",
+    "flash_address": "0x10000"
+  },
+  "source_sha256": {
+    "debugging/src/touch.cpp": "206dafb5b7782e2ce86fd95dc55355d2947547ce52f86292ee81464025055003",
+    "debugging/platformio.ini": "8b16ded7b20b7c74fdfa500a9458cb1f05eaf7457e6f14456ba6e16cbb46821b",
+    "include/DeviceConfig.h": "c513bf44ddb590fd9a93d6e302df442146ab90dfb290c69e017de55d1ea70f11",
+    "lib/DeviceSupport/DeviceSupport.h": "10e23ef59d4fba9415ab4f5e7b08989d0e583205ded4343039a7a34e39763bda",
+    "partitions.csv": "d7646ed2e14014c713ff841963924d0a368e4f6f767cf2c08afb353cdbc84ca0"
+  },
+  "currently_flashed": true,
+  "default_swap_xy": true,
+  "raw_limits_are_before_swap": true,
+  "extrema_namespace": "cyd-touch",
+  "leds_held_off": true,
+  "synthetic_mapping_and_clipping_verified": true,
+  "synthetic_points_excluded_from_lifetime_limits": true,
+  "lcd_cyan_pixel_verified": [
+    159,
+    119
+  ],
+  "save_readback_and_reboot_checked": true,
+  "positive_physical_touch_reboot_tested": false,
+  "physical_stylus_tested": false,
+  "snapshot": {
+    "swap": 1,
+    "raw_x": -1,
+    "raw_y": -1,
+    "z": 0,
+    "px": -1,
+    "py": -1,
+    "have": 0,
+    "min_x": -1,
+    "max_x": -1,
+    "min_y": -1,
+    "max_y": -1,
+    "points": 0,
+    "strokes": 0,
+    "dirty": 0,
+    "heap": 347384
+  }
+}

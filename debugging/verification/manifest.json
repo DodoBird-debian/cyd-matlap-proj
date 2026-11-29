@@ -1,49 +1,57 @@
 {
-  "verified_at": "2026-11-29T20:14:02.180069+03:00",
+  "verified_at": "2026-11-29T20:27:53.321156+03:00",
   "application": {
     "path": "debugging/output/cyd-hardware-debug-app.bin",
-    "bytes": 333264,
-    "sha256": "dea6021f701c5bbed001f6ed273b5ed0f86900d2aadaef4572810ccd40c049c3",
+    "bytes": 335664,
+    "sha256": "720ffeef3ee099f68a0c4ae3d750626ffacd93650ce7dd7c5cb245401c6c9b34",
     "flash_address": "0x10000"
   },
   "source_sha256": {
-    "debugging/src/main.cpp": "b00ee97eeda9083a1f9cccf0d5b4db3f98b56d3ab8b68d6a4167c4847009b047",
-    "debugging/platformio.ini": "bc59feb41dbd606f627557cb483027aed5fef087596170fd819b8ce67f4e1502",
+    "debugging/src/main.cpp": "c558f5afaf5d9fcdd0cbb2dd6208e4dd33ae95a6fabfd666ab56f9a53d8e8c80",
+    "debugging/platformio.ini": "8b16ded7b20b7c74fdfa500a9458cb1f05eaf7457e6f14456ba6e16cbb46821b",
     "include/DeviceConfig.h": "c513bf44ddb590fd9a93d6e302df442146ab90dfb290c69e017de55d1ea70f11",
     "lib/DeviceSupport/DeviceSupport.h": "10e23ef59d4fba9415ab4f5e7b08989d0e583205ded4343039a7a34e39763bda",
     "partitions.csv": "d7646ed2e14014c713ff841963924d0a368e4f6f767cf2c08afb353cdbc84ca0"
   },
   "ldr_pin": 34,
-  "led_pins": [
-    17,
-    4,
-    16
-  ],
+  "leds": {
+    "green": 17,
+    "red": 4,
+    "blue": 16
+  },
+  "colour_mapping_source": "user observation",
   "active_low": true,
-  "adc_attenuation": "11db",
+  "adc_default_attenuation_db": 0,
+  "adc_available_db": [
+    0,
+    2.5,
+    6,
+    11
+  ],
+  "adc_native_bits": 12,
+  "touch_swap_xy": true,
+  "each_attenuation_has_separate_saved_range": true,
+  "legacy_11db_range_preserved": true,
   "eight_gpio_latch_patterns_passed": true,
-  "touch_dispatch_passed": true,
-  "range_reboot_persistence_passed": true,
   "physical_stylus_tested": false,
-  "optical_led_colours_verified": false,
   "controlled_illumination_verified": false,
-  "final_status": {
+  "final_ldr_run_status": {
     "raw": 0,
-    "mv": 142,
+    "mv": 75,
     "min": 0,
-    "max": 0,
-    "span": 0,
+    "max": 839,
+    "span": 839,
     "saved_low": -1,
     "saved_high": -1,
     "mask": 0,
     "levels": "1,1,1",
     "samples": 54,
-    "heap": 347072,
+    "heap": 346672,
     "floor": 1,
-    "ceiling": 0
+    "ceiling": 0,
+    "atten": 0,
+    "swap": 1
   },
-  "original_interpreter_settings_namespace": "minimat (read-only)",
-  "calibrator_settings_namespace": "cyd-debug",
-  "filesystem_mounted": false,
-  "matching_interpreter_partition_layout": true
+  "currently_flashed_target": "touch-debug",
+  "latest_hardware_rebuild_note": "Label-only ADC 2.5 dB spelling and explicit swap=true rebuilt after hardware acceptance; on the tested base_swap=false profile both swaps are equivalent."
 }

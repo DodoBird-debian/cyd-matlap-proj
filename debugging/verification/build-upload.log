@@ -33,7 +33,7 @@ Retrieving maximum program size .pio/build/hardware-debug/firmware.elf
 Checking size .pio/build/hardware-debug/firmware.elf
 Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
 RAM:   [=         ]   7.0% (used 22812 bytes from 327680 bytes)
-Flash: [==        ]  16.9% (used 332893 bytes from 1966080 bytes)
+Flash: [==        ]  17.1% (used 335273 bytes from 1966080 bytes)
 Building .pio/build/hardware-debug/firmware.bin with action:
   "$PYTHONEXE" "$OBJCOPY" --chip esp32 elf2image --flash_mode ${__get_board_flash_mode(__env__)} --flash_freq ${__get_board_f_image(__env__)} --flash_size 4MB --elf-sha256-offset 0xb0 -o $TARGET $SOURCES
 Building .pio/build/hardware-debug/firmware.bin
@@ -49,7 +49,7 @@ Using manually specified: /dev/ttyUSB0
 Uploading .pio/build/hardware-debug/firmware.bin
 esptool.py v4.5.1
 Serial port /dev/ttyUSB0
-Connecting....
+Connecting.......
 Chip is ESP32-D0WD-V3 (revision v3.1)
 Features: WiFi, BT, Dual Core, 240MHz, VRef calibration in efuse, Coding Scheme None
 Crystal is 40MHz
@@ -66,32 +66,37 @@ Flash will be erased from 0x0000e000 to 0x0000ffff...
 Flash will be erased from 0x00010000 to 0x00061fff...
 Compressed 17536 bytes to 12202...
 Writing at 0x00001000... (100 %)
-Wrote 17536 bytes (12202 compressed) at 0x00001000 in 0.5 seconds (effective 260.7 kbit/s)...
+Wrote 17536 bytes (12202 compressed) at 0x00001000 in 0.5 seconds (effective 261.7 kbit/s)...
 Hash of data verified.
 Compressed 3072 bytes to 129...
 Writing at 0x00008000... (100 %)
-Wrote 3072 bytes (129 compressed) at 0x00008000 in 0.1 seconds (effective 467.4 kbit/s)...
+Wrote 3072 bytes (129 compressed) at 0x00008000 in 0.0 seconds (effective 495.7 kbit/s)...
 Hash of data verified.
 Compressed 8192 bytes to 47...
 Writing at 0x0000e000... (100 %)
-Wrote 8192 bytes (47 compressed) at 0x0000e000 in 0.1 seconds (effective 638.7 kbit/s)...
+Wrote 8192 bytes (47 compressed) at 0x0000e000 in 0.1 seconds (effective 642.4 kbit/s)...
 Hash of data verified.
-Compressed 333264 bytes to 187354...
+Compressed 335632 bytes to 189022...
 Writing at 0x00010000... (8 %)
-Writing at 0x0001af4f... (16 %)
-Writing at 0x0002880a... (25 %)
-Writing at 0x0002dd86... (33 %)
-Writing at 0x00033490... (41 %)
-Writing at 0x000389ba... (50 %)
-Writing at 0x0003e311... (58 %)
-Writing at 0x000438cf... (66 %)
-Writing at 0x00048cc4... (75 %)
-Writing at 0x0004e3e2... (83 %)
-Writing at 0x000570db... (91 %)
-Writing at 0x0005edbe... (100 %)
-Wrote 333264 bytes (187354 compressed) at 0x00010000 in 4.6 seconds (effective 579.3 kbit/s)...
+Writing at 0x0001aef0... (16 %)
+Writing at 0x00028811... (25 %)
+Writing at 0x0002dd4e... (33 %)
+Writing at 0x00033521... (41 %)
+Writing at 0x00038a82... (50 %)
+Writing at 0x0003e41d... (58 %)
+Writing at 0x00043825... (66 %)
+Writing at 0x00048da3... (75 %)
+Writing at 0x0004e509... (83 %)
+Writing at 0x00056cf9... (91 %)
+Writing at 0x0005eca1... (100 %)
+Wrote 335632 bytes (189022 compressed) at 0x00010000 in 4.6 seconds (effective 579.7 kbit/s)...
 Hash of data verified.
 
 Leaving...
 Hard resetting via RTS pin...
-========================= [SUCCESS] Took 10.48 seconds =========================
+========================= [SUCCESS] Took 10.98 seconds =========================
+
+Environment     Status    Duration
+--------------  --------  ------------
+hardware-debug  SUCCESS   00:00:10.983
+========================= 1 succeeded in 00:00:10.983 =========================
