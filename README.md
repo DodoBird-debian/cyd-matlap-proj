@@ -112,25 +112,27 @@ Diagnostic `MAPTOUCH x y` reports the transformed point. `RAWTOUCH x y pressure`
 
 | Area | Implemented |
 | --- | --- |
-| Arrays | Real/complex scalars and 2D matrices; `[1 2;3 4]`; whitespace/comma concatenation; one-based column-major indexing; `A(:,end)`; submatrix indexing and indexed assignment to existing arrays |
+| Arrays | Real/complex scalars and 2D matrices; `[1 2;3 4]`; whitespace/comma concatenation; one-based column-major indexing; `A(:,end)`; logical-mask indexing; submatrix indexing and indexed assignment to existing arrays |
 | Operators | `+ - * .* / ./ \ .\ ^ .^ ' .' :`; unary signs, comparisons, `& \| ~ && \|\|` |
 | Construction | `linspace zeros ones eye rand reshape size length numel` |
 | Maths | `sin cos tan exp sqrt log log10 abs angle real imag conj complex round fix floor ceil mod rem inv roots polyval` |
 | Data | `sum mean min max median std sort diag tril triu fliplr flipud any all` |
 | Scripts | `%` comments, `...` continuation, semicolon suppression, `clear clc who whos`, `disp fprintf input assert` |
 | Control flow | Nested `for`, `while`, `if/elseif/else/end`, `break`, `continue`, `return` |
-| Functions | Named `.m` functions with private workspaces and multiple outputs; single-expression anonymous `@(x)` functions |
+| Functions | Named `.m` functions with private workspaces and multiple outputs; single-expression anonymous `@(x)`/`@()` functions with captured values |
 | Text/bits | Character arrays; `strcat double char upper lower num2str str2num str2double`; binary/hex/general-base conversion; `and or xor not bitand bitor bitxor` |
 | Signals/control | Vector `conv fft ifft filter`; continuous-time proper real SISO `tf` and `step` |
 | Plotting | `plot stem hold on/off grid on/off title xlabel ylabel figure clf axis legend subplot`; up to four subplot cells, including rectangular spans such as `subplot(2,2,3:4)` |
 | Symbolic subset | `syms expand simplify subs solve diff int limit symsum`; polynomial/elementary expressions and the guided symbolic examples in experiments 8–9 |
+
+`std(A,w,dim)` supports sample (`w=0`) and population (`w=1`) normalization. `str2double` parses numeric text without evaluating expressions; `str2num` evaluates the supported expression subset. Semicolons suppress printing while preserving `ans` updates. See the [interpreter edge-case review](docs/interpreter-review.md) for corrected cases, regression coverage and remaining grammar limits.
 
 Plots auto-scale finite values, clip lines to axes, include zero for stems, and support MATLAB color/style strings and legends. The compact screen uses solid lines and circular markers; dash patterns are not reproduced.
 
 This is a bounded educational subset, **not full MATLAB or its toolboxes**:
 
 - Numeric matrices use `complex<float>`; use tolerances around `1e-4` rather than the manual's desktop-double `1e-10` checks. Symbolic expression evaluation uses double precision internally; final numeric arrays remain floats.
-- Each array: 2048 elements. Workspace: 8192 elements and 96 names. Script: 16 KiB. Figure: 8192 points, eight curves per axes, four subplot cells. Limits produce diagnostics. Token-heavy scripts can exhaust parser memory before reaching 16 KiB; this produces a recoverable memory error. Workspace limits also apply to symbolic declarations and loop variables.
+- Each array: 2048 elements. Workspace: 8192 elements and 96 names. Script: 16 KiB. Figure: 8192 points, eight curves per axes, four subplot cells. Limits produce diagnostics. Token-heavy scripts can exhaust parser memory before reaching 16 KiB; this produces a recoverable memory error. Workspace limits also apply to symbolic declarations, loop variables and arrays retained by anonymous functions. Shared capture environments count once; at most 96 distinct environments and eight nested capture levels are retained.
 - Expression nesting: 12; executing blocks: 8; function call depth: 4. A separate hardware stack-headroom check can stop a deeply combined expression sooner. Execution stops after 200,000 checkpoints; Stop remains available through cooperative callbacks.
 - Matrix division scales rows and solves square nonsingular systems, rejecting unresolved pivots at float precision. Roots must pass a scaled residual check. Nonfinite filter results and transfer-function coefficients are rejected. [Numerical design and board benchmark](docs/numerics.md) explain the accuracy/memory tradeoffs.
 - Matrix powers require square arrays and integer exponents from -64 to 64. There is no automatic array growth or implicit expansion beyond scalars.

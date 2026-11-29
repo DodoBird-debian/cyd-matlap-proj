@@ -8,23 +8,23 @@ load:0x3fff0030,len:1184
 load:0x40078000,len:13232
 load:0x40080400,len:3028
 entry 0x400805e4
-E (361) esp_core_dump_flash: No core du����ѥѥ���found!
-E (361) esp_core_dump_flash: No core dump partition found!
+E (366) esp_core_dump_flash: No core dum���ѥѥ���found!
+E (366) esp_core_dump_flash: No core dump partition found!
 SPLASH title at=585 duration=2000
-SPLASH names at=2624 duration=2000
-[  5031][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide0 NOT_FOUND
-[  5039][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide1 NOT_FOUND
-[  5048][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide3 NOT_FOUND
-[  5055][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide4 NOT_FOUND
-[  5063][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide5 NOT_FOUND
-[  5071][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide6 NOT_FOUND
-[  5078][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide7 NOT_FOUND
-[  5086][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide8 NOT_FOUND
-[  5094][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide9 NOT_FOUND
+SPLASH names at=2623 duration=2000
+[  4900][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide0 NOT_FOUND
+[  4908][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide1 NOT_FOUND
+[  4917][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide3 NOT_FOUND
+[  4924][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide4 NOT_FOUND
+[  4932][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide5 NOT_FOUND
+[  4940][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide6 NOT_FOUND
+[  4947][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide7 NOT_FOUND
+[  4955][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide8 NOT_FOUND
+[  4963][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide9 NOT_FOUND
 
-MINIMAT READY heap=302196 flash=4194304 LittleFS=1 labs=10 uptime=5273
+MINIMAT READY heap=302340 flash=4194304 LittleFS=1 labs=10 uptime=5136
 HELP for commands. TEST runs 10 labs. 115200 baud.
 
-READY heap=302244 min_heap=292112 stack=30224 file=lab03_plotting.m view=0 bytes=315 fs=1 scroll=0 dirty=0 input=0
+READY heap=302388 min_heap=292256 stack=30224 file=lab03_plotting.m view=0 bytes=315 fs=1 scroll=0 dirty=0 input=0
 
 DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=ready rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002

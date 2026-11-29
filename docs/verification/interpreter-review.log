@@ -1,0 +1,236 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+E (366) esp_core_dump_flash: No core dum���ѥѥ���found!
+E (366) esp_core_dump_flash: No core dump partition found!
+SPLASH title at=585 duration=2000
+SPLASH names at=2623 duration=2000
+[  5029][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide0 NOT_FOUND
+[  5037][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide1 NOT_FOUND
+[  5046][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide3 NOT_FOUND
+[  5053][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide4 NOT_FOUND
+[  5061][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide5 NOT_FOUND
+[  5069][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide6 NOT_FOUND
+[  5076][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide7 NOT_FOUND
+[  5084][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide8 NOT_FOUND
+[  5092][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide9 NOT_FOUND
+
+MINIMAT READY heap=302196 flash=4194304 LittleFS=1 labs=10 uptime=5270
+HELP for commands. TEST runs 10 labs. 115200 baud.
+
+> STATUS
+READY heap=302244 min_heap=292112 stack=30224 file=lab03_plotting.m view=0 bytes=315 fs=1 scroll=0 dirty=0 input=0
+
+UPLOAD OK
+
+> RUN
+
+[OK] Done in 527 ms heap=301252
+
+UPLOAD OK
+
+> RUN
+
+[OK] Done in 217 ms heap=299548
+
+UPLOAD OK
+
+> RUN
+void output
+
+[OK] Done in 320 ms heap=298792
+
+UPLOAD OK
+
+> RUN
+
+[OK] Done in 541 ms heap=296652
+
+UPLOAD OK
+
+> RUN
+
+[OK] Done in 319 ms heap=295228
+
+UPLOAD OK
+
+> RUN
+
+[OK] Done in 261 ms heap=295436
+
+UPLOAD OK
+
+> RUN
+
+[OK] Done in 558 ms heap=294552
+
+UPLOAD OK
+
+> RUN
+INTERPRETER EDGE SCRIPT PASSED
+
+[OK] Done in 250 ms heap=295084
+
+> x=.;
+ERROR <console>:1:3: Invalid numeric literal
+
+> assert(2+2==4);
+REPL OK
+
+> x=end;
+ERROR <console>:1:3: end is only valid inside array indexing
+
+> assert(2+2==4);
+REPL OK
+
+> std([1 2 3],2);
+ERROR <console>:1:14: Integer argument out of range
+
+> assert(2+2==4);
+REPL OK
+
+> sort([1 2],'bogus');
+ERROR <console>:1:19: sort direction must be ascend or descend
+
+> assert(2+2==4);
+REPL OK
+
+> f=@(x,x)x;
+ERROR <console>:1:6: Duplicate function parameter
+
+> assert(2+2==4);
+REPL OK
+
+> A=[1 2];A([true false true]);
+ERROR <console>:1:28: Logical index contains true outside array bounds
+
+> assert(2+2==4);
+REPL OK
+
+> A=[true false];A(1)=NaN;
+ERROR <console>:1:16: NaN cannot be assigned to logical array
+
+> assert(2+2==4);
+REPL OK
+
+> A=[1 2];A(sin([true true]));
+ERROR <console>:1:27: Index out of range
+
+> assert(2+2==4);
+REPL OK
+
+> f=@()7;+f;
+ERROR <console>:1:9: Unary sign requires numeric or symbolic arrays
+
+> assert(2+2==4);
+REPL OK
+
+> f=@()7;f';
+ERROR <console>:1:9: Transpose requires numeric or character arrays
+
+> assert(2+2==4);
+REPL OK
+
+> x=disp(1);
+1
+ERROR <console>:1:1: Function does not return a value
+
+> assert(2+2==4);
+REPL OK
+
+UPLOAD OK
+
+> clear;f=interp_1795962518_factory(3);g=interp_1795962518_factory(7);assert(f(4)==12);assert(g(4)==28);assert(f(4)==12);
+REPL OK
+
+UPLOAD OK
+
+> RUN
+
+[OK] Done in 423 ms heap=298112
+
+> f(3);
+[ 22344][E][vfs_api.cpp:105] open(): /littlefs/missing.m does not exist, no permits for creation
+ERROR interp_1795962518_def.m:2:16: Unsupported function: missing
+
+> clear;A=ones(1,2048);f=@()A;g=@()A;h=@()A;i=@()A;
+ERROR <console>:1:43: Workspace memory limit
+
+> clear;f=@(x)x;for k=1:110;previous=f;f=@(x)previous(x);end;
+ERROR <console>:1:43: Function capture nesting limit
+
+> clear;A=ones(1,2048);f=@()A;g=f;h=f;i=f;clear A;assert(sum(i())==2048);
+REPL OK
+
+> clear;mask=[true false];
+REPL OK
+
+> UI WORKSPACE
+UI READY
+
+> clear;clf;assert(2+2==4);
+REPL OK
+
+> STATUS
+READY heap=299864 min_heap=179968 stack=15472 file=interp_1795962518_def.m view=1 bytes=35 fs=1 scroll=0 dirty=0 input=0
+
+READY heap=299864 min_heap=179968 stack=15472 file=interp_1795962518_def.m view=1 bytes=35 fs=1 scroll=0 dirty=0 input=0
+
+INTERPRETER HARDWARE REVIEW PASSED: all edge groups, invalid-input recovery, lexical closures, logical indexing, capture budgets and source diagnostics
+> REMOVE interp_1795962518_0.m
+REMOVED interp_1795962518_0.m
+
+> REMOVE interp_1795962518_1.m
+REMOVED interp_1795962518_1.m
+
+> REMOVE interp_1795962518_2.m
+REMOVED interp_1795962518_2.m
+
+> REMOVE interp_1795962518_3.m
+REMOVED interp_1795962518_3.m
+
+> REMOVE interp_1795962518_4.m
+REMOVED interp_1795962518_4.m
+
+> REMOVE interp_1795962518_5.m
+REMOVED interp_1795962518_5.m
+
+> REMOVE interp_1795962518_6.m
+REMOVED interp_1795962518_6.m
+
+> REMOVE interp_1795962518_7.m
+REMOVED interp_1795962518_7.m
+
+> REMOVE interp_1795962518_factory.m
+REMOVED interp_1795962518_factory.m
+
+> REMOVE interp_1795962518_def.m
+REMOVED interp_1795962518_def.m
+
+> LOAD lab03_plotting.m
+BEGIN SCRIPT
+% Experiment 3 - RC circuit curves
+clear; figure;
+t=linspace(0,0.05,160); R=1000; C=0.00001;
+vc=5*(1-exp(-t/(R*C))); vr=5-vc;
+plot(t,vc,'g-'); hold on; plot(t,vr,'r-');
+grid on; title('RC charge: green Vc / red Vr');
+xlabel('Time (s)'); ylabel('Voltage (V)');
+assert(abs(vc(end)-4.96631)<0.001);
+disp('Lab 03 OK');
+END SCRIPT
+
+> BEGIN
+READY send script; .END on its own line finishes; .ABORT cancels
+
+> .END
+UPLOAD OK
+
+> EDITOR

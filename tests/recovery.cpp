@@ -32,7 +32,8 @@ int main() {
   // Fail during the second binding, after the first argument has shadowed an
   // existing caller variable. Both that variable and the handle must survive.
   engine.guard = [&] {
-    if (engine.vars.at("kept").real() == 1)
+    auto kept = engine.vars.find("kept");
+    if (kept != engine.vars.end() && kept->second.real() == 1)
       throw std::bad_alloc();
   };
   failed = false;

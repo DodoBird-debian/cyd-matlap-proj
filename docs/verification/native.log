@@ -87,3 +87,7 @@ ROBUSTNESS PASSED: bounds, control flow, complex solves, functions, plots, 3000 
 DEVICE TESTS PASSED: rotation, mirrored/swapped calibration, jitter, corrupt settings, pin conflicts, brightness, LED phases
 UPGRADE TESTS PASSED: editor history/selection, plot transforms, source locations, reference FFT, scaled solves, analytic step responses, all 10 guides at min/default/max
 RECOVERY TESTS PASSED: caller variables, function handles and call depth survive binding failures; parameter workspaces remain bounded
+void output
+INTERPRETER EDGE SCRIPT PASSED
+1
+INTERPRETER REVIEW PASSED: literals, nested indexing, answer values, closures, empty reductions, statistical normalization, large finite ranges and 100 randomized assignments

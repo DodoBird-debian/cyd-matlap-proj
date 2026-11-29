@@ -1,25 +1,25 @@
 {
-  "verified_at": "2026-11-29T13:41:53.703750+03:00",
+  "verified_at": "2026-11-29T17:33:54.073265+03:00",
   "target": "ESP32-2432S024R profile; connected ESP32-D0WD-V3 revision 3.1, 4 MiB flash",
   "application": {
     "path": "output/firmware/minimat-cyd-2.4-app.bin",
-    "bytes": 833952,
-    "sha256": "16fd6db8f99b6c1fdd7a299607b15d80dbe43b91d204ac7e86bba0d1e48210d5",
+    "bytes": 846208,
+    "sha256": "15838caf95a586a4f9370a784f5036c876f9b4d4b314c84ad440597dfa0b969a",
     "flash_address": "0x10000"
   },
   "merged_image": {
     "path": "output/firmware/minimat-cyd-2.4-full.bin",
-    "bytes": 899488,
-    "sha256": "df70f2314bfa58cca347c7ff23f9aa4c03308493deae5667982a79536c8df126",
+    "bytes": 911744,
+    "sha256": "6e732b37a8ceb79be4ff16bd5e8db586316ab9af88cfcc758e643a4e54a53642",
     "flash_address": "0x0"
   },
   "source_sha256": {
     "platformio.ini": "be1a4777eb60f4a55265acfd2a50bb69050d1a8051ec16c864ec68e6b807bebb",
     "partitions.csv": "d7646ed2e14014c713ff841963924d0a368e4f6f767cf2c08afb353cdbc84ca0",
-    "src/main.cpp": "4cebc1efc5d4955b3ded87918d550da3675284de98d79bced8d49fae9c15d55a",
-    "lib/MiniMat/MiniMat.cpp": "6c8f7825c54bf6050a44459f25f85de2dbb4c9783f673c76fe9984d65ee7d07f",
+    "src/main.cpp": "62867958c4cbee044e2c92e68ad3e0eb445865d51dfb85f35c5b8c37f59c13d0",
+    "lib/MiniMat/MiniMat.cpp": "3837a5c85e57815df587532f1261f4d225df0b76f87519a4688f7868b2837653",
     "lib/MiniMat/Symbolic.cpp": "d6978b74d12d599a6896af3d7344d4159540377fb018d6f9a5289b9047b16061",
-    "lib/MiniMat/MiniMat.h": "2e8efe91127d62c4fcd299e23ccc20e4d7b08a1a4882edce4fd1978d67519895",
+    "lib/MiniMat/MiniMat.h": "3f0d88ab60f3c80bff34dd8ed790ef86b1a280bfe81597d85f6f153858b566b0",
     "lib/MiniMat/Symbolic.h": "04d2fc732a111d49ff4b6bb7c7ac248f2a8523d4b2edad72fbec5ecff5981bd2",
     "lib/DeviceSupport/DeviceSupport.h": "10e23ef59d4fba9415ab4f5e7b08989d0e583205ded4343039a7a34e39763bda",
     "lib/DeviceSupport/PlotMath.h": "345ce808af2d90df5cb0d2624d14435490f07ca5e6857c6620166887fa7b8c0b",
@@ -42,30 +42,31 @@
   "repeated_lab_suites": [
     {
       "passed": 10,
-      "heap_before": 301912,
-      "heap_after": 299276,
-      "minimum_free_heap_bytes": 237944
+      "heap_before": 302056,
+      "heap_after": 299420,
+      "minimum_free_heap_bytes": 237984
     },
     {
       "passed": 10,
-      "heap_before": 299356,
-      "heap_after": 299284,
-      "minimum_free_heap_bytes": 237920
+      "heap_before": 299500,
+      "heap_after": 299412,
+      "minimum_free_heap_bytes": 237840
     },
     {
       "passed": 10,
-      "heap_before": 299364,
-      "heap_after": 299284,
-      "minimum_free_heap_bytes": 237920
+      "heap_before": 299492,
+      "heap_after": 299420,
+      "minimum_free_heap_bytes": 237840
     }
   ],
-  "final_status": "READY heap=282372 min_heap=235216 stack=16992 file=lab03_plotting.m view=0 bytes=315 fs=1 scroll=0 dirty=0 input=0",
-  "left_ready_status": "READY heap=302244 min_heap=292112 stack=30224 file=lab03_plotting.m view=0 bytes=315 fs=1 scroll=0 dirty=0 input=0",
+  "final_status": "READY heap=282240 min_heap=235456 stack=15200 file=lab03_plotting.m view=0 bytes=315 fs=1 scroll=0 dirty=0 input=0",
+  "left_ready_status": "READY heap=302388 min_heap=292256 stack=30224 file=lab03_plotting.m view=0 bytes=315 fs=1 scroll=0 dirty=0 input=0",
   "left_device_settings": "DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=ready rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002",
   "physical_stylus_tested": false,
   "rgb_pins_pending": true,
   "ldr_pin_pending": true,
   "six_workflow_upgrades_verified": true,
+  "interpreter_edge_cases_verified": true,
   "execution_reboot_recovery_verified": true,
   "settings_upgrade_and_reboot_tested": true,
   "default_rotation": 3,

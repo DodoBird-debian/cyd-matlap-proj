@@ -781,10 +781,12 @@ void draw() {
             v.symbolic                ? "sym"
             : v.transfer              ? "tf"
             : !v.functionBody.empty() ? "fn"
-            : v.text ? "char"
-                     : (std::any_of(v.d.begin(), v.d.end(), [](mm::C z) { return z.imag() != 0; })
-                            ? "complex"
-                            : "real");
+            : v.text                  ? "char"
+            : v.logical
+                ? "logical"
+                : (std::any_of(v.d.begin(), v.d.end(), [](mm::C z) { return z.imag() != 0; })
+                       ? "complex"
+                       : "real");
         button(4, 28 + (i % 6) * 27, 312, 26,
                kv.first.substr(0, 18) + " " + std::to_string(v.rows) + "x" +
                    std::to_string(v.cols) + " " + type + " " +

@@ -22,3 +22,6 @@ tmp/upgrades-test
 
 "$CXX" "${flags[@]}" "${objects[@]}" tests/recovery.cpp -o tmp/recovery-test
 tmp/recovery-test
+
+"$CXX" "${flags[@]}" "${objects[@]}" tests/interpreter.cpp -o tmp/interpreter-test
+tmp/interpreter-test

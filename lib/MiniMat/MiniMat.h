@@ -4,6 +4,7 @@
 #include <complex>
 #include <functional>
 #include <map>
+#include <memory>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -28,21 +29,31 @@ struct Error : std::runtime_error {
     return Error(message, file.empty() ? source : file, line ? line : row, column ? column : col);
   }
 };
+struct Closure;
 struct Value {
   int rows = 0, cols = 0;
   std::vector<C> d;
-  bool text = false, transfer = false;
+  bool text = false, transfer = false, numericResult = false, logical = false;
   sym::S symbolic;
   std::string functionBody;
   std::vector<std::string> parameters;
+  std::shared_ptr<const Closure> closure;
   std::vector<float> num, den;
   Value() = default;
-  explicit Value(C x) : rows(1), cols(1), d(1, x) {}
+  explicit Value(C x) : rows(1), cols(1), d(1, x), numericResult(true) {}
   Value(int r, int c, C x = C{});
+  static Value boolean(bool value) {
+    Value result(C(value ? 1 : 0));
+    result.logical = true;
+    return result;
+  }
   static Value str(const std::string& s);
   std::string string() const;
   size_t size() const {
     return d.size();
+  }
+  bool hasResult() const {
+    return numericResult || transfer || symbolic || !functionBody.empty();
   }
   bool scalar() const {
     return size() == 1;
@@ -86,6 +97,12 @@ struct Token {
   int pos = 0, line = 1, column = 1;
   bool string = false;
 };
+struct Closure {
+  int depth = 1;
+  std::map<std::string, Value> captures;
+  std::vector<Token> tokens;
+  std::string file;
+};
 std::vector<Token> lex(const std::string& s);
 std::string format(const Value& v);
 class Engine {
@@ -114,7 +131,7 @@ class Engine {
   };
   enum Flow { Normal, Break, Continue, Return };
   Flow execute(const std::vector<Stmt>& s, size_t first, size_t last);
-  Value evaluate(const std::vector<Token>& t);
+  Value evaluate(const std::vector<Token>& t, float endContext = -1);
   std::vector<Stmt> statements(const std::string& script);
   void assign(const std::vector<Token>& lhs, const Value& v);
 };
