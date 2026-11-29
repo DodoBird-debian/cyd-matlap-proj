@@ -14,3 +14,9 @@ python -m esptool --chip esp32 --port /dev/ttyUSB0 --baud 460800 write_flash 0x0
 Do not flash these images onto the 2.8-inch S028R or an ST7789 variant.
 The embedded examples install into LittleFS on the first boot. Existing .m
 files are preserved. Serial commands use 115200 baud.
+
+Device-settings revision:
+- Landscape rotation 3 (180 degrees from the original build), inversion ON,
+  dark theme, and two 2-second startup pages.
+- GPIOs for RGB and LDR are disabled until supplied. Edit DeviceConfig.h or
+  use the RGB/LDR Serial commands; settings persist in NVS.

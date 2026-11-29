@@ -14,26 +14,112 @@ PACKAGES:
  - toolchain-xtensa-esp32 @ 8.4.0+2021r2-patch5
 LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
 LDF Modes: Finder ~ chain, Compatibility ~ soft
-Found 36 compatible libraries
+Found 37 compatible libraries
 Scanning dependencies...
 Dependency Graph
 |-- TFT_eSPI @ 2.5.43
 |-- XPT2046_Touchscreen @ 0.0.0+sha.d57f64c
 |-- MiniMat
+|-- DeviceSupport
 |-- LittleFS @ 2.0.0
 |-- Preferences @ 2.0.0
 |-- SPI @ 2.0.0
 Building in release mode
 Compiling .pio/build/cyd/src/main.cpp.o
+Building .pio/build/cyd/bootloader.bin
+Generating partitions .pio/build/cyd/partitions.bin
+esptool.py v4.5.1
+Creating esp32 image...
+Merged 1 ELF section
+Successfully created esp32 image.
+Compiling .pio/build/cyd/lib9f4/SPI/SPI.cpp.o
+Compiling .pio/build/cyd/lib99f/FS/FS.cpp.o
+Compiling .pio/build/cyd/lib99f/FS/vfs_api.cpp.o
+In file included from src/main.cpp:5:
+.pio/libdeps/cyd/TFT_eSPI/TFT_eSPI.h:973:8: warning: #warning >>>>------>> TOUCH_CS pin not defined, TFT_eSPI touch functions will not be available! [-Wcpp]
+       #warning >>>>------>> TOUCH_CS pin not defined, TFT_eSPI touch functions will not be available!
+        ^~~~~~~
+Compiling .pio/build/cyd/lib5a9/SPIFFS/SPIFFS.cpp.o
+Compiling .pio/build/cyd/lib0ea/LittleFS/LittleFS.cpp.o
+Compiling .pio/build/cyd/lib6a0/TFT_eSPI/TFT_eSPI.cpp.o
+Compiling .pio/build/cyd/liba52/XPT2046_Touchscreen/XPT2046_Touchscreen.cpp.o
 Compiling .pio/build/cyd/lib6da/MiniMat/MiniMat.cpp.o
+Compiling .pio/build/cyd/lib6da/MiniMat/Symbolic.cpp.o
+Compiling .pio/build/cyd/lib4fa/Preferences/Preferences.cpp.o
+Archiving .pio/build/cyd/lib9f4/libSPI.a
+Indexing .pio/build/cyd/lib9f4/libSPI.a
+In file included from .pio/libdeps/cyd/TFT_eSPI/TFT_eSPI.cpp:16:
+.pio/libdeps/cyd/TFT_eSPI/TFT_eSPI.h:973:8: warning: #warning >>>>------>> TOUCH_CS pin not defined, TFT_eSPI touch functions will not be available! [-Wcpp]
+       #warning >>>>------>> TOUCH_CS pin not defined, TFT_eSPI touch functions will not be available!
+        ^~~~~~~
+Compiling .pio/build/cyd/FrameworkArduino/Esp.cpp.o
+Compiling .pio/build/cyd/FrameworkArduino/FirmwareMSC.cpp.o
+Compiling .pio/build/cyd/FrameworkArduino/FunctionalInterrupt.cpp.o
+Archiving .pio/build/cyd/lib5a9/libSPIFFS.a
+Indexing .pio/build/cyd/lib5a9/libSPIFFS.a
+Compiling .pio/build/cyd/FrameworkArduino/HWCDC.cpp.o
+Archiving .pio/build/cyd/lib0ea/libLittleFS.a
+Indexing .pio/build/cyd/lib0ea/libLittleFS.a
+Compiling .pio/build/cyd/FrameworkArduino/HardwareSerial.cpp.o
+Compiling .pio/build/cyd/FrameworkArduino/IPAddress.cpp.o
+Compiling .pio/build/cyd/FrameworkArduino/IPv6Address.cpp.o
+Archiving .pio/build/cyd/lib99f/libFS.a
+Indexing .pio/build/cyd/lib99f/libFS.a
+Compiling .pio/build/cyd/FrameworkArduino/MD5Builder.cpp.o
+Archiving .pio/build/cyd/liba52/libXPT2046_Touchscreen.a
+Indexing .pio/build/cyd/liba52/libXPT2046_Touchscreen.a
+Compiling .pio/build/cyd/FrameworkArduino/Print.cpp.o
+Archiving .pio/build/cyd/lib4fa/libPreferences.a
+Indexing .pio/build/cyd/lib4fa/libPreferences.a
+Compiling .pio/build/cyd/FrameworkArduino/Stream.cpp.o
+Compiling .pio/build/cyd/FrameworkArduino/StreamString.cpp.o
+Compiling .pio/build/cyd/FrameworkArduino/Tone.cpp.o
+Compiling .pio/build/cyd/FrameworkArduino/USB.cpp.o
+Compiling .pio/build/cyd/FrameworkArduino/USBCDC.cpp.o
+Compiling .pio/build/cyd/FrameworkArduino/USBMSC.cpp.o
+Compiling .pio/build/cyd/FrameworkArduino/WMath.cpp.o
+Compiling .pio/build/cyd/FrameworkArduino/WString.cpp.o
+Compiling .pio/build/cyd/FrameworkArduino/base64.cpp.o
+Compiling .pio/build/cyd/FrameworkArduino/cbuf.cpp.o
+Compiling .pio/build/cyd/FrameworkArduino/esp32-hal-adc.c.o
+Compiling .pio/build/cyd/FrameworkArduino/esp32-hal-bt.c.o
+Compiling .pio/build/cyd/FrameworkArduino/esp32-hal-cpu.c.o
+Compiling .pio/build/cyd/FrameworkArduino/esp32-hal-dac.c.o
+Compiling .pio/build/cyd/FrameworkArduino/esp32-hal-gpio.c.o
+Compiling .pio/build/cyd/FrameworkArduino/esp32-hal-i2c-slave.c.o
+Compiling .pio/build/cyd/FrameworkArduino/esp32-hal-i2c.c.o
+Compiling .pio/build/cyd/FrameworkArduino/esp32-hal-ledc.c.o
+Compiling .pio/build/cyd/FrameworkArduino/esp32-hal-matrix.c.o
+Compiling .pio/build/cyd/FrameworkArduino/esp32-hal-misc.c.o
+Compiling .pio/build/cyd/FrameworkArduino/esp32-hal-psram.c.o
+Compiling .pio/build/cyd/FrameworkArduino/esp32-hal-rgb-led.c.o
+Compiling .pio/build/cyd/FrameworkArduino/esp32-hal-rmt.c.o
+Compiling .pio/build/cyd/FrameworkArduino/esp32-hal-sigmadelta.c.o
+Compiling .pio/build/cyd/FrameworkArduino/esp32-hal-spi.c.o
+Compiling .pio/build/cyd/FrameworkArduino/esp32-hal-time.c.o
+Compiling .pio/build/cyd/FrameworkArduino/esp32-hal-timer.c.o
+Compiling .pio/build/cyd/FrameworkArduino/esp32-hal-tinyusb.c.o
+Compiling .pio/build/cyd/FrameworkArduino/esp32-hal-touch.c.o
+Compiling .pio/build/cyd/FrameworkArduino/esp32-hal-uart.c.o
+Compiling .pio/build/cyd/FrameworkArduino/firmware_msc_fat.c.o
+Compiling .pio/build/cyd/FrameworkArduino/libb64/cdecode.c.o
+Compiling .pio/build/cyd/FrameworkArduino/libb64/cencode.c.o
+Compiling .pio/build/cyd/FrameworkArduino/main.cpp.o
+Compiling .pio/build/cyd/FrameworkArduino/stdlib_noniso.c.o
+Compiling .pio/build/cyd/FrameworkArduino/wiring_pulse.c.o
+Compiling .pio/build/cyd/FrameworkArduino/wiring_shift.c.o
+Archiving .pio/build/cyd/lib6a0/libTFT_eSPI.a
+Indexing .pio/build/cyd/lib6a0/libTFT_eSPI.a
+Archiving .pio/build/cyd/libFrameworkArduino.a
+Indexing .pio/build/cyd/libFrameworkArduino.a
 Archiving .pio/build/cyd/lib6da/libMiniMat.a
 Indexing .pio/build/cyd/lib6da/libMiniMat.a
 Linking .pio/build/cyd/firmware.elf
 Retrieving maximum program size .pio/build/cyd/firmware.elf
 Checking size .pio/build/cyd/firmware.elf
 Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
-RAM:   [=         ]   7.1% (used 23204 bytes from 327680 bytes)
-Flash: [===       ]  28.8% (used 566765 bytes from 1966080 bytes)
+RAM:   [=         ]   8.9% (used 29272 bytes from 327680 bytes)
+Flash: [====      ]  40.4% (used 795161 bytes from 1966080 bytes)
 Building .pio/build/cyd/firmware.bin with action:
   "$PYTHONEXE" "$OBJCOPY" --chip esp32 elf2image --flash_mode ${__get_board_flash_mode(__env__)} --flash_freq ${__get_board_f_image(__env__)} --flash_size 4MB --elf-sha256-offset 0xb0 -o $TARGET $SOURCES
 Building .pio/build/cyd/firmware.bin
@@ -49,7 +135,7 @@ Using manually specified: /dev/ttyUSB0
 Uploading .pio/build/cyd/firmware.bin
 esptool.py v4.5.1
 Serial port /dev/ttyUSB0
-Connecting.....
+Connecting.......
 Chip is ESP32-D0WD-V3 (revision v3.1)
 Features: WiFi, BT, Dual Core, 240MHz, VRef calibration in efuse, Coding Scheme None
 Crystal is 40MHz
@@ -63,44 +149,50 @@ Configuring flash size...
 Flash will be erased from 0x00001000 to 0x00005fff...
 Flash will be erased from 0x00008000 to 0x00008fff...
 Flash will be erased from 0x0000e000 to 0x0000ffff...
-Flash will be erased from 0x00010000 to 0x0009afff...
+Flash will be erased from 0x00010000 to 0x000d2fff...
 Compressed 17536 bytes to 12202...
 Writing at 0x00001000... (100 %)
-Wrote 17536 bytes (12202 compressed) at 0x00001000 in 0.5 seconds (effective 259.3 kbit/s)...
+Wrote 17536 bytes (12202 compressed) at 0x00001000 in 0.5 seconds (effective 262.9 kbit/s)...
 Hash of data verified.
 Compressed 3072 bytes to 129...
 Writing at 0x00008000... (100 %)
-Wrote 3072 bytes (129 compressed) at 0x00008000 in 0.1 seconds (effective 467.4 kbit/s)...
+Wrote 3072 bytes (129 compressed) at 0x00008000 in 0.1 seconds (effective 467.2 kbit/s)...
 Hash of data verified.
 Compressed 8192 bytes to 47...
 Writing at 0x0000e000... (100 %)
-Wrote 8192 bytes (47 compressed) at 0x0000e000 in 0.1 seconds (effective 623.7 kbit/s)...
+Wrote 8192 bytes (47 compressed) at 0x0000e000 in 0.1 seconds (effective 623.4 kbit/s)...
 Hash of data verified.
-Compressed 567136 bytes to 334283...
-Writing at 0x00010000... (4 %)
-Writing at 0x00019c04... (9 %)
-Writing at 0x000238de... (14 %)
-Writing at 0x0003224d... (19 %)
-Writing at 0x000379aa... (23 %)
-Writing at 0x0003d406... (28 %)
-Writing at 0x000433c2... (33 %)
-Writing at 0x00049439... (38 %)
-Writing at 0x0004f709... (42 %)
-Writing at 0x000552bc... (47 %)
-Writing at 0x0005aa45... (52 %)
-Writing at 0x00060211... (57 %)
-Writing at 0x0006549f... (61 %)
-Writing at 0x0006a8fd... (66 %)
-Writing at 0x0007055c... (71 %)
-Writing at 0x00075f0a... (76 %)
-Writing at 0x0007d52f... (80 %)
-Writing at 0x0008525a... (85 %)
-Writing at 0x0008d627... (90 %)
-Writing at 0x00092b1b... (95 %)
-Writing at 0x000983cb... (100 %)
-Wrote 567136 bytes (334283 compressed) at 0x00010000 in 7.7 seconds (effective 586.9 kbit/s)...
+Compressed 795520 bytes to 436386...
+Writing at 0x00010000... (3 %)
+Writing at 0x00019ae6... (7 %)
+Writing at 0x00024ebe... (11 %)
+Writing at 0x00030c95... (14 %)
+Writing at 0x00042721... (18 %)
+Writing at 0x00047e25... (22 %)
+Writing at 0x0004da45... (25 %)
+Writing at 0x00053406... (29 %)
+Writing at 0x00059489... (33 %)
+Writing at 0x0005f617... (37 %)
+Writing at 0x000658b4... (40 %)
+Writing at 0x0006b50d... (44 %)
+Writing at 0x00070c6e... (48 %)
+Writing at 0x00076620... (51 %)
+Writing at 0x0007b864... (55 %)
+Writing at 0x00080e18... (59 %)
+Writing at 0x0008766d... (62 %)
+Writing at 0x0008f7a0... (66 %)
+Writing at 0x0009940b... (70 %)
+Writing at 0x0009f64d... (74 %)
+Writing at 0x000a51f8... (77 %)
+Writing at 0x000abd40... (81 %)
+Writing at 0x000b392b... (85 %)
+Writing at 0x000bcc9d... (88 %)
+Writing at 0x000c3eea... (92 %)
+Writing at 0x000c93ae... (96 %)
+Writing at 0x000ce8dc... (100 %)
+Wrote 795520 bytes (436386 compressed) at 0x00010000 in 10.4 seconds (effective 614.6 kbit/s)...
 Hash of data verified.
 
 Leaving...
 Hard resetting via RTS pin...
-========================= [SUCCESS] Took 19.03 seconds =========================
+========================= [SUCCESS] Took 25.12 seconds =========================

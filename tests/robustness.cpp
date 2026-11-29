@@ -36,6 +36,18 @@ int main() {
                  "step(tf(1,[1 1]),[0 1 0]);",
                  "step(tf(1,[1 1]),[0 1e30]);",
                  "fprintf('%999999f',1);",
+                 "fprintf('%d',Inf);",
+                 "fprintf('%d',1e30);",
+                 "char(NaN);",
+                 "char(1e30);",
+                 "char(-1);",
+                 "axis([0 Inf 0 1]);",
+                 "axis([0 1 0 NaN]);",
+                 "axis([0 1j 0 1]);",
+                 "upper(Inf);",
+                 "lower(NaN);",
+                 "bin2dec([Inf]);",
+                 "hex2dec([1e30]);",
                  "syms x; int(abs(x),x);",
                  "syms x; limit(abs(x)/x,x,0);"})
     reject(s);
@@ -72,7 +84,7 @@ int main() {
   assert(e.plot.legend[0] == "one");
   assert(e.plot.points() == 15);
   // Random byte/token input must either finish or produce an ordinary diagnostic.
-  const std::string alphabet = "ab0123+-*/^:;=[]()'%,.~ &|\n";
+  const std::string alphabet = "ab0123+-*/^:;=[]()'%,.~ &|\n\xFF\x80";
   for (int trial = 0; trial < 3000; ++trial) {
     std::string s;
     int count = rng() % 70;
@@ -82,6 +94,17 @@ int main() {
     } catch (const std::exception&) {
     }
   }
+  e.run("figure;plot([1 2]);axis([0 3 0 3]);", true);
+  try {
+    e.run("axis([3 0 0 3]);");
+    assert(false);
+  } catch (const Error&) {
+  }
+  assert(e.plot.manual && e.plot.xmin == 0 && e.plot.xmax == 3);
+  e.run("r=sort([2 NaN 1]);assert(r(1)==1);assert(r(2)==2);assert(r(3)~=r(3));", true);
+  e.run("figure;step(tf(1,[1 1]),0:0.1:2);", true);
+  assert(e.plot.curves.size() == 1 &&
+         std::abs(e.plot.curves[0].y.back() - (1 - std::exp(-2))) < 0.0001);
   std::cout << "ROBUSTNESS PASSED: bounds, control flow, complex solves, functions, plots, 3000 "
                "malformed inputs\n";
 }

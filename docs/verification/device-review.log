@@ -1,0 +1,479 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+E (346) esp_core_dump_flash: No core du����ѥѥ���found!
+E (346) esp_core_dump_flash: No core dump partition found!
+SPLASH title at=583 duration=2000
+SPLASH names at=2621 duration=2000
+
+MINIMAT READY heap=303324 flash=4194304 LittleFS=1 labs=10 uptime=5147
+HELP for commands. TEST runs 10 labs. 115200 baud.
+
+> DEVICE
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=ready rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+
+> INVERT ON
+DEVICE SAVED
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+
+> THEME DARK
+DEVICE SAVED
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+
+> INVERT OFF
+DEVICE SAVED
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=0 theme=dark
+
+> DEVICE
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=0 theme=dark
+
+> INVERT ON
+DEVICE SAVED
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+
+> THEME LIGHT
+DEVICE SAVED
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=light
+
+> DEVICE
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=light
+
+> THEME DARK
+DEVICE SAVED
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+
+> CAL RESET
+DEVICE SAVED
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+
+> ROTATE 3
+DEVICE SAVED
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+
+> LCDID
+LCD D3=00 00 00 00 MADCTL=e8 PIXFMT=05
+
+> MAPTOUCH 200 200
+MAPPED 319 239
+
+> ROTATE 1
+DEVICE SAVED
+DEVICE rotation=1 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+
+> LCDID
+LCD D3=00 00 00 00 MADCTL=28 PIXFMT=05
+
+> MAPTOUCH 200 200
+MAPPED 0 0
+
+> ROTATE 180
+DEVICE SAVED
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+
+> DEVICE
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+
+> CAL 200 200 200 3800 0 1
+ERROR invalid device configuration
+
+> CAL 200 3800 200 3800 7 1
+ERROR invalid device configuration
+
+> ROTATE 2
+ERROR invalid device configuration
+
+> RGB 12 16 17 0
+ERROR invalid device configuration
+
+> RGB 4 4 17 0
+ERROR invalid device configuration
+
+> RGB 4 -1 17 0
+ERROR invalid device configuration
+
+> LDR 27 300 3500
+ERROR invalid device configuration
+
+> AUTOBRIGHT ON
+ERROR invalid device configuration
+
+> BRIGHTNESS 0
+ERROR invalid device configuration
+
+> DEVICE
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=error rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+
+> BRIGHTNESS 64
+DEVICE SAVED
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=64 adc=-1 pwm=64 inversion=1 theme=dark
+
+> DEVICE
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=64 adc=-1 pwm=64 inversion=1 theme=dark
+
+> BRIGHTNESS 255
+DEVICE SAVED
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=255 adc=-1 pwm=256 inversion=1 theme=dark
+
+> DEVICE
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=255 adc=-1 pwm=256 inversion=1 theme=dark
+
+> BRIGHTNESS 180
+DEVICE SAVED
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+
+> CAL 200 3800 200 3800 1 1
+DEVICE SAVED
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=1 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+
+> MAPTOUCH 200 3800
+MAPPED 0 239
+
+> CAL RESET
+DEVICE SAVED
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+
+> EDITOR
+
+> TAP 295 12
+TAP OK
+
+> TAP 150 176
+TAP OK
+
+> TAP 150 76
+TAP OK
+
+> RAWTOUCH 3574 3197 600
+RAWTOUCH OK
+
+> RAWTOUCH 414 3197 600
+RAWTOUCH OK
+
+> RAWTOUCH 414 486 600
+RAWTOUCH OK
+
+> RAWTOUCH 3574 486 600
+RAWTOUCH OK
+
+> DEVICE
+DEVICE rotation=3 touch_rotation=1 cal=3800,200,3799,200 swap=0 reference=3 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+
+> MAPTOUCH 3574 3197
+MAPPED 20 40
+
+> MAPTOUCH 414 3197
+MAPPED 300 40
+
+> MAPTOUCH 414 486
+MAPPED 300 220
+
+> MAPTOUCH 3574 486
+MAPPED 20 220
+
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+E (346) esp_core_dump_flash: No core du����ѥѥ���found!
+E (346) esp_core_dump_flash: No core dump partition found!
+SPLASH title at=583 duration=2000
+SPLASH names at=2621 duration=2000
+
+MINIMAT READY heap=303324 flash=4194304 LittleFS=1 labs=10 uptime=5147
+HELP for commands. TEST runs 10 labs. 115200 baud.
+
+> DEVICE
+DEVICE rotation=3 touch_rotation=1 cal=3800,200,3799,200 swap=0 reference=3 phase=ready rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+
+> CAL RESET
+DEVICE SAVED
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+
+UPLOAD OK
+
+> LOAD review_empty.m
+BEGIN SCRIPT
+END SCRIPT
+
+> RUN
+
+[OK] Done in 0 ms heap=302536
+
+UPLOAD OK
+
+> RUN
+INPUT Voltage:
+
+> DEVICE
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=input rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+
+> TAP 20 12
+TAP OK
+
+> DEVICE
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=input rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+
+> 12
+
+[OK] Done in 665 ms heap=302248
+
+> RUN
+INPUT Voltage:
+
+> TAP 295 12
+TAP OK
+
+[ERROR] Line 1: Input cancelled
+
+> DEVICE
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=stopped rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+
+> RUN
+INPUT Voltage:
+
+> (((((((((((((((((((((((((((((((((((1)))))))))))))))))))))))))))))))))))
+
+[ERROR] Line 1: Stack safety limit: simplify nested expressions
+
+ERROR serial line too long; discarded
+
+> assert(2+2==4);
+REPL OK
+
+> BEGIN
+READY send script; .END on its own line finishes; .ABORT cancels
+
+ERROR script limit exceeded; discard until .END or .ABORT
+UPLOAD REJECTED
+
+> assert(2+2==4);
+REPL OK
+
+UPLOAD OK
+
+> SAVE review_quick.m
+Saved review_quick.m
+
+> TAP 292 228
+TAP OK
+
+> TAP 16 204
+TAP OK
+
+> TAP 16 156
+TAP OK
+
+> TAP 48 132
+TAP OK
+
+> BUFFER
+BEGIN SCRIPT
+1+2
+
+END SCRIPT
+
+> SAVE review_quick.m
+Saved review_quick.m
+
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+E (346) esp_core_dump_flash: No core du����ѥѥ���found!
+E (346) esp_core_dump_flash: No core dump partition found!
+SPLASH title at=583 duration=2000
+SPLASH names at=2621 duration=2000
+
+MINIMAT READY heap=303392 flash=4194304 LittleFS=1 labs=10 uptime=4947
+HELP for commands. TEST runs 10 labs. 115200 baud.
+
+> BUFFER
+BEGIN SCRIPT
+1+2
+
+END SCRIPT
+
+> clf;for k=1:50;disp(k);end;
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+REPL OK
+
+> TAP 245 228
+TAP OK
+
+> TAP 245 228
+TAP OK
+
+> TAP 245 228
+TAP OK
+
+> TAP 245 228
+TAP OK
+
+> TAP 245 228
+TAP OK
+
+> TAP 245 228
+TAP OK
+
+> STATUS
+READY heap=302588 min_heap=293260 stack=25456 file=review_quick.m view=1 bytes=4 fs=1 scroll=33 dirty=0 input=0
+
+> TAP 295 228
+TAP OK
+
+> STATUS
+READY heap=302588 min_heap=293260 stack=25456 file=review_quick.m view=1 bytes=4 fs=1 scroll=23 dirty=0 input=0
+
+> char(NaN);
+ERROR Line 1: Character code must be an integer 0..255
+
+> DEVICE
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=error rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+
+> assert(2+2==4);
+REPL OK
+
+> char(1e30);
+ERROR Line 1: Character code must be an integer 0..255
+
+> DEVICE
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=error rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+
+> assert(2+2==4);
+REPL OK
+
+> fprintf('%d',Inf);
+ERROR Line 1: fprintf integer out of range
+
+> DEVICE
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=error rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+
+> assert(2+2==4);
+REPL OK
+
+> fprintf('%d',1e30);
+ERROR Line 1: fprintf integer out of range
+
+> DEVICE
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=error rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+
+> assert(2+2==4);
+REPL OK
+
+> figure;step(tf(1,[1 1]),0:0.1:2);
+REPL OK
+
+> REMOVE review_empty.m
+REMOVED review_empty.m
+
+> REMOVE review_input.m
+REMOVED review_input.m
+
+> REMOVE review_quick.m
+REMOVED review_quick.m
+
+> ROTATE 3
+DEVICE SAVED
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+
+> INVERT ON
+DEVICE SAVED
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+
+> THEME DARK
+DEVICE SAVED
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+
+> BRIGHTNESS 180
+DEVICE SAVED
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+
+> CAL RESET
+DEVICE SAVED
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+
+> LOAD lab03_plotting.m
+BEGIN SCRIPT
+% Experiment 3 - RC circuit curves
+clear; figure;
+t=linspace(0,0.05,160); R=1000; C=0.00001;
+vc=5*(1-exp(-t/(R*C))); vr=5-vc;
+plot(t,vc,'g-'); hold on; plot(t,vr,'r-');
+grid on; title('RC charge: green Vc / red Vr');
+xlabel('Time (s)'); ylabel('Voltage (V)');
+assert(abs(vc(end)-4.96631)<0.001);
+disp('Lab 03 OK');
+END SCRIPT
+
+> EDITOR
+
+> DEVICE
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=ready rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark

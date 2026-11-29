@@ -8,14 +8,16 @@ load:0x3fff0030,len:1184
 load:0x40078000,len:13232
 load:0x40080400,len:3028
 entry 0x400805e4
-E (262) esp_core_dump_flash: No core du����ѥѥ���found!
-E (262) esp_core_dump_flash: No core dump partition found!
+E (346) esp_core_dump_flash: No core du����ѥѥ���found!
+E (346) esp_core_dump_flash: No core dump partition found!
+SPLASH title at=583 duration=2000
+SPLASH names at=2621 duration=2000
 
-MINIMAT READY heap=318676 flash=4194304 LittleFS=1 labs=10
+MINIMAT READY heap=302964 flash=4194304 LittleFS=1 labs=10 uptime=5085
 HELP for commands. TEST runs 10 labs. 115200 baud.
 
 > STATUS
-READY heap=318724 min_heap=308528 stack=30368 file=lab03_plotting.m view=0 bytes=315 fs=1
+READY heap=303012 min_heap=292880 stack=30304 file=lab03_plotting.m view=0 bytes=315 fs=1 scroll=0 dirty=0 input=0
 
 UPLOAD OK
 
@@ -280,7 +282,7 @@ Labs 1 and 4, all days
 50  100  150  200  250  300  350  400  450  500
 Lab 01 OK
 
-[OK] Done in 25 ms heap=314356
+[OK] Done in 31 ms heap=298220
 
 > LOAD lab02_statistics.m
 BEGIN SCRIPT
@@ -316,7 +318,7 @@ Resistor powers
 0.81  0.368182  0.245455
 Lab 02 OK
 
-[OK] Done in 40 ms heap=314004
+[OK] Done in 48 ms heap=297852
 
 > LOAD lab03_plotting.m
 BEGIN SCRIPT
@@ -334,7 +336,7 @@ END SCRIPT
 > RUN
 Lab 03 OK
 
-[OK] Done in 31 ms heap=306028
+[OK] Done in 36 ms heap=289868
 
 > LOAD lab04_complex.m
 BEGIN SCRIPT
@@ -356,7 +358,7 @@ Current = 1.2000 A, phase = 0.48 deg
 Power factor = 1.0000
 Lab 04 OK
 
-[OK] Done in 25 ms heap=309496
+[OK] Done in 29 ms heap=293324
 
 > LOAD lab05_decisions.m
 BEGIN SCRIPT
@@ -381,7 +383,7 @@ Power = 0.54 W
 Resistor overloaded
 Lab 05 OK
 
-[OK] Done in 13 ms heap=310204
+[OK] Done in 15 ms heap=294028
 
 > LOAD lab06_loops.m
 BEGIN SCRIPT
@@ -418,7 +420,7 @@ Resistor powers
 First sum above 100: N=14 S=105
 Lab 06 OK
 
-[OK] Done in 136 ms heap=309380
+[OK] Done in 184 ms heap=293248
 
 > LOAD lab07_text_bits.m
 BEGIN SCRIPT
@@ -449,7 +451,7 @@ Load current = 0.35 A
 5D
 Lab 07 OK
 
-[OK] Done in 52 ms heap=309032
+[OK] Done in 59 ms heap=292868
 
 > LOAD lab08_systems.m
 BEGIN SCRIPT
@@ -488,7 +490,7 @@ Symbolic system solutions
 2.77778  4.6875  5
 Lab 08 OK
 
-[OK] Done in 84 ms heap=306508
+[OK] Done in 104 ms heap=290320
 
 > LOAD lab09_calculus.m
 BEGIN SCRIPT
@@ -524,7 +526,7 @@ Derivative
 ((-4*x)+(4*(x^3)))
 Lab 09 OK
 
-[OK] Done in 1032 ms heap=304192
+[OK] Done in 1327 ms heap=288068
 
 > LOAD lab10_signals.m
 BEGIN SCRIPT
@@ -548,20 +550,20 @@ END SCRIPT
 SNR = 16.48 dB
 Lab 10 OK
 
-[OK] Done in 1834 ms heap=297388
+[OK] Done in 7523 ms heap=281232
 
 UPLOAD OK
 
 > RUN
 Symbolic and anonymous function tests OK
 
-[OK] Done in 276 ms heap=299560
+[OK] Done in 328 ms heap=283400
 
 UPLOAD OK
 
 > RUN
 
-[OK] Done in 29 ms heap=311856
+[OK] Done in 35 ms heap=295712
 
 > TEST
 TEST lab01_matrices.m
@@ -575,7 +577,7 @@ Labs 1 and 4, all days
 30  28  32  31  29
 50  100  150  200  250  300  350  400  450  500
 Lab 01 OK
-PASS lab01_matrices.m heap=312432 stack=15552
+PASS lab01_matrices.m heap=296284 stack=15072
 TEST lab02_statistics.m
 Size / column mean / row mean
 3  5
@@ -593,28 +595,28 @@ Column maxima / sorted values
 Resistor powers
 0.81  0.368182  0.245455
 Lab 02 OK
-PASS lab02_statistics.m heap=311892 stack=15552
+PASS lab02_statistics.m heap=295792 stack=15072
 TEST lab03_plotting.m
 Lab 03 OK
-PASS lab03_plotting.m heap=303992 stack=15552
+PASS lab03_plotting.m heap=287836 stack=15072
 TEST lab04_complex.m
 Z (ohm)
 100-0.83012i
 Current = 1.2000 A, phase = 0.48 deg
 Power factor = 1.0000
 Lab 04 OK
-PASS lab04_complex.m heap=310984 stack=15552
+PASS lab04_complex.m heap=294844 stack=15072
 TEST lab05_decisions.m
 Power = 0.54 W
 Resistor overloaded
 Lab 05 OK
-PASS lab05_decisions.m heap=311668 stack=15552
+PASS lab05_decisions.m heap=295504 stack=15072
 TEST lab06_loops.m
 Resistor powers
 0.81  0.405  0.27  0.2025  0.162
 First sum above 100: N=14 S=105
 Lab 06 OK
-PASS lab06_loops.m heap=310904 stack=15552
+PASS lab06_loops.m heap=294732 stack=15072
 TEST lab07_text_bits.m
 Vol
 VOLTAGE
@@ -625,7 +627,7 @@ Load current = 0.35 A
 0  1  0  1  1  1  0  1
 5D
 Lab 07 OK
-PASS lab07_text_bits.m heap=310528 stack=15552
+PASS lab07_text_bits.m heap=294384 stack=15072
 TEST lab08_systems.m
 Mesh currents (A)
 1.26316
@@ -642,18 +644,18 @@ Symbolic system solutions
 -4
 2.77778  4.6875  5
 Lab 08 OK
-PASS lab08_systems.m heap=308084 stack=15552
+PASS lab08_systems.m heap=291912 stack=15072
 TEST lab09_calculus.m
 Integrated current = 1.9955 C
 Derivative
 ((-4*x)+(4*(x^3)))
 Lab 09 OK
-PASS lab09_calculus.m heap=300012 stack=15552
+PASS lab09_calculus.m heap=283848 stack=15072
 TEST lab10_signals.m
 SNR = 16.48 dB
 Lab 10 OK
-PASS lab10_signals.m heap=293184 stack=15552
-TEST SUMMARY 10/10 heap_before=311576 heap_after=310700 min_heap=217924
+PASS lab10_signals.m heap=277060 stack=15072
+TEST SUMMARY 10/10 heap_before=295432 heap_after=294564 min_heap=200248
 
 > TEST
 TEST lab01_matrices.m
@@ -667,7 +669,7 @@ Labs 1 and 4, all days
 30  28  32  31  29
 50  100  150  200  250  300  350  400  450  500
 Lab 01 OK
-PASS lab01_matrices.m heap=309824 stack=15552
+PASS lab01_matrices.m heap=293672 stack=15072
 TEST lab02_statistics.m
 Size / column mean / row mean
 3  5
@@ -685,28 +687,28 @@ Column maxima / sorted values
 Resistor powers
 0.81  0.368182  0.245455
 Lab 02 OK
-PASS lab02_statistics.m heap=309664 stack=15552
+PASS lab02_statistics.m heap=293508 stack=15072
 TEST lab03_plotting.m
 Lab 03 OK
-PASS lab03_plotting.m heap=301764 stack=15552
+PASS lab03_plotting.m heap=285604 stack=15072
 TEST lab04_complex.m
 Z (ohm)
 100-0.83012i
 Current = 1.2000 A, phase = 0.48 deg
 Power factor = 1.0000
 Lab 04 OK
-PASS lab04_complex.m heap=309520 stack=15552
+PASS lab04_complex.m heap=293376 stack=15072
 TEST lab05_decisions.m
 Power = 0.54 W
 Resistor overloaded
 Lab 05 OK
-PASS lab05_decisions.m heap=310200 stack=15552
+PASS lab05_decisions.m heap=294060 stack=15072
 TEST lab06_loops.m
 Resistor powers
 0.81  0.405  0.27  0.2025  0.162
 First sum above 100: N=14 S=105
 Lab 06 OK
-PASS lab06_loops.m heap=309412 stack=15552
+PASS lab06_loops.m heap=293260 stack=15072
 TEST lab07_text_bits.m
 Vol
 VOLTAGE
@@ -717,7 +719,7 @@ Load current = 0.35 A
 0  1  0  1  1  1  0  1
 5D
 Lab 07 OK
-PASS lab07_text_bits.m heap=309028 stack=15552
+PASS lab07_text_bits.m heap=292868 stack=15072
 TEST lab08_systems.m
 Mesh currents (A)
 1.26316
@@ -734,18 +736,18 @@ Symbolic system solutions
 -4
 2.77778  4.6875  5
 Lab 08 OK
-PASS lab08_systems.m heap=306584 stack=15552
+PASS lab08_systems.m heap=290428 stack=15072
 TEST lab09_calculus.m
 Integrated current = 1.9955 C
 Derivative
 ((-4*x)+(4*(x^3)))
 Lab 09 OK
-PASS lab09_calculus.m heap=300028 stack=15552
+PASS lab09_calculus.m heap=283848 stack=15072
 TEST lab10_signals.m
 SNR = 16.48 dB
 Lab 10 OK
-PASS lab10_signals.m heap=293180 stack=15552
-TEST SUMMARY 10/10 heap_before=310780 heap_after=310708 min_heap=217824
+PASS lab10_signals.m heap=277060 stack=15072
+TEST SUMMARY 10/10 heap_before=294644 heap_after=294564 min_heap=200160
 
 > TEST
 TEST lab01_matrices.m
@@ -759,7 +761,7 @@ Labs 1 and 4, all days
 30  28  32  31  29
 50  100  150  200  250  300  350  400  450  500
 Lab 01 OK
-PASS lab01_matrices.m heap=309844 stack=15552
+PASS lab01_matrices.m heap=293664 stack=15072
 TEST lab02_statistics.m
 Size / column mean / row mean
 3  5
@@ -777,28 +779,28 @@ Column maxima / sorted values
 Resistor powers
 0.81  0.368182  0.245455
 Lab 02 OK
-PASS lab02_statistics.m heap=309676 stack=15552
+PASS lab02_statistics.m heap=293552 stack=15072
 TEST lab03_plotting.m
 Lab 03 OK
-PASS lab03_plotting.m heap=301764 stack=15552
+PASS lab03_plotting.m heap=285624 stack=15072
 TEST lab04_complex.m
 Z (ohm)
 100-0.83012i
 Current = 1.2000 A, phase = 0.48 deg
 Power factor = 1.0000
 Lab 04 OK
-PASS lab04_complex.m heap=309520 stack=15552
+PASS lab04_complex.m heap=293376 stack=15072
 TEST lab05_decisions.m
 Power = 0.54 W
 Resistor overloaded
 Lab 05 OK
-PASS lab05_decisions.m heap=310204 stack=15552
+PASS lab05_decisions.m heap=294040 stack=15072
 TEST lab06_loops.m
 Resistor powers
 0.81  0.405  0.27  0.2025  0.162
 First sum above 100: N=14 S=105
 Lab 06 OK
-PASS lab06_loops.m heap=309380 stack=15552
+PASS lab06_loops.m heap=293216 stack=15072
 TEST lab07_text_bits.m
 Vol
 VOLTAGE
@@ -809,7 +811,7 @@ Load current = 0.35 A
 0  1  0  1  1  1  0  1
 5D
 Lab 07 OK
-PASS lab07_text_bits.m heap=309032 stack=15552
+PASS lab07_text_bits.m heap=292872 stack=15072
 TEST lab08_systems.m
 Mesh currents (A)
 1.26316
@@ -826,18 +828,18 @@ Symbolic system solutions
 -4
 2.77778  4.6875  5
 Lab 08 OK
-PASS lab08_systems.m heap=306580 stack=15552
+PASS lab08_systems.m heap=290420 stack=15072
 TEST lab09_calculus.m
 Integrated current = 1.9955 C
 Derivative
 ((-4*x)+(4*(x^3)))
 Lab 09 OK
-PASS lab09_calculus.m heap=300036 stack=15552
+PASS lab09_calculus.m heap=283864 stack=15072
 TEST lab10_signals.m
 SNR = 16.48 dB
 Lab 10 OK
-PASS lab10_signals.m heap=293132 stack=15552
-TEST SUMMARY 10/10 heap_before=310788 heap_after=310700 min_heap=217824
+PASS lab10_signals.m heap=277068 stack=15072
+TEST SUMMARY 10/10 heap_before=294644 heap_after=294564 min_heap=200160
 
 > EDITOR
 
@@ -848,7 +850,7 @@ TAP OK
 TAP OK
 
 > STATUS
-READY heap=311108 min_heap=217824 stack=15552 file=verification.m view=0 bytes=0 fs=1
+READY heap=294876 min_heap=200160 stack=15072 file=verification.m view=0 bytes=0 fs=1 scroll=0 dirty=1 input=0
 
 > TAP 16 204
 TAP OK
@@ -903,7 +905,7 @@ Saved touchcheck.m
 > RUN
 3
 
-[OK] Done in 3 ms heap=310876
+[OK] Done in 3 ms heap=294656
 
 > BUFFER
 BEGIN SCRIPT
@@ -950,7 +952,7 @@ INPUT Voltage:
 > 12
 INPUT PASS
 
-[OK] Done in 213 ms heap=310712
+[OK] Done in 213 ms heap=294472
 
 > RUN
 INPUT Voltage:
@@ -976,7 +978,7 @@ END SCRIPT
 > RUN
 Lab 03 OK
 
-[OK] Done in 31 ms heap=302072
+[OK] Done in 36 ms heap=285836
 
 > EDITOR
 
@@ -984,7 +986,7 @@ Lab 03 OK
 TOUCH raw=0,0 pressure=0 irq=1
 
 > LCDID
-LCD D3=00 00 00 00 MADCTL=28 PIXFMT=05
+LCD D3=00 00 00 00 MADCTL=e8 PIXFMT=05
 
 > STATUS
-READY heap=302128 min_heap=217824 stack=7744 file=lab03_plotting.m view=0 bytes=315 fs=1
+READY heap=285884 min_heap=200160 stack=9168 file=lab03_plotting.m view=0 bytes=315 fs=1 scroll=0 dirty=0 input=0

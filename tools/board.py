@@ -7,8 +7,7 @@ class Board:
  def __init__(self, port='/dev/ttyUSB0'):
   self.s=serial.Serial(port,115200,timeout=.05)
   self.s.dtr=False; self.s.rts=False
-  time.sleep(1.4)
-  self.boot=self.drain(.3)
+  self.boot=self.until('HELP for commands.',timeout=12)
  def drain(self, seconds=.3):
   end=time.monotonic()+seconds; result=bytearray()
   while time.monotonic()<end:

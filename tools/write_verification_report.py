@@ -10,7 +10,11 @@ full=root/'output/firmware/minimat-cyd-2.4-full.bin'
 assert sha(app)==sha(root/'.pio/build/cyd/firmware.bin')
 assert 'ALL TESTS PASSED' in read('native.log') and 'ROBUSTNESS PASSED' in read('native.log')
 board=read('board.log');final=read('final-check.log')
-summaries=re.findall(r'TEST SUMMARY (\d+)/10 heap_before=(\d+) heap_after=(\d+) min_heap=(\d+)',board)
+build=read('build-upload.log')
+ram=re.search(r'RAM:.*used (\d+) bytes',build).group(1)
+flash=re.search(r'Flash:.*used (\d+) bytes',build).group(1)
+suite_log=read('repeated-suites.log') if (root/'docs/verification/repeated-suites.log').exists() else board
+summaries=re.findall(r'TEST SUMMARY (\d+)/10 heap_before=(\d+) heap_after=(\d+) min_heap=(\d+)',suite_log)
 assert len(summaries)==3 and all(x[0]=='10' for x in summaries)
 assert final.count('[OK]')==10
 assert 'file=lab03_plotting.m view=0' in final
@@ -18,7 +22,7 @@ assert not any(s in board+final+read('limits.log') for s in ['Guru Meditation','
 header=(root/'include/BuiltinLabs.h').read_text()
 for p in (root/'data').glob('*.m'):assert p.read_text() in header,p
 sources=[root/'platformio.ini',root/'partitions.csv']
-for pattern in ['src/*.cpp','lib/MiniMat/*.cpp','lib/MiniMat/*.h','include/*.h','data/*.m']:
+for pattern in ['src/*.cpp','lib/MiniMat/*.cpp','lib/MiniMat/*.h','lib/DeviceSupport/*.h','include/*.h','data/*.m']:
  sources.extend(sorted(root.glob(pattern)))
 manifest={
  'verified_at':datetime.now(ZoneInfo('Asia/Baghdad')).isoformat(),
@@ -29,6 +33,10 @@ manifest={
  'repeated_lab_suites':[{'passed':int(n),'heap_before':int(a),'heap_after':int(b),'minimum_free_heap_bytes':int(c)} for n,a,b,c in summaries],
  'final_status':re.findall(r'READY heap=.*',final)[-1],
  'physical_stylus_tested':False,
+ 'rgb_pins_pending':True,
+ 'ldr_pin_pending':True,
+ 'default_rotation':3,
+ 'default_inversion':True,
  'boot_lab_provisioning_verified':(root/'docs/verification/provisioning.log').exists(),
 }
 (root/'docs/verification/manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
@@ -41,7 +49,7 @@ The firmware is flashed on the connected ESP32. The device was left in the edito
 
 | Requirement | Evidence |
 | --- | --- |
-| Lightweight C++ float/complex matrix interpreter; no Octave | `lib/MiniMat/`; final build: 23,204 bytes static RAM, 566,765 bytes program flash |
+| Lightweight C++ float/complex matrix interpreter; no Octave | `lib/MiniMat/`; final build: {int(ram):,} bytes static RAM, {int(flash):,} bytes program flash |
 | Required matrix operators, indexing, constructors and maths | [Native tests](native.log), [core tests](../../tests/core.cpp), [manual helpers](../../tests/manual_helpers.m), and on-device assertions in [board log](board.log) |
 | `for`, `while`, `if/elseif/else/end`, nested execution | Core tests, labs 5–6, and [resource-limit recovery](limits.log) |
 | `conv`, `fft`, `ifft`, `filter`, `tf`, `step` | Lab 10 assertions executed on-device; core tests also check feedback filtering and a first-order step response |
@@ -50,14 +58,20 @@ The firmware is flashed on the connected ESP32. The device was left in the edito
 | Editor, keyboard, Save As, file picker, Clear, Back | Production tap-dispatch tests in [board log](board.log) and [UI/storage log](ui-storage.log); actual [editor LCD readback](editor.png) |
 | Auto-scaled plots, labels, grid, hold, stem, subplots, console | Actual LCD readbacks: [RC plot](plot.png), [subplots/stem](subplots.png), [console](console.png) |
 | Compile and flash connected ESP32 | [Build/upload log](build-upload.log), including esptool flash hash verification |
-| Ten labs without heap/stack crashes | Three consecutive firmware suites each passed 10/10. Lowest free heap recorded in those suites: **{minimum:,} bytes**. [Board log](board.log) records stack watermarks and recovery checks |
+| Ten labs without heap/stack crashes | Three consecutive firmware suites each passed 10/10. Lowest free heap recorded in those suites: **{minimum:,} bytes**. [Repeated-suite log](repeated-suites.log) records the current binary; [board log](board.log) records broader interaction/recovery checks |
 | Cleanup and persistence | [Cleanup record](filesystem-cleanup.json) and [final reboot/readback/execution check](final-check.log) |
 
-Native tests passed with AddressSanitizer and UndefinedBehaviorSanitizer, including 100 randomized complex linear-system residual checks and 3,000 malformed scripts. Hardware tests also verified input, cancellation, oversized arrays, execution limits, deep nesting, recursion, and workspace exhaustion, followed by successful interpreter reuse.
+Native tests passed with AddressSanitizer, UndefinedBehaviorSanitizer and float-cast-overflow checks, including 100 randomized complex linear-system residual checks and 3,000 malformed scripts. Hardware tests also verified input, cancellation, oversized arrays, execution limits, deep nesting, recursion, and workspace exhaustion, followed by successful interpreter reuse.
 
 The keyboard/menu tests injected coordinates into the same handler called by XPT2046. The actual touch controller responded over the shared SPI bus and reported idle pressure zero. **Physical stylus presses were not performed remotely.** Four-point calibration is available under MENU if taps need adjustment. LCD screenshots were read from the display's memory, rather than rendered by a host mock.
 
-This is the documented MATLAB R2011-style educational subset, with single-precision numeric arrays and bounded symbolic/control functionality. See the [project guide](../../README.md) for supported syntax and limits. `step` returns numeric response samples, which can be passed to `plot`; full MATLAB toolbox/window-manager behavior is outside this mini-interpreter.
+Device settings and edge-case review: [hardware review](device-review.log), [device menu/input checks](device-final.log), [conversion guards](conversion-edges.log), and [extreme plotting checks](plot-edges.log). Static calibration, sampling rotation, display flip, colour defaults and optional GPIOs are in [DeviceConfig.h](../../include/DeviceConfig.h). Settings are versioned/checksummed in NVS.
+
+Startup shows the green, doubled-size [title](splash-title.png) for two seconds, then the [five names](splash-names.png) for two seconds. The same production drawing routines were previewed for these memory readbacks; Serial timestamps verify the timed boot transitions. [Display settings](device-settings.png), a [light editor](editor-light.png), and the [unassigned step-response plot](step.png) were also captured. Inversion defaults ON for the reported panel. LCD-memory screenshots cannot measure optical inversion; the physical setting can be toggled from the menu.
+
+RGB status logic and optional LDR mapping are implemented and tested, but **physical RGB/LDR activation is pending the GPIO assignments and LED polarity**. No unknown outputs or ADC input are enabled.
+
+This is the documented MATLAB R2011-style educational subset, with single-precision numeric arrays and bounded symbolic/control functionality. See the [project guide](../../README.md) for supported syntax and limits. `step` returns response samples when assigned and draws a response when called without an assignment; full MATLAB toolbox/window-manager behavior is outside this mini-interpreter.
 
 The SDK's boot message about a missing core-dump partition is a configuration diagnostic; the lab suites did not produce a panic, stack-smashing report, or crash reset.
 

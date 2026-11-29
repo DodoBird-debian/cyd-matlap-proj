@@ -84,3 +84,4 @@ Manual helper functions OK
 PASS tests/manual_helpers.m
 ALL TESTS PASSED
 ROBUSTNESS PASSED: bounds, control flow, complex solves, functions, plots, 3000 malformed inputs
+DEVICE TESTS PASSED: rotation, mirrored/swapped calibration, jitter, corrupt settings, pin conflicts, brightness, LED phases

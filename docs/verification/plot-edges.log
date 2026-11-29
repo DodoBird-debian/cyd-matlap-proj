@@ -1,0 +1,43 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+E (347) esp_core_dump_flash: No core du����ѥѥ���found!
+E (347) esp_core_dump_flash: No core dump partition found!
+SPLASH title at=583 duration=2000
+SPLASH names at=2621 duration=2000
+
+MINIMAT READY heap=302964 flash=4194304 LittleFS=1 labs=10 uptime=5156
+HELP for commands. TEST runs 10 labs. 115200 baud.
+
+figure;plot([-3e38 3e38],[0 1]);
+REPL OK
+
+READY heap=302144 min_heap=292880 stack=23520 file=lab03_plotting.m view=1 bytes=315 fs=1 scroll=0 dirty=0 input=0
+
+figure;plot([3e38 3e38],[3e38 3e38],'o');
+REPL OK
+
+READY heap=302096 min_heap=292880 stack=23520 file=lab03_plotting.m view=1 bytes=315 fs=1 scroll=0 dirty=0 input=0
+
+figure;plot([NaN Inf],[NaN -Inf]);
+REPL OK
+
+READY heap=302096 min_heap=292880 stack=23520 file=lab03_plotting.m view=1 bytes=315 fs=1 scroll=0 dirty=0 input=0
+
+figure;stem([-3e38 3e38],[3e38 -3e38]);
+REPL OK
+
+READY heap=302096 min_heap=292880 stack=23520 file=lab03_plotting.m view=1 bytes=315 fs=1 scroll=0 dirty=0 input=0
+
+axis([0 Inf 0 1]);
+ERROR Line 1: Axis bounds must be finite real numbers
+
+axis([0 1 0 NaN]);
+ERROR Line 1: Axis bounds must be finite real numbers

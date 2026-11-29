@@ -1,0 +1,294 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+E (347) esp_core_dump_flash: No core du����ѥѥ���found!
+E (347) esp_core_dump_flash: No core dump partition found!
+SPLASH title at=583 duration=2000
+SPLASH names at=2621 duration=2000
+
+MINIMAT READY heap=302964 flash=4194304 LittleFS=1 labs=10 uptime=5191
+HELP for commands. TEST runs 10 labs. 115200 baud.
+
+TEST lab01_matrices.m
+Energy table (kWh)
+12  15  18  14  16
+20  22  25  21  24
+8  9  10  11  12
+30  28  32  31  29
+Labs 1 and 4, all days
+12  15  18  14  16
+30  28  32  31  29
+50  100  150  200  250  300  350  400  450  500
+Lab 01 OK
+PASS lab01_matrices.m heap=301192 stack=22352
+TEST lab02_statistics.m
+Size / column mean / row mean
+3  5
+46.3333  53  57.3333  49.6667  46
+55.8
+41
+54.6
+Column maxima / sorted values
+55  59  65  56  51
+36  42  47  41  39
+48  58  60  52  48
+55  59  65  56  51
+-4  4
+-3  3
+Resistor powers
+0.81  0.368182  0.245455
+Lab 02 OK
+PASS lab02_statistics.m heap=300128 stack=22352
+TEST lab03_plotting.m
+Lab 03 OK
+PASS lab03_plotting.m heap=292152 stack=17536
+TEST lab04_complex.m
+Z (ohm)
+100-0.83012i
+Current = 1.2000 A, phase = 0.48 deg
+Power factor = 1.0000
+Lab 04 OK
+PASS lab04_complex.m heap=299864 stack=17536
+TEST lab05_decisions.m
+Power = 0.54 W
+Resistor overloaded
+Lab 05 OK
+PASS lab05_decisions.m heap=300592 stack=17536
+TEST lab06_loops.m
+Resistor powers
+0.81  0.405  0.27  0.2025  0.162
+First sum above 100: N=14 S=105
+Lab 06 OK
+PASS lab06_loops.m heap=298828 stack=17536
+TEST lab07_text_bits.m
+Vol
+VOLTAGE
+65  66  67
+ABC
+Load current = 0.35 A
+01011101
+0  1  0  1  1  1  0  1
+5D
+Lab 07 OK
+PASS lab07_text_bits.m heap=298480 stack=17536
+TEST lab08_systems.m
+Mesh currents (A)
+1.26316
+0.315789
+Roots of x^2-5x+6
+3
+2
+(((8+(12*x))+(6*(x^2)))+(x^3))
+(3+x)
+Symbolic system solutions
+4
+-3
+3
+-4
+2.77778  4.6875  5
+Lab 08 OK
+PASS lab08_systems.m heap=295948 stack=17536
+TEST lab09_calculus.m
+Integrated current = 1.9955 C
+Derivative
+((-4*x)+(4*(x^3)))
+Lab 09 OK
+PASS lab09_calculus.m heap=289360 stack=17536
+TEST lab10_signals.m
+SNR = 16.48 dB
+Lab 10 OK
+PASS lab10_signals.m heap=282548 stack=16880
+TEST SUMMARY 10/10 heap_before=302680 heap_after=300068 min_heap=242000
+
+TEST lab01_matrices.m
+Energy table (kWh)
+12  15  18  14  16
+20  22  25  21  24
+8  9  10  11  12
+30  28  32  31  29
+Labs 1 and 4, all days
+12  15  18  14  16
+30  28  32  31  29
+50  100  150  200  250  300  350  400  450  500
+Lab 01 OK
+PASS lab01_matrices.m heap=299204 stack=16880
+TEST lab02_statistics.m
+Size / column mean / row mean
+3  5
+46.3333  53  57.3333  49.6667  46
+55.8
+41
+54.6
+Column maxima / sorted values
+55  59  65  56  51
+36  42  47  41  39
+48  58  60  52  48
+55  59  65  56  51
+-4  4
+-3  3
+Resistor powers
+0.81  0.368182  0.245455
+Lab 02 OK
+PASS lab02_statistics.m heap=299044 stack=16880
+TEST lab03_plotting.m
+Lab 03 OK
+PASS lab03_plotting.m heap=291128 stack=16880
+TEST lab04_complex.m
+Z (ohm)
+100-0.83012i
+Current = 1.2000 A, phase = 0.48 deg
+Power factor = 1.0000
+Lab 04 OK
+PASS lab04_complex.m heap=298872 stack=16880
+TEST lab05_decisions.m
+Power = 0.54 W
+Resistor overloaded
+Lab 05 OK
+PASS lab05_decisions.m heap=299556 stack=16880
+TEST lab06_loops.m
+Resistor powers
+0.81  0.405  0.27  0.2025  0.162
+First sum above 100: N=14 S=105
+Lab 06 OK
+PASS lab06_loops.m heap=298768 stack=16880
+TEST lab07_text_bits.m
+Vol
+VOLTAGE
+65  66  67
+ABC
+Load current = 0.35 A
+01011101
+0  1  0  1  1  1  0  1
+5D
+Lab 07 OK
+PASS lab07_text_bits.m heap=298392 stack=16880
+TEST lab08_systems.m
+Mesh currents (A)
+1.26316
+0.315789
+Roots of x^2-5x+6
+3
+2
+(((8+(12*x))+(6*(x^2)))+(x^3))
+(3+x)
+Symbolic system solutions
+4
+-3
+3
+-4
+2.77778  4.6875  5
+Lab 08 OK
+PASS lab08_systems.m heap=295956 stack=16880
+TEST lab09_calculus.m
+Integrated current = 1.9955 C
+Derivative
+((-4*x)+(4*(x^3)))
+Lab 09 OK
+PASS lab09_calculus.m heap=289392 stack=16880
+TEST lab10_signals.m
+SNR = 16.48 dB
+Lab 10 OK
+PASS lab10_signals.m heap=282552 stack=16880
+TEST SUMMARY 10/10 heap_before=300148 heap_after=300056 min_heap=241936
+
+TEST lab01_matrices.m
+Energy table (kWh)
+12  15  18  14  16
+20  22  25  21  24
+8  9  10  11  12
+30  28  32  31  29
+Labs 1 and 4, all days
+12  15  18  14  16
+30  28  32  31  29
+50  100  150  200  250  300  350  400  450  500
+Lab 01 OK
+PASS lab01_matrices.m heap=299192 stack=16880
+TEST lab02_statistics.m
+Size / column mean / row mean
+3  5
+46.3333  53  57.3333  49.6667  46
+55.8
+41
+54.6
+Column maxima / sorted values
+55  59  65  56  51
+36  42  47  41  39
+48  58  60  52  48
+55  59  65  56  51
+-4  4
+-3  3
+Resistor powers
+0.81  0.368182  0.245455
+Lab 02 OK
+PASS lab02_statistics.m heap=299024 stack=16880
+TEST lab03_plotting.m
+Lab 03 OK
+PASS lab03_plotting.m heap=291128 stack=16880
+TEST lab04_complex.m
+Z (ohm)
+100-0.83012i
+Current = 1.2000 A, phase = 0.48 deg
+Power factor = 1.0000
+Lab 04 OK
+PASS lab04_complex.m heap=298864 stack=16880
+TEST lab05_decisions.m
+Power = 0.54 W
+Resistor overloaded
+Lab 05 OK
+PASS lab05_decisions.m heap=299556 stack=16880
+TEST lab06_loops.m
+Resistor powers
+0.81  0.405  0.27  0.2025  0.162
+First sum above 100: N=14 S=105
+Lab 06 OK
+PASS lab06_loops.m heap=298780 stack=16880
+TEST lab07_text_bits.m
+Vol
+VOLTAGE
+65  66  67
+ABC
+Load current = 0.35 A
+01011101
+0  1  0  1  1  1  0  1
+5D
+Lab 07 OK
+PASS lab07_text_bits.m heap=298404 stack=16880
+TEST lab08_systems.m
+Mesh currents (A)
+1.26316
+0.315789
+Roots of x^2-5x+6
+3
+2
+(((8+(12*x))+(6*(x^2)))+(x^3))
+(3+x)
+Symbolic system solutions
+4
+-3
+3
+-4
+2.77778  4.6875  5
+Lab 08 OK
+PASS lab08_systems.m heap=295948 stack=16880
+TEST lab09_calculus.m
+Integrated current = 1.9955 C
+Derivative
+((-4*x)+(4*(x^3)))
+Lab 09 OK
+PASS lab09_calculus.m heap=289364 stack=16880
+TEST lab10_signals.m
+SNR = 16.48 dB
+Lab 10 OK
+PASS lab10_signals.m heap=282556 stack=16880
+TEST SUMMARY 10/10 heap_before=300136 heap_after=300068 min_heap=241936
+
+READY heap=299836 min_heap=241936 stack=16880 file=lab03_plotting.m view=0 bytes=315 fs=1 scroll=0 dirty=0 input=0
+
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark

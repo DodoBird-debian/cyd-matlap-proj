@@ -8,10 +8,12 @@ load:0x3fff0030,len:1184
 load:0x40078000,len:13232
 load:0x40080400,len:3028
 entry 0x400805e4
-E (262) esp_core_dump_flash: No core du����ѥѥ���found!
-E (262) esp_core_dump_flash: No core dump partition found!
+E (347) esp_core_dump_flash: No core du����ѥѥ���found!
+E (347) esp_core_dump_flash: No core dump partition found!
+SPLASH title at=583 duration=2000
+SPLASH names at=2621 duration=2000
 
-MINIMAT READY heap=318676 flash=4194304 LittleFS=1 labs=10
+MINIMAT READY heap=302964 flash=4194304 LittleFS=1 labs=10 uptime=5237
 HELP for commands. TEST runs 10 labs. 115200 baud.
 
 lab01_matrices.m
@@ -50,7 +52,7 @@ Labs 1 and 4, all days
 50  100  150  200  250  300  350  400  450  500
 Lab 01 OK
 
-[OK] Done in 25 ms heap=315824
+[OK] Done in 29 ms heap=300116
 
 BEGIN SCRIPT
 % Experiment 2 - statistics and elementwise operators
@@ -84,7 +86,7 @@ Resistor powers
 0.81  0.368182  0.245455
 Lab 02 OK
 
-[OK] Done in 40 ms heap=315160
+[OK] Done in 48 ms heap=299456
 
 BEGIN SCRIPT
 % Experiment 3 - RC circuit curves
@@ -100,7 +102,7 @@ END SCRIPT
 
 Lab 03 OK
 
-[OK] Done in 31 ms heap=307172
+[OK] Done in 39 ms heap=291460
 
 BEGIN SCRIPT
 % Experiment 4 - series RLC impedance
@@ -120,7 +122,7 @@ Current = 1.2000 A, phase = 0.48 deg
 Power factor = 1.0000
 Lab 04 OK
 
-[OK] Done in 25 ms heap=310640
+[OK] Done in 31 ms heap=294928
 
 BEGIN SCRIPT
 % Experiment 5 - script decisions and formatted output
@@ -143,7 +145,7 @@ Power = 0.54 W
 Resistor overloaded
 Lab 05 OK
 
-[OK] Done in 13 ms heap=311332
+[OK] Done in 16 ms heap=295624
 
 BEGIN SCRIPT
 % Experiment 6 - for / while / continue / break
@@ -178,7 +180,7 @@ Resistor powers
 First sum above 100: N=14 S=105
 Lab 06 OK
 
-[OK] Done in 205 ms heap=310572
+[OK] Done in 198 ms heap=294840
 
 BEGIN SCRIPT
 % Experiment 7 - text, ASCII, number bases
@@ -207,7 +209,7 @@ Load current = 0.35 A
 5D
 Lab 07 OK
 
-[OK] Done in 51 ms heap=310196
+[OK] Done in 61 ms heap=294488
 
 BEGIN SCRIPT
 % Experiment 8 - numerical systems and polynomial roots
@@ -244,7 +246,7 @@ Symbolic system solutions
 2.77778  4.6875  5
 Lab 08 OK
 
-[OK] Done in 83 ms heap=307644
+[OK] Done in 105 ms heap=291944
 
 BEGIN SCRIPT
 % Experiment 9 - symbolic and numerical calculus
@@ -278,7 +280,7 @@ Derivative
 ((-4*x)+(4*(x^3)))
 Lab 09 OK
 
-[OK] Done in 1031 ms heap=304708
+[OK] Done in 1536 ms heap=289020
 
 BEGIN SCRIPT
 % Experiment 10 - communications / filter / FFT
@@ -300,7 +302,7 @@ END SCRIPT
 SNR = 16.48 dB
 Lab 10 OK
 
-[OK] Done in 1831 ms heap=297896
+[OK] Done in 1847 ms heap=282200
 
 BEGIN SCRIPT
 function [Rs,Rp] = two_resistors(R1,R2)
@@ -309,4 +311,4 @@ Rp=R1*R2/(R1+R2);
 end
 END SCRIPT
 
-READY heap=297948 min_heap=252064 stack=17568 file=lab03_plotting.m view=0 bytes=315 fs=1
+READY heap=282244 min_heap=239944 stack=17088 file=lab03_plotting.m view=0 bytes=315 fs=1 scroll=0 dirty=0 input=0

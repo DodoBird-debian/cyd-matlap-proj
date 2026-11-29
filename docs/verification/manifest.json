@@ -1,27 +1,30 @@
 {
-  "verified_at": "2026-11-29T07:15:36.954175+03:00",
+  "verified_at": "2026-11-29T08:03:50.825606+03:00",
   "target": "ESP32-2432S024R profile; connected ESP32-D0WD-V3 revision 3.1, 4 MiB flash",
   "application": {
     "path": "output/firmware/minimat-cyd-2.4-app.bin",
-    "bytes": 567136,
-    "sha256": "cd98598c9fcc53ca48305da2f04650a8c46b7c4ab104ab5f3539f70ed7915d2c",
+    "bytes": 795520,
+    "sha256": "98fc5819787c4cc0f78466ee3e71baae37336bb9732c06d3d13255a6fbcaa09e",
     "flash_address": "0x10000"
   },
   "merged_image": {
     "path": "output/firmware/minimat-cyd-2.4-full.bin",
-    "bytes": 632672,
-    "sha256": "0274ce3d971dc919d06e77bfab0c21ac4e4bf59cd89fd1c7c6d06b7817e23be1",
+    "bytes": 861056,
+    "sha256": "3492f7024d29fa7b5c7f6900d7c5eee3ca46730b7f2e4ed6788664976ec5f6ad",
     "flash_address": "0x0"
   },
   "source_sha256": {
     "platformio.ini": "be1a4777eb60f4a55265acfd2a50bb69050d1a8051ec16c864ec68e6b807bebb",
     "partitions.csv": "d7646ed2e14014c713ff841963924d0a368e4f6f767cf2c08afb353cdbc84ca0",
-    "src/main.cpp": "71d4fe7bce18aa397136fec5f36bd6fbbedd0c912fe4228e8f454f000b442835",
-    "lib/MiniMat/MiniMat.cpp": "a19126d10b53d109d0e9352a0838e72e4f9b437a67def44a1e9afed1488e7081",
+    "src/main.cpp": "7b8446e711ff4184bd46fbfb302cc0bf2a5ad1f2ddc1f79a13792b53d280cd83",
+    "lib/MiniMat/MiniMat.cpp": "23d72a2e3e519cad1c17768d0ab33c834f4a58f218bf08327d3313b683154d02",
     "lib/MiniMat/Symbolic.cpp": "d6978b74d12d599a6896af3d7344d4159540377fb018d6f9a5289b9047b16061",
     "lib/MiniMat/MiniMat.h": "9425f0fc43b1fbb57b56d607d5912d85e59d5b387b40439ac0440afe6a83c4d2",
     "lib/MiniMat/Symbolic.h": "04d2fc732a111d49ff4b6bb7c7ac248f2a8523d4b2edad72fbec5ecff5981bd2",
+    "lib/DeviceSupport/DeviceSupport.h": "ca04199f7b9e15f9131a158ea04d69e592ded704ec820ad032425760dd93b3b7",
+    "lib/DeviceSupport/PlotMath.h": "345ce808af2d90df5cb0d2624d14435490f07ca5e6857c6620166887fa7b8c0b",
     "include/BuiltinLabs.h": "5d53984e8feaea126b7564490cae8dad7275e79a3bddd9c2c59145fd55b952f9",
+    "include/DeviceConfig.h": "fd4d86a6abe94ee02689bd7a35463456f8a4a0faef143566a6eaac826525f462",
     "data/lab01_matrices.m": "aaf4c041133c5f49d5f86b881cb0020a8da139cf8fcd14033d7b9ebcb54e8576",
     "data/lab02_statistics.m": "ab842f4614edcaa7c22d7127a0d3d99448a3288a3f3c7ff454201c325b504a1c",
     "data/lab03_plotting.m": "6249282b650d2813d6394c99d76e5bca5164f1659eaf954fa83a68949a86d70d",
@@ -37,25 +40,29 @@
   "repeated_lab_suites": [
     {
       "passed": 10,
-      "heap_before": 311576,
-      "heap_after": 310700,
-      "minimum_free_heap_bytes": 217924
+      "heap_before": 302680,
+      "heap_after": 300068,
+      "minimum_free_heap_bytes": 242000
     },
     {
       "passed": 10,
-      "heap_before": 310780,
-      "heap_after": 310708,
-      "minimum_free_heap_bytes": 217824
+      "heap_before": 300148,
+      "heap_after": 300056,
+      "minimum_free_heap_bytes": 241936
     },
     {
       "passed": 10,
-      "heap_before": 310788,
-      "heap_after": 310700,
-      "minimum_free_heap_bytes": 217824
+      "heap_before": 300136,
+      "heap_after": 300068,
+      "minimum_free_heap_bytes": 241936
     }
   ],
-  "final_status": "READY heap=297948 min_heap=252064 stack=17568 file=lab03_plotting.m view=0 bytes=315 fs=1",
+  "final_status": "READY heap=282244 min_heap=239944 stack=17088 file=lab03_plotting.m view=0 bytes=315 fs=1 scroll=0 dirty=0 input=0",
   "physical_stylus_tested": false,
+  "rgb_pins_pending": true,
+  "ldr_pin_pending": true,
+  "default_rotation": 3,
+  "default_inversion": true,
   "boot_lab_provisioning_verified": true,
-  "left_ready_status": "READY heap=318724 min_heap=308528 stack=29904 file=lab03_plotting.m view=0 bytes=315 fs=1"
+  "left_ready_status": "READY heap=301792 min_heap=273196 stack=17936 file=lab03_plotting.m view=0 bytes=315 fs=1 scroll=0 dirty=0 input=0"
 }

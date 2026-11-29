@@ -21,9 +21,15 @@ Value Value::str(const std::string& s) {
   for (size_t i = 0; i < s.size(); ++i) v.d[i] = C((unsigned char)s[i]);
   return v;
 }
+static unsigned char character(C z) {
+  float x = z.real();
+  need(z.imag() == 0 && std::isfinite(x) && x >= 0 && x <= 255 && x == std::floor(x),
+       "Character code must be an integer 0..255");
+  return static_cast<unsigned char>(x);
+}
 std::string Value::string() const {
   std::string s;
-  for (auto z : d) s += char(int(z.real()));
+  for (auto z : d) s += char(character(z));
   return s;
 }
 C Value::one() const {
@@ -128,7 +134,7 @@ std::string format(const Value& v) {
     for (int r = 0; r < v.rows; ++r) {
       if (r)
         s += '\n';
-      for (int c = 0; c < v.cols; ++c) s += char(int(v.at(r, c).real()));
+      for (int c = 0; c < v.cols; ++c) s += char(character(v.at(r, c)));
     }
     return s;
   }
@@ -177,7 +183,8 @@ std::vector<Token> lex(const std::string& s) {
       ++i;
       ++line;
       operand = true;
-    } else if (c == '\'' && (operand || (bracketDepth > 0 && i > 0 && std::isspace(s[i - 1])))) {
+    } else if (c == '\'' && (operand || (bracketDepth > 0 && i > 0 &&
+                                         std::isspace(static_cast<unsigned char>(s[i - 1]))))) {
       a.string = true;
       ++i;
       bool closed = false;
@@ -196,7 +203,9 @@ std::vector<Token> lex(const std::string& s) {
       }
       need(closed, "Unterminated string");
       operand = false;
-    } else if (std::isdigit(c) || (c == '.' && i + 1 < s.size() && std::isdigit(s[i + 1]))) {
+    } else if (std::isdigit(static_cast<unsigned char>(c)) ||
+               (c == '.' && i + 1 < s.size() &&
+                std::isdigit(static_cast<unsigned char>(s[i + 1])))) {
       char* e;
       std::strtof(s.c_str() + i, &e);
       size_t n = e - (s.c_str() + i);
@@ -208,8 +217,9 @@ std::vector<Token> lex(const std::string& s) {
       if (i < s.size() && (s[i] == 'i' || s[i] == 'j'))
         a.s += s[i++];
       operand = false;
-    } else if (std::isalpha(c) || c == '_') {
-      while (i < s.size() && (std::isalnum(s[i]) || s[i] == '_')) a.s += s[i++];
+    } else if (std::isalpha(static_cast<unsigned char>(c)) || c == '_') {
+      while (i < s.size() && (std::isalnum(static_cast<unsigned char>(s[i])) || s[i] == '_'))
+        a.s += s[i++];
       operand = false;
     } else {
       a.s = c;
@@ -382,7 +392,8 @@ Value binary(const std::string& op, const Value& a, const Value& b) {
   return v;
 }
 static bool identifier(const Token& t) {
-  return !t.string && !t.s.empty() && (std::isalpha(t.s[0]) || t.s[0] == '_');
+  return !t.string && !t.s.empty() &&
+         (std::isalpha(static_cast<unsigned char>(t.s[0])) || t.s[0] == '_');
 }
 class Parser {
   Engine& e;
@@ -602,13 +613,14 @@ class Parser {
       }
       return v;
     }
-    if (std::isdigit(tok.s[0]) || tok.s[0] == '.') {
+    if (std::isdigit(static_cast<unsigned char>(tok.s[0])) || tok.s[0] == '.') {
       bool imaginary = tok.s.back() == 'i' || tok.s.back() == 'j';
       float f = std::strtof(tok.s.c_str(), nullptr);
       return Value(imaginary ? C(0, f) : C(f));
     }
     need(identifier(tok), "Unexpected token '" + tok.s + "'");
     std::string name = tok.s;
+    need(name.size() <= 63, "Identifier exceeds 63 characters");
     if (take("(")) {
       std::vector<Value> args;
       bool variable = e.vars.count(name) && e.vars.at(name).functionBody.empty();
@@ -1050,7 +1062,12 @@ Value Engine::call(const std::string& n, const std::vector<Value>& a) {
     for (int g = 0; g < groups; ++g) {
       std::vector<C> x;
       for (int k = 0; k < count; ++k) x.push_back(dim == 1 ? a[0].at(k, g) : a[0].at(g, k));
-      std::sort(x.begin(), x.end(), [](C l, C r) { return l.real() < r.real(); });
+      std::sort(x.begin(), x.end(), [](C l, C r) {
+        bool ln = std::isnan(l.real()), rn = std::isnan(r.real());
+        if (ln != rn)
+          return !ln;
+        return !ln && l.real() < r.real();
+      });
       C z{};
       if (n == "sort") {
         if (descend)
@@ -1316,6 +1333,8 @@ Value Engine::call(const std::string& n, const std::vector<Value>& a) {
       return Value(a[0].one());
     Value v = a[0];
     v.text = n == "char";
+    if (v.text)
+      for (auto z : v.d) (void)character(z);
     return v;
   }
   if (n == "upper" || n == "lower") {
@@ -1323,7 +1342,7 @@ Value Engine::call(const std::string& n, const std::vector<Value>& a) {
     Value v = a[0];
     v.text = true;
     for (auto& x : v.d)
-      x = float(n == "upper" ? std::toupper(int(x.real())) : std::tolower(int(x.real())));
+      x = float(n == "upper" ? std::toupper(character(x)) : std::tolower(character(x)));
     return v;
   }
   if (n == "strcat") {
@@ -1378,7 +1397,7 @@ Value Engine::call(const std::string& n, const std::vector<Value>& a) {
     for (int r = 0; r < a[0].rows; ++r) {
       float z = 0;
       for (int c = 0; c < a[0].cols; ++c) {
-        int ch = std::toupper(int(a[0].at(r, c).real())),
+        int ch = std::toupper(character(a[0].at(r, c))),
             digit = ch >= 'A' ? ch - 'A' + 10 : ch - '0';
         need(digit >= 0 && digit < base, "Invalid base digit");
         z = z * base + digit;
@@ -1415,7 +1434,9 @@ Value Engine::call(const std::string& n, const std::vector<Value>& a) {
         continue;
       }
       ++i;
-      while (i < f.size() && (std::isdigit(f[i]) || f[i] == '.' || f[i] == '-' || f[i] == '+')) ++i;
+      while (i < f.size() && (std::isdigit(static_cast<unsigned char>(f[i])) || f[i] == '.' ||
+                              f[i] == '-' || f[i] == '+'))
+        ++i;
       need(i < f.size(), "Invalid fprintf format");
       while (arg < a.size() && element >= a[arg].size()) {
         ++arg;
@@ -1439,9 +1460,14 @@ Value Engine::call(const std::string& n, const std::vector<Value>& a) {
       if (conv == 's') {
         snprintf(buf, sizeof buf, "%s", a[arg].string().c_str());
         element = a[arg].size();
-      } else if (conv == 'd')
-        snprintf(buf, sizeof buf, spec.c_str(), int(a[arg].d[element++].real()));
-      else
+      } else if (conv == 'd') {
+        C z = a[arg].d[element++];
+        double value = z.real();
+        need(z.imag() == 0 && std::isfinite(value) && value >= std::numeric_limits<int>::min() &&
+                 value <= std::numeric_limits<int>::max(),
+             "fprintf integer out of range");
+        snprintf(buf, sizeof buf, spec.c_str(), int(value));
+      } else
         snprintf(buf, sizeof buf, spec.c_str(), double(a[arg].d[element++].real()));
       s += buf;
       need(s.size() < 4096, "Output limit");
@@ -1517,6 +1543,10 @@ Value Engine::call(const std::string& n, const std::vector<Value>& a) {
       return Value();
     }
     need(a[0].size() == 4, "axis needs [xmin xmax ymin ymax]");
+    for (auto z : a[0].d)
+      need(z.imag() == 0 && std::isfinite(z.real()), "Axis bounds must be finite real numbers");
+    need(a[0].d[1].real() > a[0].d[0].real() && a[0].d[3].real() > a[0].d[2].real(),
+         "Invalid axis bounds");
     plot.xmin = a[0].d[0].real();
     plot.xmax = a[0].d[1].real();
     plot.ymin = a[0].d[2].real();
@@ -1825,6 +1855,16 @@ Engine::Flow Engine::execute(const std::vector<Stmt>& s, size_t first, size_t la
           }
         }
         Value v = evaluate(t);
+        if (cmd == "step" && !vars.count("step") && t.size() > 2 && t[1].s == "(" &&
+            t.back().s == ")" && outputs.size() == 2) {
+          Value times = outputs[1];
+          call("plot", {times, v});
+          plot.title = "Step response";
+          plot.xlabel = "Time (s)";
+          plot.ylabel = "Amplitude";
+          plot.grid = true;
+          continue;
+        }
         if (v.size() && !s[pc].quiet) {
           vars["ans"] = v;
           if (output)

@@ -9,17 +9,20 @@
 
 #include <climits>
 #include <memory>
+#include <sstream>
 
 #include "BuiltinLabs.h"
+#include "DeviceConfig.h"
 #include "MiniMat.h"
+#include "PlotMath.h"
 SET_LOOP_TASK_STACK_SIZE(32768);
 TFT_eSPI tft;
 
 XPT2046_Touchscreen touch(33, 36);
 Preferences prefs;
 mm::Engine engine;
-constexpr uint16_t BG = 0x0842, PANEL = 0x18E5, INK = 0xEF7D, ACCENT = 0x05D6, MUTED = 0x8C91;
-enum View { Editor, Result, Menu, Files, Labs, Name, Calibrate, Help };
+uint16_t BG = 0x0842, PANEL = 0x18E5, INK = 0xEF7D, ACCENT = 0x05D6, MUTED = 0x8C91, GRID = 0x2104;
+enum View { Editor, Result, Menu, Files, Labs, Name, Calibrate, Settings, Help };
 View view = Editor;
 std::string editor, filename = "scratch.m", consoleText, status = "Ready", nameBuffer;
 std::string inputBuffer, inputPrompt;
@@ -30,11 +33,11 @@ int topLine = 0, hscroll = 0, consoleScroll = 0, filePage = 0;
 bool showConsole = false;
 uint32_t editedAt = 0, lastTouch = 0;
 bool touchDown = false;
-int calX0 = 200, calX1 = 3800, calY0 = 200, calY1 = 3800, calStep = 0;
-int calRawX[4], calRawY[4];
+int calStep = 0;
+std::array<device::Point, 4> calSamples;
 std::vector<std::string> files;
 std::string serialLine, uploadBuffer, uploadName;
-bool uploading = false;
+bool uploading = false, uploadFailed = false, lineOverflow = false;
 const char* letters[3] = {"qwertyuiop", "asdfghjkl'", "zxcvbnm,.;"};
 const char* symkeys[3] = {"1234567890", "+-*/^=()[]", "<>:&|~_\\%!"};
 void draw();
@@ -42,8 +45,173 @@ void tap(int x, int y);
 void command(const std::string& s);
 void runScript(bool selftest = false);
 void processSerial();
+device::Settings deviceSettings = config::defaults();
+device::Phase phase = device::Phase::Boot;
+uint32_t phaseSince = 0, lastBrightnessSample = 0;
+int brightnessDuty = 180, filteredAdc = -1;
+void writeStatusLed() {
+  if (!device::rgbEnabled(deviceSettings.rgb))
+    return;
+  auto color = device::phaseColor(phase, millis() - phaseSince);
+  const int pins[] = {deviceSettings.rgb.red, deviceSettings.rgb.green, deviceSettings.rgb.blue};
+  const bool values[] = {color.red, color.green, color.blue};
+  for (int i = 0; i < 3; ++i)
+    digitalWrite(pins[i], values[i] != deviceSettings.rgb.activeLow ? HIGH : LOW);
+}
+void setPhase(device::Phase next) {
+  phase = next;
+  phaseSince = millis();
+  writeStatusLed();
+}
+void updateHardware() {
+  if (phase == device::Phase::Success && millis() - phaseSince >= 1500)
+    setPhase(device::Phase::Ready);
+  writeStatusLed();
+  auto& b = deviceSettings.brightness;
+  if (millis() - lastBrightnessSample < 100)
+    return;
+  lastBrightnessSample = millis();
+  int target = b.manualDuty;
+  if (b.automatic && b.ldrPin >= 0) {
+    int sample = analogRead(b.ldrPin);
+    filteredAdc = filteredAdc < 0 ? sample : (filteredAdc * 7 + sample + 4) / 8;
+    target = b.target(filteredAdc);
+  }
+  if (std::abs(target - brightnessDuty) >= 2) {
+    brightnessDuty = target;
+    ledcWrite(0, brightnessDuty);
+  }
+}
+void configureHardware(const device::Settings& previous) {
+  if (device::rgbEnabled(previous.rgb)) {
+    for (int pin : {previous.rgb.red, previous.rgb.green, previous.rgb.blue}) {
+      digitalWrite(pin, previous.rgb.activeLow ? HIGH : LOW);
+      pinMode(pin, INPUT);
+    }
+  }
+  if (device::rgbEnabled(deviceSettings.rgb)) {
+    for (int pin : {deviceSettings.rgb.red, deviceSettings.rgb.green, deviceSettings.rgb.blue}) {
+      digitalWrite(pin, deviceSettings.rgb.activeLow ? HIGH : LOW);
+      pinMode(pin, OUTPUT);
+    }
+  }
+  if (deviceSettings.brightness.ldrPin >= 0) {
+    pinMode(deviceSettings.brightness.ldrPin, INPUT);
+    analogSetPinAttenuation(deviceSettings.brightness.ldrPin, ADC_11db);
+  }
+  filteredAdc = -1;
+  lastBrightnessSample = millis();
+  brightnessDuty = deviceSettings.brightness.manualDuty;
+  ledcWrite(0, brightnessDuty);
+  tft.setRotation(deviceSettings.screenRotation);
+  tft.invertDisplay(deviceSettings.inverted);
+  if (deviceSettings.lightTheme) {
+    BG = 0xF7BE;
+    PANEL = 0xDEFB;
+    INK = 0x1082;
+    ACCENT = 0x04AC;
+    MUTED = 0x4208;
+    GRID = 0xCE59;
+  } else {
+    BG = 0x0842;
+    PANEL = 0x18E5;
+    INK = 0xEF7D;
+    ACCENT = 0x05D6;
+    MUTED = 0x8C91;
+    GRID = 0x2104;
+  }
+  writeStatusLed();
+}
+bool saveDeviceSettings(const device::Settings& candidate) {
+  if (!candidate.valid()) {
+    status = "Invalid device configuration";
+    setPhase(device::Phase::Error);
+    return false;
+  }
+  auto blob = device::StoredSettings::encode(candidate, config::profile());
+  setPhase(device::Phase::Saving);
+  if (prefs.putBytes("device", &blob, sizeof blob) != sizeof blob) {
+    status = "Device settings save failed";
+    setPhase(device::Phase::Error);
+    return false;
+  }
+  auto previous = deviceSettings;
+  deviceSettings = candidate;
+  configureHardware(previous);
+  status = "Device settings saved";
+  setPhase(device::Phase::Success);
+  return true;
+}
+void loadDeviceSettings() {
+  deviceSettings = config::defaults();
+  device::StoredSettings blob;
+  if (prefs.isKey("device") && prefs.getBytesLength("device") == sizeof blob) {
+    prefs.getBytes("device", &blob, sizeof blob);
+    if (!blob.decode(config::profile(), deviceSettings))
+      Serial.println("Ignoring invalid/outdated device settings; using static profile");
+  } else if (!prefs.isKey("device") && prefs.isKey("x0")) {
+    device::Calibration legacy{prefs.getInt("x0", 200),
+                               prefs.getInt("x1", 3800),
+                               prefs.getInt("y0", 200),
+                               prefs.getInt("y1", 3800),
+                               false,
+                               1};
+    if (legacy.valid())
+      deviceSettings.calibration = legacy;
+  }
+  if (!deviceSettings.valid()) {
+    Serial.println("Invalid static device settings; using safe factory settings");
+    deviceSettings = device::Settings{};
+  }
+}
+void printDeviceSettings() {
+  auto& c = deviceSettings.calibration;
+  auto& r = deviceSettings.rgb;
+  auto& b = deviceSettings.brightness;
+  Serial.printf(
+      "DEVICE rotation=%d touch_rotation=%d cal=%d,%d,%d,%d swap=%d reference=%d phase=%s "
+      "rgb=%d,%d,%d active_low=%d led_enabled=%d ldr=%d dark=%d bright=%d auto=%d duty=%d adc=%d "
+      "pwm=%u inversion=%d theme=%s\n",
+      deviceSettings.screenRotation, config::TouchRotation, c.x0, c.x1, c.y0, c.y1, c.swapAxes,
+      c.referenceRotation, device::phaseName(phase), r.red, r.green, r.blue, r.activeLow,
+      device::rgbEnabled(r), b.ldrPin, b.darkAdc, b.brightAdc, b.automatic, brightnessDuty,
+      filteredAdc, ledcRead(0), deviceSettings.inverted,
+      deviceSettings.lightTheme ? "light" : "dark");
+}
+void splashWait() {
+  uint32_t start = millis();
+  while (millis() - start < config::SplashMilliseconds) {
+    updateHardware();
+    delay(5);
+  }
+}
+void drawSplashPage(int page) {
+  tft.fillScreen(BG);
+  tft.setTextSize(1);
+  tft.setTextColor(ACCENT, BG);
+  if (page == 0) {
+    tft.setTextSize(2);
+    tft.setTextColor(TFT_GREEN, BG);
+    tft.drawCentreString(config::SplashTitle, 160, (240 - tft.fontHeight(2)) / 2, 2);
+    tft.setTextSize(1);
+  } else {
+    tft.drawCentreString("by", 160, 26, 2);
+    tft.setTextColor(INK, BG);
+    for (int i = 0; i < 5; ++i) tft.drawCentreString(config::SplashNames[i], 160, 60 + i * 28, 2);
+  }
+}
+void showSplash() {
+  drawSplashPage(0);
+  Serial.printf("SPLASH title at=%u duration=%u\n", millis(), config::SplashMilliseconds);
+  splashWait();
+  drawSplashPage(1);
+  Serial.printf("SPLASH names at=%u duration=%u\n", millis(), config::SplashMilliseconds);
+  splashWait();
+}
+
+bool validName(const std::string& n);
 std::string readText(const std::string& name) {
-  if (!fsReady || !LittleFS.exists(("/" + name).c_str()))
+  if (!validName(name) || !fsReady || !LittleFS.exists(("/" + name).c_str()))
     return "";
   File f = LittleFS.open(("/" + name).c_str(), "r");
   if (!f || f.size() > mm::MAX_SCRIPT)
@@ -57,7 +225,7 @@ bool validName(const std::string& n) {
   if (n.empty() || n.size() > 40)
     return false;
   for (char c : n)
-    if (!isalnum(c) && c != '_' && c != '-' && c != '.')
+    if (!isalnum(static_cast<unsigned char>(c)) && c != '_' && c != '-' && c != '.')
       return false;
   return n.find("..") == std::string::npos && n.front() != '.';
 }
@@ -145,13 +313,17 @@ void keyboard() {
   button(266, 216, 54, 24, waitingInput ? "OK" : "END");
 }
 void drawEditor() {
-  header(waitingInput ? "INPUT" : view == Name ? "SAVE AS" : filename, "MENU");
+  header(waitingInput   ? "INPUT"
+         : view == Name ? "SAVE AS"
+                        : filename,
+         waitingInput ? "CANCEL" : "MENU");
   if (waitingInput) {
     text(4, 32, inputPrompt.substr(0, 51), ACCENT);
     text(4, 65, inputBuffer.substr(0, 50) + "_", INK);
   } else if (view == Name) {
     text(5, 35, "File name (.m added automatically)", MUTED);
     text(5, 65, nameBuffer + "_", ACCENT);
+    text(5, 100, status.substr(0, 35), MUTED);
     button(220, 90, 100, 27, "SAVE", ACCENT);
   } else {
     button(220, 0, 50, 24, running ? "STOP" : "RUN", ACCENT);
@@ -217,43 +389,17 @@ uint16_t curveColor(size_t n, const std::string& s) {
                   TFT_ORANGE, TFT_RED,    TFT_WHITE,   TFT_BLUE};
   return c[n % 8];
 }
-// Liang-Barsky clipping prevents large or out-of-range coordinates reaching the TFT driver.
-bool clip(float& x0, float& y0, float& x1, float& y1, float xmin, float xmax, float ymin,
-          float ymax) {
-  float dx = x1 - x0, dy = y1 - y0, p[] = {-dx, dx, -dy, dy},
-        q[] = {x0 - xmin, xmax - x0, y0 - ymin, ymax - y0}, lo = 0, hi = 1;
-  for (int i = 0; i < 4; ++i) {
-    if (p[i] == 0) {
-      if (q[i] < 0)
-        return false;
-    } else {
-      float r = q[i] / p[i];
-      if (p[i] < 0)
-        lo = std::max(lo, r);
-      else
-        hi = std::min(hi, r);
-      if (lo > hi)
-        return false;
-    }
-  }
-  float ox = x0, oy = y0;
-  x0 = ox + lo * dx;
-  y0 = oy + lo * dy;
-  x1 = ox + hi * dx;
-  y1 = oy + hi * dy;
-  return true;
-}
 void drawPlotArea(const mm::PlotPanel& p, int width, int height) {
-  float xmin = INFINITY, xmax = -INFINITY, ymin = INFINITY, ymax = -INFINITY;
+  double xmin = INFINITY, xmax = -INFINITY, ymin = INFINITY, ymax = -INFINITY;
   bool stem = false;
   for (auto& c : p.curves) {
     stem |= c.stem;
     for (size_t i = 0; i < c.x.size(); ++i)
       if (std::isfinite(c.x[i]) && std::isfinite(c.y[i])) {
-        xmin = std::min(xmin, c.x[i]);
-        xmax = std::max(xmax, c.x[i]);
-        ymin = std::min(ymin, c.y[i]);
-        ymax = std::max(ymax, c.y[i]);
+        xmin = std::min(xmin, double(c.x[i]));
+        xmax = std::max(xmax, double(c.x[i]));
+        ymin = std::min(ymin, double(c.y[i]));
+        ymax = std::max(ymax, double(c.y[i]));
       }
   }
   if (!std::isfinite(xmin)) {
@@ -261,18 +407,12 @@ void drawPlotArea(const mm::PlotPanel& p, int width, int height) {
     return;
   }
   if (stem) {
-    ymin = std::min(ymin, 0.f);
-    ymax = std::max(ymax, 0.f);
+    ymin = std::min(ymin, 0.0);
+    ymax = std::max(ymax, 0.0);
   }
-  if (xmin == xmax) {
-    xmin -= 1;
-    xmax += 1;
-  }
-  if (ymin == ymax) {
-    ymin -= 1;
-    ymax += 1;
-  }
-  float pad = (ymax - ymin) * .06f;
+  device::expandPlotRange(xmin, xmax);
+  device::expandPlotRange(ymin, ymax);
+  double pad = (ymax - ymin) * 0.06;
   ymin -= pad;
   ymax += pad;
   if (p.manual) {
@@ -282,13 +422,13 @@ void drawPlotArea(const mm::PlotPanel& p, int width, int height) {
     ymax = p.ymax;
   }
   const int left = width < 220 ? 30 : 42, right = width - 12, top = 23, bottom = height - 38;
-  auto px = [&](float x) { return left + (x - xmin) / (xmax - xmin) * (right - left); };
-  auto py = [&](float y) { return bottom - (y - ymin) / (ymax - ymin) * (bottom - top); };
+  auto px = [&](double x) { return left + (x - xmin) / (xmax - xmin) * (right - left); };
+  auto py = [&](double y) { return bottom - (y - ymin) / (ymax - ymin) * (bottom - top); };
   if (p.grid) {
     for (int i = 0; i <= 5; ++i) {
       int x = left + i * (right - left) / 5, y = top + i * (bottom - top) / 5;
-      tft.drawFastVLine(x, top, bottom - top, 0x2104);
-      tft.drawFastHLine(left, y, right - left, 0x2104);
+      tft.drawFastVLine(x, top, bottom - top, GRID);
+      tft.drawFastHLine(left, y, right - left, GRID);
     }
   }
   tft.drawRect(left, top, right - left + 1, bottom - top + 1, MUTED);
@@ -298,7 +438,7 @@ void drawPlotArea(const mm::PlotPanel& p, int width, int height) {
     tft.drawFastVLine(px(0), top, bottom - top, MUTED);
   char b[32];
   for (int k = 0; k <= 4; ++k) {
-    float x = xmin + (xmax - xmin) * k / 4, y = ymin + (ymax - ymin) * k / 4;
+    double x = xmin + (xmax - xmin) * k / 4, y = ymin + (ymax - ymin) * k / 4;
     snprintf(b, sizeof b, "%.3g", double(x));
     text(std::max(0, int(px(x)) - 12), bottom + 3, b, MUTED);
     snprintf(b, sizeof b, "%.3g", double(y));
@@ -312,14 +452,14 @@ void drawPlotArea(const mm::PlotPanel& p, int width, int height) {
     for (size_t i = 0; i < c.x.size(); ++i) {
       if (!std::isfinite(c.x[i]) || !std::isfinite(c.y[i]))
         continue;
-      float x0 = c.x[i], y0 = c.y[i], x1 = x0, y1 = c.stem ? 0 : y0;
+      double x0 = c.x[i], y0 = c.y[i], x1 = x0, y1 = c.stem ? 0 : y0;
       bool line = c.stem;
       if (!c.stem && i > 0 && std::isfinite(c.x[i - 1]) && std::isfinite(c.y[i - 1])) {
         x1 = c.x[i - 1];
         y1 = c.y[i - 1];
         line = c.style != ".";
       }
-      if (line && clip(x0, y0, x1, y1, xmin, xmax, ymin, ymax))
+      if (line && device::clipLine(x0, y0, x1, y1, xmin, xmax, ymin, ymax))
         tft.drawLine(px(x0), py(y0), px(x1), py(y1), color);
       if ((marker || c.stem) && c.x[i] >= xmin && c.x[i] <= xmax && c.y[i] >= ymin &&
           c.y[i] <= ymax)
@@ -393,9 +533,13 @@ void draw() {
   }
   if (view == Menu) {
     header("MINIMAT / MENU");
-    const char* names[] = {
-        "Save",         "Save as...",        "Load .m file",          "Pre-burned labs (10)",
-        "Clear editor", "Touch calibration", "Help / Serial commands"};
+    const char* names[] = {"Save",
+                           "Save as...",
+                           "Load .m file",
+                           "Pre-burned labs (10)",
+                           "Clear editor",
+                           "Display / touch / brightness",
+                           "Help / Serial commands"};
     for (int i = 0; i < 7; ++i) button(10, 28 + i * 27, 300, 26, names[i]);
     return;
   }
@@ -411,6 +555,22 @@ void draw() {
     button(0, 212, 80, 28, "PREV");
     button(240, 212, 80, 28, "NEXT");
     text(100, 222, "Page " + std::to_string(filePage + 1));
+    return;
+  }
+  if (view == Settings) {
+    header("DISPLAY / TOUCH");
+    button(10, 28, 300, 25, "Rotate screen 180 degrees");
+    button(10, 56, 300, 25, "Calibrate touch");
+    button(10, 84, 300, 25, "Reset touch to static profile");
+    button(10, 112, 300, 25,
+           deviceSettings.inverted ? "Screen inversion: ON" : "Screen inversion: OFF");
+    button(10, 140, 300, 25,
+           deviceSettings.lightTheme ? "Screen colours: LIGHT" : "Screen colours: DARK");
+    button(10, 168, 300, 25,
+           deviceSettings.brightness.automatic ? "Auto brightness: ON" : "Auto brightness: OFF");
+    button(10, 196, 145, 22, "Brightness -");
+    button(165, 196, 145, 22, "Brightness +");
+    text(5, 225, status.substr(0, 51), ACCENT);
     return;
   }
   if (view == Calibrate) {
@@ -447,6 +607,7 @@ void draw() {
 }
 void changed() {
   dirty = true;
+  setPhase(device::Phase::Editing);
   editedAt = millis();
   status = "Edited";
 }
@@ -471,17 +632,30 @@ void loadScript(const std::string& name, const std::string& source) {
   dirty = false;
   status = "Loaded " + name;
   view = Editor;
-  writeText("autosave.m", editor);
-  writeText("last.txt", filename);
+  setPhase(device::Phase::Ready);
+  if (!writeText("autosave.m", editor) || !writeText("last.txt", filename)) {
+    status = "Loaded; recovery save failed";
+    setPhase(device::Phase::Error);
+  }
   draw();
 }
 void saveCurrent() {
-  if (writeText(filename, editor)) {
+  setPhase(device::Phase::Saving);
+  if (!writeText(filename, editor)) {
+    status = "Save failed (filesystem)";
+    setPhase(device::Phase::Error);
+    return;
+  }
+  if (writeText("autosave.m", editor) && writeText("last.txt", filename)) {
     status = "Saved " + filename;
     dirty = false;
-    writeText("last.txt", filename);
-  } else
-    status = "Save failed (filesystem)";
+    setPhase(device::Phase::Success);
+  } else {
+    status = "Saved; recovery write failed";
+    dirty = true;
+    editedAt = millis();
+    setPhase(device::Phase::Error);
+  }
 }
 void moveVertical(int delta) {
   auto starts = lineStarts();
@@ -500,8 +674,10 @@ void tap(int x, int y) {
   if (waitingInput || view == Editor || view == Name) {
     if (y < 24) {
       if (waitingInput) {
-        waitingInput = false;
-        cancelRun = true;
+        if (x >= 270) {
+          waitingInput = false;
+          cancelRun = true;
+        }
         return;
       }
       if (x >= 270) {
@@ -520,8 +696,10 @@ void tap(int x, int y) {
         filename = n;
         saveCurrent();
         view = Editor;
-      } else
+      } else {
         status = "Use letters, numbers, _, -";
+        setPhase(device::Phase::Error);
+      }
       draw();
       return;
     }
@@ -605,7 +783,7 @@ void tap(int x, int y) {
       consoleScroll = 0;
     } else if (y >= 216 && x >= 220) {
       if (x < 270)
-        consoleScroll += 10;
+        consoleScroll = std::min(consoleScroll + 10, std::max(0, int(consoleLines().size()) - 17));
       else
         consoleScroll = std::max(0, consoleScroll - 10);
     }
@@ -639,12 +817,44 @@ void tap(int x, int y) {
         view = Editor;
         break;
       case 5:
-        calStep = 0;
-        view = Calibrate;
+        view = Settings;
         break;
       case 6:
         view = Help;
         break;
+    }
+    draw();
+    return;
+  }
+  if (view == Settings) {
+    auto next = deviceSettings;
+    if (y >= 28 && y < 53) {
+      next.screenRotation = next.screenRotation == 1 ? 3 : 1;
+      saveDeviceSettings(next);
+    } else if (y >= 56 && y < 81) {
+      calStep = 0;
+      view = Calibrate;
+    } else if (y >= 84 && y < 109) {
+      next.calibration = config::TouchCalibration;
+      saveDeviceSettings(next);
+    } else if (y >= 112 && y < 137) {
+      next.inverted = !next.inverted;
+      saveDeviceSettings(next);
+    } else if (y >= 140 && y < 165) {
+      next.lightTheme = !next.lightTheme;
+      saveDeviceSettings(next);
+    } else if (y >= 168 && y < 193) {
+      if (next.brightness.ldrPin < 0)
+        status = "Configure an LDR input first";
+      else {
+        next.brightness.automatic = !next.brightness.automatic;
+        saveDeviceSettings(next);
+      }
+    } else if (y >= 196 && y < 218) {
+      next.brightness.automatic = false;
+      next.brightness.manualDuty = std::clamp(next.brightness.manualDuty + (x < 160 ? -20 : 20),
+                                              next.brightness.minDuty, next.brightness.maxDuty);
+      saveDeviceSettings(next);
     }
     draw();
     return;
@@ -679,6 +889,38 @@ void prepareTouch() {
   digitalWrite(TFT_CS, HIGH);
   SET_PERI_REG_MASK(SPI_USER_REG(HSPI), SPI_USR_MOSI | SPI_USR_MISO | SPI_DOUTDIN);
 }
+void handleRawTouch(int rawX, int rawY, int pressure) {
+  if (pressure < 400 || pressure > 8190 || rawX < 0 || rawX > 4095 || rawY < 0 || rawY > 4095)
+    return;
+  device::Point point;
+  if (!device::mapTouch(deviceSettings.calibration, deviceSettings.screenRotation, rawX, rawY,
+                        point))
+    return;
+  if (view == Calibrate) {
+    if (point.x >= 270 && point.y < 24) {
+      view = Settings;
+      draw();
+      return;
+    }
+    calSamples[calStep++] = {rawX, rawY};
+    if (calStep == 4) {
+      device::Calibration candidate;
+      if (device::fitCalibration(calSamples, deviceSettings.screenRotation, candidate)) {
+        auto next = deviceSettings;
+        next.calibration = candidate;
+        if (saveDeviceSettings(next))
+          status = "Touch calibration saved";
+      } else {
+        status = "Calibration rejected: retry";
+        setPhase(device::Phase::Error);
+      }
+      view = Settings;
+    }
+    draw();
+    return;
+  }
+  tap(point.x, point.y);
+}
 void pollTouch() {
   if (digitalRead(36) == LOW)
     prepareTouch();
@@ -690,44 +932,14 @@ void pollTouch() {
   if (touchDown || millis() - lastTouch < 120)
     return;
   TS_Point p = touch.getPoint();
-  if (p.z < 100)
+  if (p.z < 400)
     return;
   touchDown = true;
   lastTouch = millis();
-  if (view == Calibrate) {
-    int oldX = map(p.x, calX0, calX1, 0, 319), oldY = map(p.y, calY0, calY1, 0, 239);
-    if (oldX >= 270 && oldY < 24) {
-      view = Editor;
-      draw();
-      return;
-    }
-    calRawX[calStep] = p.x;
-    calRawY[calStep] = p.y;
-    if (++calStep == 4) {
-      int xLeft = (calRawX[0] + calRawX[3]) / 2, xRight = (calRawX[1] + calRawX[2]) / 2,
-          yTop = (calRawY[0] + calRawY[1]) / 2, yBottom = (calRawY[2] + calRawY[3]) / 2;
-      if (abs(xRight - xLeft) > 500 && abs(yBottom - yTop) > 500) {
-        calX0 = xLeft - (xRight - xLeft) * 20 / 280;
-        calX1 = xLeft + (xRight - xLeft) * 300 / 280;
-        calY0 = yTop - (yBottom - yTop) * 40 / 180;
-        calY1 = yTop + (yBottom - yTop) * 200 / 180;
-        prefs.putInt("x0", calX0);
-        prefs.putInt("x1", calX1);
-        prefs.putInt("y0", calY0);
-        prefs.putInt("y1", calY1);
-        status = "Touch calibration saved";
-      } else
-        status = "Calibration rejected: try again";
-      view = Editor;
-    }
-    draw();
-    return;
-  }
-  int x = constrain(map(p.x, calX0, calX1, 0, 319), 0L, 319L),
-      y = constrain(map(p.y, calY0, calY1, 0, 239), 0L, 239L);
-  tap(x, y);
+  handleRawTouch(p.x, p.y, p.z);
 }
 void executionTick() {
+  updateHardware();
   delay(1);
   if (ESP.getFreeHeap() < 18000)
     throw mm::Error("Low heap: execution stopped");
@@ -740,6 +952,7 @@ void runScript(bool) {
   if (running)
     return;
   running = true;
+  setPhase(device::Phase::Running);
   cancelRun = false;
   consoleText.clear();
   consoleScroll = 0;
@@ -753,7 +966,9 @@ void runScript(bool) {
     status = "Done in " + std::to_string(millis() - start) + " ms";
     logText("\n[OK] " + status + " heap=" + std::to_string(ESP.getFreeHeap()) + "\n");
     showConsole = !engine.plot.hasData();
+    setPhase(device::Phase::Success);
   } catch (const std::exception& e) {
+    setPhase(cancelRun ? device::Phase::Stopped : device::Phase::Error);
     status = "Execution error";
     logText(std::string("\n[ERROR] ") + e.what() + "\n");
     showConsole = true;
@@ -766,6 +981,7 @@ void selfTest() {
   if (running)
     return;
   std::string saved = editor;
+  setPhase(device::Phase::Running);
   running = true;
   consoleText.clear();
   cancelRun = false;
@@ -784,8 +1000,14 @@ void selfTest() {
     } catch (const std::exception& e) {
       logText(std::string("FAIL ") + LABS[i].name + ": " + e.what() + "\n");
     }
+    if (cancelRun)
+      break;
+    updateHardware();
     delay(5);
   }
+  setPhase(cancelRun             ? device::Phase::Stopped
+           : passed == LAB_COUNT ? device::Phase::Success
+                                 : device::Phase::Error);
   engine.vars.clear();
   engine.plot.clear();
   logText("TEST SUMMARY " + std::to_string(passed) + "/10 heap_before=" +
@@ -804,12 +1026,59 @@ void screenshot() {
   }
   Serial.flush();
 }
+void commandError(const std::string& message) {
+  status = message;
+  setPhase(device::Phase::Error);
+  Serial.println(("ERROR " + message).c_str());
+}
 void command(const std::string& s) {
   size_t split = s.find(' ');
   std::string cmd = s.substr(0, split), arg = split == s.npos ? "" : s.substr(split + 1);
   if (cmd == "STOP" || s == "\x03") {
     cancelRun = true;
     Serial.println("STOP requested");
+    return;
+  }
+  if (cmd == "TAP" || cmd == "RAWTOUCH" || cmd == "MAPTOUCH") {
+    std::istringstream in(arg);
+    int x, y, z = 600;
+    std::string extra;
+    bool parsed = bool(in >> x >> y);
+    if (cmd == "RAWTOUCH")
+      parsed = parsed && bool(in >> z);
+    if (!parsed || (in >> extra)) {
+      commandError("invalid touch coordinates");
+      return;
+    }
+    if (cmd == "TAP") {
+      if (x < 0 || x >= 320 || y < 0 || y >= 240) {
+        commandError("touch coordinates out of range");
+        return;
+      }
+      tap(x, y);
+      Serial.println("TAP OK");
+      return;
+    }
+    device::Point point;
+    if (!device::mapTouch(deviceSettings.calibration, deviceSettings.screenRotation, x, y, point) ||
+        z < 400 || z > 8190) {
+      commandError("invalid raw touch");
+      return;
+    }
+    if (cmd == "RAWTOUCH") {
+      handleRawTouch(x, y, z);
+      Serial.println("RAWTOUCH OK");
+    } else
+      Serial.printf("MAPPED %d %d\n", point.x, point.y);
+    return;
+  }
+  if (cmd == "DEVICE") {
+    printDeviceSettings();
+    return;
+  }
+  if (cmd == "STATUS" && running) {
+    Serial.printf("BUSY phase=%s steps=%u heap=%u\n", device::phaseName(phase),
+                  unsigned(engine.steps), ESP.getFreeHeap());
     return;
   }
   if (waitingInput) {
@@ -821,24 +1090,133 @@ void command(const std::string& s) {
     Serial.println("BUSY (STOP to cancel)");
     return;
   }
+  if (cmd == "ROTATE" || cmd == "CAL" || cmd == "RGB" || cmd == "LDR" || cmd == "BRIGHTNESS" ||
+      cmd == "AUTOBRIGHT" || cmd == "INVERT" || cmd == "THEME") {
+    auto next = deviceSettings;
+    std::istringstream in(arg);
+    std::string extra;
+    bool valid = false;
+    if (cmd == "ROTATE") {
+      if (arg == "180") {
+        next.screenRotation = next.screenRotation == 1 ? 3 : 1;
+        valid = true;
+      } else {
+        int r;
+        if ((in >> r) && !(in >> extra) && device::landscape(r)) {
+          next.screenRotation = r;
+          valid = true;
+        }
+      }
+    } else if (cmd == "CAL") {
+      if (arg == "RESET") {
+        next.calibration = config::TouchCalibration;
+        valid = true;
+      } else {
+        int x0, x1, y0, y1, swap, ref;
+        if ((in >> x0 >> x1 >> y0 >> y1 >> swap >> ref) && !(in >> extra) &&
+            (swap == 0 || swap == 1)) {
+          next.calibration = {x0, x1, y0, y1, bool(swap), ref};
+          valid = true;
+        }
+      }
+    } else if (cmd == "RGB") {
+      int r, g, b, low;
+      if ((in >> r >> g >> b >> low) && !(in >> extra) && (low == 0 || low == 1)) {
+        next.rgb = {r, g, b, bool(low)};
+        valid = true;
+      }
+    } else if (cmd == "LDR") {
+      int pin, dark, bright;
+      if ((in >> pin >> dark >> bright) && !(in >> extra)) {
+        next.brightness.ldrPin = pin;
+        next.brightness.darkAdc = dark;
+        next.brightness.brightAdc = bright;
+        if (pin == -1)
+          next.brightness.automatic = false;
+        valid = true;
+      }
+    } else if (cmd == "BRIGHTNESS") {
+      int duty;
+      if ((in >> duty) && !(in >> extra)) {
+        next.brightness.manualDuty = duty;
+        next.brightness.automatic = false;
+        valid = true;
+      }
+    } else if (cmd == "INVERT") {
+      if (arg == "ON" || arg == "on") {
+        next.inverted = true;
+        valid = true;
+      } else if (arg == "OFF" || arg == "off") {
+        next.inverted = false;
+        valid = true;
+      }
+    } else if (cmd == "THEME") {
+      if (arg == "LIGHT" || arg == "light") {
+        next.lightTheme = true;
+        valid = true;
+      } else if (arg == "DARK" || arg == "dark") {
+        next.lightTheme = false;
+        valid = true;
+      }
+    } else if (cmd == "AUTOBRIGHT") {
+      if (arg == "ON" || arg == "on") {
+        next.brightness.automatic = true;
+        valid = true;
+      } else if (arg == "OFF" || arg == "off") {
+        next.brightness.automatic = false;
+        valid = true;
+      }
+    }
+    if (!valid || !next.valid()) {
+      commandError("invalid device configuration");
+      return;
+    }
+    if (saveDeviceSettings(next)) {
+      Serial.println("DEVICE SAVED");
+      printDeviceSettings();
+    } else
+      Serial.println(("ERROR " + status).c_str());
+    draw();
+    return;
+  }
+  if (cmd == "SPLASH") {
+    if (arg == "1" || arg == "2") {
+      drawSplashPage(arg == "1" ? 0 : 1);
+      Serial.println("SPLASH PREVIEW");
+    } else
+      commandError("SPLASH 1 or 2");
+    return;
+  }
   if (cmd == "HELP") {
     Serial.println(
         "LOAD name | SAVE name | REMOVE name | PUT name ... .END | BEGIN ... .END | RUN | LIST | "
         "TEST | STATUS | "
-        "SCREEN | TAP x y | STOP | MATLAB expression");
+        "SCREEN | TAP x y | DEVICE | ROTATE 180/1/3 | CAL RESET/x0 x1 y0 y1 swap ref | RGB r g b "
+        "activeLow | LDR pin dark bright | BRIGHTNESS duty | AUTOBRIGHT ON/OFF | INVERT ON/OFF | "
+        "THEME DARK/LIGHT | STOP | MATLAB "
+        "expression");
   } else if (cmd == "STATUS") {
-    Serial.printf("READY heap=%u min_heap=%u stack=%u file=%s view=%d bytes=%u fs=%d\n",
-                  ESP.getFreeHeap(), ESP.getMinFreeHeap(), uxTaskGetStackHighWaterMark(nullptr),
-                  filename.c_str(), int(view), unsigned(editor.size()), fsReady);
+    Serial.printf(
+        "READY heap=%u min_heap=%u stack=%u file=%s view=%d bytes=%u fs=%d scroll=%d dirty=%d "
+        "input=%d\n",
+        ESP.getFreeHeap(), ESP.getMinFreeHeap(), uxTaskGetStackHighWaterMark(nullptr),
+        filename.c_str(), int(view), unsigned(editor.size()), fsReady, consoleScroll, dirty,
+        waitingInput);
   } else if (cmd == "LIST") {
     listFiles();
     for (auto& n : files) Serial.println(n.c_str());
     Serial.println("END LIST");
   } else if (cmd == "LOAD") {
-    std::string n = scriptName(arg), source = readText(n);
-    if (!validName(n) || source.empty())
-      Serial.println("ERROR file not found");
+    std::string n = scriptName(arg);
+    if (!validName(n) || !fsReady || !LittleFS.exists(("/" + n).c_str()))
+      commandError("file not found");
     else {
+      std::string source = readText(n);
+      File file = LittleFS.open(("/" + n).c_str(), "r");
+      if (!file || file.size() > mm::MAX_SCRIPT) {
+        commandError("file unreadable or too large");
+        return;
+      }
       loadScript(n, source);
       Serial.println("BEGIN SCRIPT");
       Serial.print(source.c_str());
@@ -849,16 +1227,16 @@ void command(const std::string& s) {
   } else if (cmd == "REMOVE") {
     std::string n = scriptName(arg);
     if (!validName(n))
-      Serial.println("ERROR invalid file name");
+      commandError("invalid file name");
     else if (fsReady && LittleFS.remove(("/" + n).c_str()))
       Serial.println(("REMOVED " + n).c_str());
     else
-      Serial.println("ERROR remove failed");
+      commandError("remove failed");
   } else if (cmd == "SAVE") {
     if (arg.size()) {
       std::string n = scriptName(arg);
       if (!validName(n)) {
-        Serial.println("ERROR invalid file name");
+        commandError("invalid file name");
         return;
       }
       filename = n;
@@ -868,10 +1246,11 @@ void command(const std::string& s) {
     draw();
   } else if (cmd == "PUT" || cmd == "BEGIN") {
     if (cmd == "PUT" && !validName(scriptName(arg))) {
-      Serial.println("ERROR invalid file name");
+      commandError("invalid file name");
       return;
     }
     uploading = true;
+    uploadFailed = false;
     uploadBuffer.clear();
     uploadName = cmd == "PUT" ? scriptName(arg) : "";
     Serial.println("READY send script; .END on its own line finishes; .ABORT cancels");
@@ -881,13 +1260,7 @@ void command(const std::string& s) {
     selfTest();
   else if (cmd == "SCREEN")
     screenshot();
-  else if (cmd == "TAP") {
-    int x, y;
-    if (sscanf(arg.c_str(), "%d %d", &x, &y) == 2 && x >= 0 && x < 320 && y >= 0 && y < 240) {
-      tap(x, y);
-      Serial.println("TAP OK");
-    }
-  } else if (cmd == "PIXEL") {
+  else if (cmd == "PIXEL") {
     int x, y;
     if (sscanf(arg.c_str(), "%d %d", &x, &y) == 2)
       Serial.printf("PIXEL %d %d %04x\n", x, y, tft.readPixel(x, y));
@@ -909,12 +1282,16 @@ void command(const std::string& s) {
     Serial.println("\nEND SCRIPT");
   } else if (!s.empty()) {
     running = true;
+    setPhase(device::Phase::Running);
     cancelRun = false;
     consoleText.clear();
+    consoleScroll = 0;
     try {
       engine.run(s);
       Serial.println("REPL OK");
+      setPhase(device::Phase::Success);
     } catch (const std::exception& e) {
+      setPhase(cancelRun ? device::Phase::Stopped : device::Phase::Error);
       logText(std::string("ERROR ") + e.what() + "\n");
     }
     running = false;
@@ -929,18 +1306,34 @@ void processSerial() {
     if (c == 3) {
       cancelRun = true;
       uploading = false;
+      uploadFailed = false;
+      uploadBuffer.clear();
       serialLine.clear();
+      lineOverflow = false;
       continue;
     }
     if (c == '\r')
       continue;
     if (c != '\n') {
+      if (lineOverflow)
+        continue;
       if (serialLine.size() < mm::MAX_SCRIPT)
         serialLine += c;
       else {
         serialLine.clear();
-        Serial.println("ERROR serial line too long");
+        lineOverflow = true;
+        if (uploading) {
+          uploadFailed = true;
+          uploadBuffer.clear();
+        }
+        setPhase(device::Phase::Error);
+        commandError("serial line too long; discarded");
       }
+      continue;
+    }
+    if (lineOverflow) {
+      lineOverflow = false;
+      serialLine.clear();
       continue;
     }
     std::string s = std::move(serialLine);
@@ -948,30 +1341,41 @@ void processSerial() {
     if (uploading) {
       if (s == ".ABORT") {
         uploading = false;
+        uploadFailed = false;
         uploadBuffer.clear();
+        setPhase(device::Phase::Ready);
         Serial.println("ABORTED");
       } else if (s == ".END") {
         uploading = false;
-        if (uploadName.size() && !writeText(uploadName, uploadBuffer))
-          Serial.println("ERROR save failed");
-        else {
+        if (uploadFailed) {
+          Serial.println("UPLOAD REJECTED");
+          setPhase(device::Phase::Error);
+        } else if (uploadName.size() && !writeText(uploadName, uploadBuffer)) {
+          commandError("save failed");
+          setPhase(device::Phase::Error);
+        } else {
           loadScript(uploadName.empty() ? filename : uploadName, uploadBuffer);
           changed();
           Serial.println("UPLOAD OK");
         }
         uploadBuffer.clear();
-      } else if (uploadBuffer.size() + s.size() + 1 <= mm::MAX_SCRIPT)
-        uploadBuffer += s + "\n";
-      else {
-        uploading = false;
-        uploadBuffer.clear();
-        Serial.println("ERROR script limit exceeded");
+        uploadFailed = false;
+      } else if (!uploadFailed) {
+        if (uploadBuffer.size() + s.size() + 1 <= mm::MAX_SCRIPT)
+          uploadBuffer += s + "\n";
+        else {
+          uploadBuffer.clear();
+          uploadFailed = true;
+          setPhase(device::Phase::Error);
+          commandError("script limit exceeded; discard until .END or .ABORT");
+        }
       }
     } else
       command(s);
   }
 }
 void setup() {
+  Serial.setRxBufferSize(4096);
   Serial.begin(115200);
   delay(250);
   pinMode(TFT_BL, OUTPUT);
@@ -983,18 +1387,19 @@ void setup() {
   pinMode(17, OUTPUT);
   digitalWrite(17, HIGH);
   tft.init();
-  tft.setRotation(1);
+  prefs.begin("minimat", false);
+  loadDeviceSettings();
+  ledcSetup(0, 5000, 8);
+  ledcAttachPin(TFT_BL, 0);
+  configureHardware(device::Settings{});
+  setPhase(device::Phase::Boot);
+  showSplash();
   tft.fillScreen(BG);
   text(35, 100, "MINIMAT / starting...", ACCENT);
   pinMode(33, OUTPUT);
   digitalWrite(33, HIGH);
   touch.begin(tft.getSPIinstance());
-  touch.setRotation(1);
-  prefs.begin("minimat", false);
-  calX0 = prefs.getInt("x0", 200);
-  calX1 = prefs.getInt("x1", 3800);
-  calY0 = prefs.getInt("y0", 200);
-  calY1 = prefs.getInt("y1", 3800);
+  touch.setRotation(config::TouchRotation);
   fsReady = LittleFS.begin(false);
   if (!fsReady) {
     Serial.println("LittleFS mount failed: attempting first-boot format");
@@ -1028,11 +1433,13 @@ void setup() {
     inputPrompt = prompt;
     inputBuffer.clear();
     waitingInput = true;
+    setPhase(device::Phase::WaitingInput);
     View previous = view;
     view = Editor;
     draw();
     Serial.print(("INPUT " + prompt + "\n").c_str());
     while (waitingInput) {
+      updateHardware();
       delay(5);
       processSerial();
       pollTouch();
@@ -1043,7 +1450,14 @@ void setup() {
     view = previous;
     if (cancelRun)
       throw mm::Error("Input cancelled");
-    return engine.eval(inputBuffer);
+    mm::Engine entry;
+    entry.vars = engine.vars;
+    entry.readFile = engine.readFile;
+    entry.guard = engine.guard;
+    entry.tick = executionTick;
+    auto value = entry.eval(inputBuffer);
+    setPhase(device::Phase::Running);
+    return value;
   };
   bool hasRecovery = fsReady && LittleFS.exists("/autosave.m");
   editor = readText("autosave.m");
@@ -1055,12 +1469,15 @@ void setup() {
     filename = LABS[2].name;
   }
   status = fsReady ? "Ready - MENU for 10 labs" : "LittleFS failed";
+  setPhase(fsReady ? device::Phase::Ready : device::Phase::Error);
+  touchDown = digitalRead(36) == LOW;
   draw();
-  Serial.printf("\nMINIMAT READY heap=%u flash=%u LittleFS=%d labs=%d\n", ESP.getFreeHeap(),
-                ESP.getFlashChipSize(), fsReady, LAB_COUNT);
+  Serial.printf("\nMINIMAT READY heap=%u flash=%u LittleFS=%d labs=%d uptime=%u\n",
+                ESP.getFreeHeap(), ESP.getFlashChipSize(), fsReady, LAB_COUNT, millis());
   Serial.println("HELP for commands. TEST runs 10 labs. 115200 baud.");
 }
 void loop() {
+  updateHardware();
   processSerial();
   pollTouch();
   if (dirty && fsReady && millis() - editedAt > 2500 && !running) {

@@ -8,13 +8,13 @@ load:0x3fff0030,len:1184
 load:0x40078000,len:13232
 load:0x40080400,len:3028
 entry 0x400805e4
-E (262) esp_core_dump_flash: No core du����ѥѥ���found!
-E (262) esp_core_dump_flash: No core dump partition found!
+E (347) esp_core_dump_flash: No core du����ѥѥ���found!
+E (347) esp_core_dump_flash: No core dump partition found!
+SPLASH title at=583 duration=2000
+SPLASH names at=2621 duration=2000
 
-MINIMAT READY heap=318676 flash=4194304 LittleFS=1 labs=10
+MINIMAT READY heap=302964 flash=4194304 LittleFS=1 labs=10 uptime=5272
 HELP for commands. TEST runs 10 labs. 115200 baud.
 
-REPL OK
-
-
-READY heap=318724 min_heap=308528 stack=29904 file=lab03_plotting.m view=0 bytes=315 fs=1
+READY heap=301792 min_heap=273196 stack=17936 file=lab03_plotting.m view=0 bytes=315 fs=1 scroll=0 dirty=0 input=0
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
