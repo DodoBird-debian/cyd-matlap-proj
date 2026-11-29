@@ -9,6 +9,9 @@ app=root/'output/firmware/minimat-cyd-2.4-app.bin'
 full=root/'output/firmware/minimat-cyd-2.4-full.bin'
 assert sha(app)==sha(root/'.pio/build/cyd/firmware.bin')
 assert 'ALL TESTS PASSED' in read('native.log') and 'ROBUSTNESS PASSED' in read('native.log')
+assert 'UPGRADE TESTS PASSED' in read('native.log')
+assert 'UPGRADE HARDWARE TESTS PASSED' in read('upgrades.log')
+assert 'RESOURCE EDGE TESTS PASSED' in read('resource-edges.log')
 board=read('board.log');final=read('final-check.log')
 build=read('build-upload.log')
 ram=re.search(r'RAM:.*used (\d+) bytes',build).group(1)
@@ -22,7 +25,7 @@ assert not any(s in board+final+read('limits.log') for s in ['Guru Meditation','
 header=(root/'include/BuiltinLabs.h').read_text()
 for p in (root/'data').glob('*.m'):assert p.read_text() in header,p
 sources=[root/'platformio.ini',root/'partitions.csv']
-for pattern in ['src/*.cpp','lib/MiniMat/*.cpp','lib/MiniMat/*.h','lib/DeviceSupport/*.h','include/*.h','data/*.m']:
+for pattern in ['src/*.cpp','lib/MiniMat/*.cpp','lib/MiniMat/*.h','lib/DeviceSupport/*.h','lib/UiSupport/*.h','include/*.h','data/*.m']:
  sources.extend(sorted(root.glob(pattern)))
 manifest={
  'verified_at':datetime.now(ZoneInfo('Asia/Baghdad')).isoformat(),
@@ -32,9 +35,12 @@ manifest={
  'source_sha256':{str(p.relative_to(root)):sha(p) for p in sources},
  'repeated_lab_suites':[{'passed':int(n),'heap_before':int(a),'heap_after':int(b),'minimum_free_heap_bytes':int(c)} for n,a,b,c in summaries],
  'final_status':re.findall(r'READY heap=.*',final)[-1],
+ 'left_ready_status':re.findall(r'READY heap=.*',read('ready.log'))[-1],
+ 'left_device_settings':re.findall(r'DEVICE rotation=.*',read('ready.log'))[-1],
  'physical_stylus_tested':False,
  'rgb_pins_pending':True,
  'ldr_pin_pending':True,
+ 'six_workflow_upgrades_verified':'UPGRADE HARDWARE TESTS PASSED' in read('upgrades.log'),
  'settings_upgrade_and_reboot_tested':'PERSISTENCE PASSED' in read('persistence.log'),
  'default_rotation':3,
  'default_inversion':True,
@@ -46,7 +52,7 @@ report=f'''# Hardware verification
 
 Verified {manifest['verified_at']} (Asia/Baghdad).
 
-The firmware is flashed on the connected ESP32. The device was left in the editor with `lab03_plotting.m` loaded. Its LittleFS contains the ten lab scripts and the `two_resistors.m` helper; temporary verification scripts were removed after checking their contents.
+The firmware is flashed on the connected ESP32. The device was left in the editor with `lab03_plotting.m` loaded. Its LittleFS contains the ten lab scripts and the `two_resistors.m` helper; temporary verification scripts were removed.
 
 | Requirement | Evidence |
 | --- | --- |
@@ -57,14 +63,18 @@ The firmware is flashed on the connected ESP32. The device was left in the edito
 | Functions from the manual | Ten thematic lab scripts, text/bit helpers, named and anonymous functions, and bounded symbolic examples in experiments 8–9 |
 | LittleFS, ten preinstalled labs, Serial LOAD/SAVE/RUN and uploads | Every stored lab was uploaded, read back, and run. [Boot provisioning](provisioning.log) restored all ten missing labs plus the helper with exact sources; the [final check after cleanup](final-check.log) reran all ten |
 | Editor, keyboard, Save As, file picker, Clear, Back | Production tap-dispatch tests in [board log](board.log) and [UI/storage log](ui-storage.log); actual [editor LCD readback](editor.png) |
-| Auto-scaled plots, labels, grid, hold, stem, subplots, console | Actual LCD readbacks: [RC plot](plot.png), [subplots/stem](subplots.png), [console](console.png) |
+| Auto-scaled plots, labels, grid, hold, stem, subplots, console | Actual LCD readbacks: [measurement cursors](plot-cursors.png), [enlarged panel](plot-panel-enlarged.png), [workspace](workspace.png), [matrix inspector](matrix-inspector.png), [command prompt](command-console.png), [guide](guided-lab.png), [reading editor](editor-reading.png), [error position](error-location.png), [RC plot](plot.png), [subplots/stem](subplots.png), [console](console.png) |
 | Compile and flash connected ESP32 | [Build/upload log](build-upload.log), including esptool flash hash verification |
 | Ten labs without heap/stack crashes | Three consecutive firmware suites each passed 10/10. Lowest free heap recorded in those suites: **{minimum:,} bytes**. [Repeated-suite log](repeated-suites.log) records the current binary; [board log](board.log) records broader interaction/recovery checks |
 | Cleanup and persistence | [Cleanup record](filesystem-cleanup.json) and [final reboot/readback/execution check](final-check.log) |
 
+The new [workflow acceptance log](upgrades.log) exercises bounded editor undo/redo, selection and clipboard, keyboard visibility, indentation/templates, source-error navigation (including a separate function file), workspace and matrix views, on-device command history, plot cursors/zoom/pan/panels, guided parameter entry, and all ten guided experiments on the ESP32. [Numerical tests](../../tests/upgrades.cpp) compare reference FFTs, scaled solves and analytic responses; the [precision benchmark](precision-benchmark.log) informed retaining float storage with selected double intermediates. [Manual coverage audit](../lab-coverage.md) distinguishes the guides from original manual tasks.
+
 Native tests passed with AddressSanitizer, UndefinedBehaviorSanitizer and float-cast-overflow checks, including 100 randomized complex linear-system residual checks and 3,000 malformed scripts. Hardware tests also verified input, cancellation, oversized arrays, execution limits, deep nesting, recursion, and workspace exhaustion, followed by successful interpreter reuse.
 
 The keyboard/menu tests injected coordinates into the same handler called by XPT2046. The actual touch controller responded over the shared SPI bus and reported idle pressure zero. **Physical stylus presses were not performed remotely.** Four-point calibration is available under MENU if taps need adjustment. LCD screenshots were read from the display's memory, rather than rendered by a host mock.
+
+A [resource stress run](resource-edges.log) verifies recovery after a 16 KB token-heavy script exhausts available parser memory, workspace overflow via assignments and symbols, the execution checkpoint limit, and rejected invalid character-array writes. The interpreter is reused successfully after each failure.
 
 Device settings and edge-case review: [hardware review](device-review.log), [device menu/input checks](device-final.log), [conversion guards](conversion-edges.log), and [extreme plotting checks](plot-edges.log). Static calibration, sampling rotation, display flip, colour defaults and optional GPIOs are in [DeviceConfig.h](../../include/DeviceConfig.h). Settings are versioned/checksummed in NVS. [Upgrade and reboot tests](persistence.log) verified preservation of display preferences across the firmware upgrade and repeated hardware resets, including pending automatic brightness and its direction. [Device unit tests](device-tests.log) check inverse brightness mapping across the full ADC range.
 

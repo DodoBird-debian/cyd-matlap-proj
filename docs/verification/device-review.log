@@ -8,54 +8,67 @@ load:0x3fff0030,len:1184
 load:0x40078000,len:13232
 load:0x40080400,len:3028
 entry 0x400805e4
-E (346) esp_core_dump_flash: No core du����ѥѥ���found!
-E (346) esp_core_dump_flash: No core dump partition found!
-SPLASH title at=583 duration=2000
-SPLASH names at=2621 duration=2000
+E (361) esp_core_dump_flash: No core dum���ѥѥ���found!
+E (361) esp_core_dump_flash: No core dump partition found!
+SPLASH title at=586 duration=2000
+SPLASH names at=2624 duration=2000
+[  4997][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide0 NOT_FOUND
+[  5005][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide1 NOT_FOUND
+[  5014][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide3 NOT_FOUND
+[  5021][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide4 NOT_FOUND
+[  5029][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide5 NOT_FOUND
+[  5037][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide6 NOT_FOUND
+[  5044][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide7 NOT_FOUND
+[  5052][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide8 NOT_FOUND
+[  5060][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide9 NOT_FOUND
 
-MINIMAT READY heap=303324 flash=4194304 LittleFS=1 labs=10 uptime=5147
+MINIMAT READY heap=302340 flash=4194304 LittleFS=1 labs=10 uptime=5230
 HELP for commands. TEST runs 10 labs. 115200 baud.
 
 > DEVICE
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=ready rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=ready rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > INVERT ON
 DEVICE SAVED
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > THEME DARK
 DEVICE SAVED
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > INVERT OFF
 DEVICE SAVED
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=0 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=0 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > DEVICE
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=0 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=0 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > INVERT ON
 DEVICE SAVED
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > THEME LIGHT
 DEVICE SAVED
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=light
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=light auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > DEVICE
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=light
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=light auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > THEME DARK
 DEVICE SAVED
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
+
+> AUTOBRIGHT OFF
+DEVICE SAVED
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > CAL RESET
 DEVICE SAVED
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > ROTATE 3
 DEVICE SAVED
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > LCDID
 LCD D3=00 00 00 00 MADCTL=e8 PIXFMT=05
@@ -65,7 +78,7 @@ MAPPED 319 239
 
 > ROTATE 1
 DEVICE SAVED
-DEVICE rotation=1 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+DEVICE rotation=1 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > LCDID
 LCD D3=00 00 00 00 MADCTL=28 PIXFMT=05
@@ -75,10 +88,10 @@ MAPPED 0 0
 
 > ROTATE 180
 DEVICE SAVED
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > DEVICE
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > CAL 200 200 200 3800 0 1
 ERROR invalid device configuration
@@ -101,43 +114,51 @@ ERROR invalid device configuration
 > LDR 27 300 3500
 ERROR invalid device configuration
 
-> AUTOBRIGHT ON
-ERROR invalid device configuration
-
 > BRIGHTNESS 0
 ERROR invalid device configuration
 
 > DEVICE
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=error rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=error rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
+
+> AUTOBRIGHT ON
+DEVICE SAVED
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=1 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
+
+> DEVICE
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=1 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
+
+> AUTOBRIGHT OFF
+DEVICE SAVED
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > BRIGHTNESS 64
 DEVICE SAVED
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=64 adc=-1 pwm=64 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=64 adc=-1 pwm=64 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > DEVICE
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=64 adc=-1 pwm=64 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=64 adc=-1 pwm=64 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > BRIGHTNESS 255
 DEVICE SAVED
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=255 adc=-1 pwm=256 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=255 adc=-1 pwm=256 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > DEVICE
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=255 adc=-1 pwm=256 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=255 adc=-1 pwm=256 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > BRIGHTNESS 180
 DEVICE SAVED
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > CAL 200 3800 200 3800 1 1
 DEVICE SAVED
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=1 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=1 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > MAPTOUCH 200 3800
 MAPPED 0 239
 
 > CAL RESET
 DEVICE SAVED
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > EDITOR
 
@@ -163,7 +184,7 @@ RAWTOUCH OK
 RAWTOUCH OK
 
 > DEVICE
-DEVICE rotation=3 touch_rotation=1 cal=3800,200,3799,200 swap=0 reference=3 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=3800,200,3799,200 swap=0 reference=3 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > MAPTOUCH 3574 3197
 MAPPED 20 40
@@ -187,20 +208,29 @@ load:0x3fff0030,len:1184
 load:0x40078000,len:13232
 load:0x40080400,len:3028
 entry 0x400805e4
-E (346) esp_core_dump_flash: No core du����ѥѥ���found!
-E (346) esp_core_dump_flash: No core dump partition found!
-SPLASH title at=583 duration=2000
-SPLASH names at=2621 duration=2000
+E (361) esp_core_dump_flash: No core dum���ѥѥ���found!
+E (361) esp_core_dump_flash: No core dump partition found!
+SPLASH title at=585 duration=2000
+SPLASH names at=2623 duration=2000
+[  4996][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide0 NOT_FOUND
+[  5004][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide1 NOT_FOUND
+[  5013][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide3 NOT_FOUND
+[  5020][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide4 NOT_FOUND
+[  5028][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide5 NOT_FOUND
+[  5036][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide6 NOT_FOUND
+[  5044][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide7 NOT_FOUND
+[  5051][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide8 NOT_FOUND
+[  5059][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide9 NOT_FOUND
 
-MINIMAT READY heap=303324 flash=4194304 LittleFS=1 labs=10 uptime=5147
+MINIMAT READY heap=302196 flash=4194304 LittleFS=1 labs=10 uptime=5230
 HELP for commands. TEST runs 10 labs. 115200 baud.
 
 > DEVICE
-DEVICE rotation=3 touch_rotation=1 cal=3800,200,3799,200 swap=0 reference=3 phase=ready rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=3800,200,3799,200 swap=0 reference=3 phase=ready rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > CAL RESET
 DEVICE SAVED
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 UPLOAD OK
 
@@ -210,7 +240,7 @@ END SCRIPT
 
 > RUN
 
-[OK] Done in 0 ms heap=302536
+[OK] Done in 0 ms heap=301456
 
 UPLOAD OK
 
@@ -218,17 +248,17 @@ UPLOAD OK
 INPUT Voltage:
 
 > DEVICE
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=input rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=input rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > TAP 20 12
 TAP OK
 
 > DEVICE
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=input rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=input rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > 12
 
-[OK] Done in 665 ms heap=302248
+[OK] Done in 658 ms heap=301452
 
 > RUN
 INPUT Voltage:
@@ -236,17 +266,17 @@ INPUT Voltage:
 > TAP 295 12
 TAP OK
 
-[ERROR] Line 1: Input cancelled
+[ERROR] review_input.m:1:20: Input cancelled
 
 > DEVICE
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=stopped rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=stopped rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > RUN
 INPUT Voltage:
 
 > (((((((((((((((((((((((((((((((((((1)))))))))))))))))))))))))))))))))))
 
-[ERROR] Line 1: Stack safety limit: simplify nested expressions
+[ERROR] review_input.m:1:8: Stack safety limit: simplify nested expressions
 
 ERROR serial line too long; discarded
 
@@ -298,12 +328,21 @@ load:0x3fff0030,len:1184
 load:0x40078000,len:13232
 load:0x40080400,len:3028
 entry 0x400805e4
-E (346) esp_core_dump_flash: No core du����ѥѥ���found!
-E (346) esp_core_dump_flash: No core dump partition found!
-SPLASH title at=583 duration=2000
-SPLASH names at=2621 duration=2000
+E (361) esp_core_dump_flash: No core dum���ѥѥ���found!
+E (361) esp_core_dump_flash: No core dump partition found!
+SPLASH title at=585 duration=2000
+SPLASH names at=2623 duration=2000
+[  4999][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide0 NOT_FOUND
+[  5007][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide1 NOT_FOUND
+[  5016][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide3 NOT_FOUND
+[  5023][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide4 NOT_FOUND
+[  5031][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide5 NOT_FOUND
+[  5039][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide6 NOT_FOUND
+[  5047][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide7 NOT_FOUND
+[  5054][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide8 NOT_FOUND
+[  5062][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide9 NOT_FOUND
 
-MINIMAT READY heap=303392 flash=4194304 LittleFS=1 labs=10 uptime=4947
+MINIMAT READY heap=302624 flash=4194304 LittleFS=1 labs=10 uptime=5200
 HELP for commands. TEST runs 10 labs. 115200 baud.
 
 > BUFFER
@@ -384,46 +423,46 @@ TAP OK
 TAP OK
 
 > STATUS
-READY heap=302588 min_heap=293260 stack=25456 file=review_quick.m view=1 bytes=4 fs=1 scroll=33 dirty=0 input=0
+READY heap=301832 min_heap=292568 stack=25312 file=review_quick.m view=1 bytes=4 fs=1 scroll=33 dirty=0 input=0
 
 > TAP 295 228
 TAP OK
 
 > STATUS
-READY heap=302588 min_heap=293260 stack=25456 file=review_quick.m view=1 bytes=4 fs=1 scroll=23 dirty=0 input=0
+READY heap=301832 min_heap=292568 stack=25312 file=review_quick.m view=1 bytes=4 fs=1 scroll=23 dirty=0 input=0
 
 > char(NaN);
-ERROR Line 1: Character code must be an integer 0..255
+ERROR <console>:1:9: Character code must be an integer 0..255
 
 > DEVICE
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=error rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=error rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > assert(2+2==4);
 REPL OK
 
 > char(1e30);
-ERROR Line 1: Character code must be an integer 0..255
+ERROR <console>:1:10: Character code must be an integer 0..255
 
 > DEVICE
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=error rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=error rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > assert(2+2==4);
 REPL OK
 
 > fprintf('%d',Inf);
-ERROR Line 1: fprintf integer out of range
+ERROR <console>:1:17: fprintf integer out of range
 
 > DEVICE
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=error rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=error rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > assert(2+2==4);
 REPL OK
 
 > fprintf('%d',1e30);
-ERROR Line 1: fprintf integer out of range
+ERROR <console>:1:18: fprintf integer out of range
 
 > DEVICE
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=error rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=error rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > assert(2+2==4);
 REPL OK
@@ -442,23 +481,23 @@ REMOVED review_quick.m
 
 > ROTATE 3
 DEVICE SAVED
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > INVERT ON
 DEVICE SAVED
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > THEME DARK
 DEVICE SAVED
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > BRIGHTNESS 180
 DEVICE SAVED
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > CAL RESET
 DEVICE SAVED
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
 
 > LOAD lab03_plotting.m
 BEGIN SCRIPT
@@ -476,4 +515,4 @@ END SCRIPT
 > EDITOR
 
 > DEVICE
-DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=ready rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=300 bright=3500 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=ready rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002

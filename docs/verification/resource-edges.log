@@ -1,0 +1,124 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+E (361) esp_core_dump_flash: No core dum���ѥѥ���found!
+E (361) esp_core_dump_flash: No core dump partition found!
+SPLASH title at=585 duration=2000
+SPLASH names at=2623 duration=2000
+[  4968][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide0 NOT_FOUND
+[  4976][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide1 NOT_FOUND
+[  4984][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide3 NOT_FOUND
+[  4992][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide4 NOT_FOUND
+[  5000][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide5 NOT_FOUND
+[  5007][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide6 NOT_FOUND
+[  5015][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide7 NOT_FOUND
+[  5023][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide8 NOT_FOUND
+[  5031][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide9 NOT_FOUND
+
+MINIMAT READY heap=302196 flash=4194304 LittleFS=1 labs=10 uptime=5184
+HELP for commands. TEST runs 10 labs. 115200 baud.
+
+> STATUS
+READY heap=302244 min_heap=292188 stack=30272 file=lab03_plotting.m view=0 bytes=315 fs=1 scroll=0 dirty=0 input=0
+
+> BUFFER
+BEGIN SCRIPT
+% Experiment 3 - RC circuit curves
+clear; figure;
+t=linspace(0,0.05,160); R=1000; C=0.00001;
+vc=5*(1-exp(-t/(R*C))); vr=5-vc;
+plot(t,vc,'g-'); hold on; plot(t,vr,'r-');
+grid on; title('RC charge: green Vc / red Vr');
+xlabel('Time (s)'); ylabel('Voltage (V)');
+assert(abs(vc(end)-4.96631)<0.001);
+disp('Lab 03 OK');
+
+END SCRIPT
+
+UPLOAD OK
+
+> RUN
+
+[ERROR] edge_1795947354_tokens.m:Not enough memory; shorten script or clear variables
+
+> clear;assert(2+2==4);
+REPL OK
+
+UPLOAD OK
+
+> CLEAR_RUN
+
+[ERROR] edge_1795947354_workspace.m:1:567: Workspace memory limit
+
+> clear;assert(2+2==4);
+REPL OK
+
+UPLOAD OK
+
+> CLEAR_RUN
+
+[ERROR] edge_1795947354_symbols.m:1:1: Workspace memory limit
+
+> clear;assert(2+2==4);
+REPL OK
+
+UPLOAD OK
+
+> CLEAR_RUN
+
+[ERROR] edge_1795947354_loop.m:1:1: Execution limit reached
+
+> clear;text='abc';text(1)=Inf;
+ERROR <console>:1:18: Character code must be an integer 0..255
+
+> assert(text=='abc');
+REPL OK
+
+> clear;clf;assert(2+2==4);
+REPL OK
+
+> STATUS
+READY heap=285560 min_heap=180824 stack=25264 file=edge_1795947354_loop.m view=1 bytes=13 fs=1 scroll=0 dirty=0 input=0
+
+READY heap=285560 min_heap=180824 stack=25264 file=edge_1795947354_loop.m view=1 bytes=13 fs=1 scroll=0 dirty=0 input=0
+
+RESOURCE EDGE TESTS PASSED
+> REMOVE edge_1795947354_tokens.m
+REMOVED edge_1795947354_tokens.m
+
+> REMOVE edge_1795947354_workspace.m
+REMOVED edge_1795947354_workspace.m
+
+> REMOVE edge_1795947354_symbols.m
+REMOVED edge_1795947354_symbols.m
+
+> REMOVE edge_1795947354_loop.m
+REMOVED edge_1795947354_loop.m
+
+> LOAD lab03_plotting.m
+BEGIN SCRIPT
+% Experiment 3 - RC circuit curves
+clear; figure;
+t=linspace(0,0.05,160); R=1000; C=0.00001;
+vc=5*(1-exp(-t/(R*C))); vr=5-vc;
+plot(t,vc,'g-'); hold on; plot(t,vr,'r-');
+grid on; title('RC charge: green Vc / red Vr');
+xlabel('Time (s)'); ylabel('Voltage (V)');
+assert(abs(vc(end)-4.96631)<0.001);
+disp('Lab 03 OK');
+END SCRIPT
+
+> BEGIN
+READY send script; .END on its own line finishes; .ABORT cancels
+
+> .END
+UPLOAD OK
+
+> EDITOR

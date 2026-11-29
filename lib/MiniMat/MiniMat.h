@@ -14,7 +14,19 @@ namespace mm {
 using C = std::complex<float>;
 constexpr size_t MAX_ELEMENTS = 2048, MAX_SCRIPT = 16384;
 struct Error : std::runtime_error {
-  using runtime_error::runtime_error;
+  std::string message, file;
+  int line = 0, column = 0;
+  Error(const std::string& message, const std::string& file = "", int line = 0, int column = 0)
+      : std::runtime_error(
+            (file.empty() ? "" : file + ":") +
+            (line ? std::to_string(line) + ":" + std::to_string(column) + ": " : "") + message),
+        message(message),
+        file(file),
+        line(line),
+        column(column) {}
+  Error located(const std::string& source, int row, int col) const {
+    return Error(message, file.empty() ? source : file, line ? line : row, column ? column : col);
+  }
 };
 struct Value {
   int rows = 0, cols = 0;
@@ -71,7 +83,7 @@ struct Plot : PlotPanel {
 };
 struct Token {
   std::string s;
-  int pos = 0, line = 1;
+  int pos = 0, line = 1, column = 1;
   bool string = false;
 };
 std::vector<Token> lex(const std::string& s);
@@ -87,13 +99,15 @@ class Engine {
   std::function<Value(const std::string&)> input;
   std::vector<Value> outputs;
   size_t steps = 0;
-  void run(const std::string& script, bool reset = false);
+  std::string sourceName;
+  void run(const std::string& script, bool reset = false, const std::string& file = "");
   Value eval(const std::string& expression);
   Value call(const std::string& name, const std::vector<Value>& args);
   void checkpoint();
 
  private:
   int depth = 0, callDepth = 0;
+  void checkWorkspace() const;
   struct Stmt {
     std::vector<Token> t;
     bool quiet = false;

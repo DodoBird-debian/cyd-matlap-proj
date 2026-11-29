@@ -5,8 +5,19 @@
 #include <cstdlib>
 #include <iomanip>
 #include <limits>
+#include <new>
 #include <sstream>
 namespace mm {
+struct SourceScope {
+  std::string& current;
+  std::string previous;
+  SourceScope(std::string& current, const std::string& next) : current(current), previous(current) {
+    current = next;
+  }
+  ~SourceScope() {
+    current = std::move(previous);
+  }
+};
 static void need(bool b, const std::string& s) {
   if (!b)
     throw Error(s);
@@ -178,6 +189,8 @@ std::vector<Token> lex(const std::string& s) {
     Token a;
     a.pos = i;
     a.line = line;
+    size_t previousNewline = i ? s.rfind('\n', i - 1) : std::string::npos;
+    a.column = previousNewline == std::string::npos ? i + 1 : i - previousNewline;
     if (c == '\n') {
       a.s = "\n";
       ++i;
@@ -199,9 +212,12 @@ std::vector<Token> lex(const std::string& s) {
           closed = true;
           break;
         }
+        if (s[i] == '\n')
+          throw Error("Unterminated string before newline", "", a.line, a.column);
         a.s += s[i++];
       }
-      need(closed, "Unterminated string");
+      if (!closed)
+        throw Error("Unterminated string", "", a.line, a.column);
       operand = false;
     } else if (std::isdigit(static_cast<unsigned char>(c)) ||
                (c == '.' && i + 1 < s.size() &&
@@ -253,12 +269,28 @@ Value transpose(const Value& a, bool conjugate) {
 static Value solve(Value a, Value b) {
   need(a.rows == a.cols && a.rows == b.rows, "Solve requires square A and matching rows");
   int n = a.rows;
+  for (int r = 0; r < n; ++r) {
+    float scale = 0;
+    for (int c = 0; c < n; ++c) {
+      need(std::isfinite(a.at(r, c).real()) && std::isfinite(a.at(r, c).imag()),
+           "Solve requires finite coefficients");
+      scale = std::max(scale, std::abs(a.at(r, c)));
+    }
+    need(scale > 0 && std::isfinite(scale), "Singular matrix");
+    for (int c = 0; c < n; ++c) a.at(r, c) /= scale;
+    for (int c = 0; c < b.cols; ++c) {
+      b.at(r, c) /= scale;
+      need(std::isfinite(b.at(r, c).real()) && std::isfinite(b.at(r, c).imag()),
+           "Solve overflow/nonfinite right-hand side");
+    }
+  }
   for (int k = 0; k < n; ++k) {
     int p = k;
     for (int r = k + 1; r < n; ++r)
       if (std::abs(a.at(r, k)) > std::abs(a.at(p, k)))
         p = r;
-    need(std::abs(a.at(p, k)) > 1e-10, "Singular matrix");
+    need(std::abs(a.at(p, k)) > 8 * std::numeric_limits<float>::epsilon(),
+         "Singular or ill-conditioned matrix at float precision");
     for (int c = 0; c < n; ++c) std::swap(a.at(k, c), a.at(p, c));
     for (int c = 0; c < b.cols; ++c) std::swap(b.at(k, c), b.at(p, c));
     C q = a.at(k, k);
@@ -271,6 +303,7 @@ static Value solve(Value a, Value b) {
         for (int c = 0; c < b.cols; ++c) b.at(r, c) -= q * b.at(k, c);
       }
   }
+  for (auto z : b.d) need(std::isfinite(z.real()) && std::isfinite(z.imag()), "Solve overflow");
   return b;
 }
 static sym::S asSymbol(const Value& v) {
@@ -293,7 +326,9 @@ Value binary(const std::string& op, const Value& a, const Value& b) {
     return symbolicValue(sym::make(o, asSymbol(a), asSymbol(b)));
   }
   if (op == "*" && !a.scalar() && !b.scalar()) {
-    need(a.cols == b.rows, "Matrix multiply dimensions disagree");
+    need(a.cols == b.rows, "Cannot multiply " + std::to_string(a.rows) + "x" +
+                               std::to_string(a.cols) + " by " + std::to_string(b.rows) + "x" +
+                               std::to_string(b.cols) + "; inner dimensions must match");
     Value v(a.rows, b.cols);
     for (int r = 0; r < v.rows; ++r)
       for (int c = 0; c < v.cols; ++c)
@@ -326,7 +361,8 @@ Value binary(const std::string& op, const Value& a, const Value& b) {
     return v;
   }
   need(a.scalar() || b.scalar() || (a.rows == b.rows && a.cols == b.cols),
-       "Array dimensions disagree");
+       "Array dimensions disagree: " + std::to_string(a.rows) + "x" + std::to_string(a.cols) +
+           " and " + std::to_string(b.rows) + "x" + std::to_string(b.cols));
   Value v(a.scalar() ? b.rows : a.rows, a.scalar() ? b.cols : a.cols);
   for (size_t i = 0; i < v.size(); ++i) {
     C x = a.d[a.scalar() ? 0 : i], y = b.d[b.scalar() ? 0 : i], z;
@@ -472,7 +508,7 @@ class Parser {
       if (matrixMode && (op == "-" || op == "+") && p > 0 && t[p].pos > tokenEnd(p - 1) &&
           p + 1 < t.size() && t[p + 1].pos == t[p].pos + 1)
         break;
-      ++p;
+      Token operatorToken = t[p++];
       if (op == "&&" || op == "||") {
         need(a.scalar(), "Short-circuit logic requires scalars");
         if ((op == "&&" && !a.truth()) || (op == "||" && a.truth())) {
@@ -521,8 +557,13 @@ class Parser {
         int n = nf < 0 ? 0 : int(std::floor(nf + 1e-5f)) + 1;
         a = Value(1, n);
         for (int i = 0; i < n; ++i) a.d[i] = start + i * step;
-      } else
-        a = binary(op, a, b);
+      } else {
+        try {
+          a = binary(op, a, b);
+        } catch (const Error& error) {
+          throw error.located(e.sourceName, operatorToken.line, operatorToken.column);
+        }
+      }
       e.checkpoint();
     }
     --nesting;
@@ -711,9 +752,16 @@ class Parser {
  public:
   Parser(Engine& engine, const std::vector<Token>& tokens) : e(engine), t(tokens) {}
   Value parse() {
-    Value v = expr();
-    need(p == t.size(), p < t.size() ? "Unexpected token: " + t[p].s : "Expression error");
-    return v;
+    try {
+      Value v = expr();
+      need(p == t.size(), p < t.size() ? "Unexpected token: " + t[p].s : "Expression error");
+      return v;
+    } catch (const Error& error) {
+      if (t.empty())
+        throw;
+      const auto& token = t[std::min(p ? p - 1 : 0, t.size() - 1)];
+      throw error.located(e.sourceName, token.line, token.column);
+    }
   }
 };
 void Engine::checkpoint() {
@@ -1076,15 +1124,17 @@ Value Engine::call(const std::string& n, const std::vector<Value>& a) {
         continue;
       }
       if (n == "sum" || n == "mean" || n == "std") {
-        for (auto q : x) z += q;
-        if (n == "mean" || n == "std") {
-          z /= float(count ? count : 1);
-          if (n == "std") {
-            float variance = 0;
-            for (auto q : x) variance += std::norm(q - z);
-            z = C(std::sqrt(variance / std::max(1, count - 1)));
-          }
-        }
+        std::complex<double> accumulated{};
+        for (auto q : x) accumulated += std::complex<double>(q.real(), q.imag());
+        if (n == "mean" || n == "std")
+          accumulated /= double(count ? count : 1);
+        if (n == "std") {
+          double variance = 0;
+          for (auto q : x)
+            variance += std::norm(std::complex<double>(q.real(), q.imag()) - accumulated);
+          z = C(std::sqrt(variance / std::max(1, count - 1)));
+        } else
+          z = C(accumulated.real(), accumulated.imag());
       } else if (n == "any") {
         for (auto q : x)
           if (q != C{})
@@ -1190,15 +1240,45 @@ Value Engine::call(const std::string& n, const std::vector<Value>& a) {
     int count = a.size() == 2 ? integer(a[1].real(), 1) : a[0].size();
     need(count > 0, "FFT input empty");
     Value v(a[0].rows == 1 ? 1 : count, a[0].rows == 1 ? count : 1);
-    for (int k = 0; k < count; ++k) {
-      C z{};
-      for (int j = 0; j < std::min(count, int(a[0].size())); ++j) {
-        float angle = (n == "fft" ? -1 : 1) * 6.28318530718f * k * j / count;
-        z += a[0].d[j] * C(std::cos(angle), std::sin(angle));
-        if (j % 32 == 0)
-          checkpoint();
+    bool inverse = n == "ifft";
+    if ((count & (count - 1)) == 0) {
+      for (int i = 0; i < std::min(count, int(a[0].size())); ++i) v.d[i] = a[0].d[i];
+      for (int i = 1, j = 0; i < count; ++i) {
+        int bit = count >> 1;
+        for (; j & bit; bit >>= 1) j ^= bit;
+        j ^= bit;
+        if (i < j)
+          std::swap(v.d[i], v.d[j]);
       }
-      v.d[k] = n == "ifft" ? z / float(count) : z;
+      for (int length = 2; length <= count; length <<= 1) {
+        for (int base = 0; base < count; base += length) {
+          for (int j = 0; j < length / 2; ++j) {
+            double angle = (inverse ? 1 : -1) * 6.283185307179586 * j / length;
+            C w(std::cos(angle), std::sin(angle));
+            C even = v.d[base + j], odd = w * v.d[base + j + length / 2];
+            v.d[base + j] = even + odd;
+            v.d[base + j + length / 2] = even - odd;
+            if ((j & 31) == 0)
+              checkpoint();
+          }
+        }
+      }
+      if (inverse)
+        for (auto& z : v.d) z /= float(count);
+    } else {
+      for (int k = 0; k < count; ++k) {
+        std::complex<double> z{};
+        for (int j = 0; j < std::min(count, int(a[0].size())); ++j) {
+          double angle = (inverse ? 1 : -1) * 6.283185307179586 * k * j / count;
+          z += std::complex<double>(a[0].d[j].real(), a[0].d[j].imag()) *
+               std::complex<double>(std::cos(angle), std::sin(angle));
+          if ((j & 31) == 0)
+            checkpoint();
+        }
+        if (inverse)
+          z /= double(count);
+        v.d[k] = C(z.real(), z.imag());
+      }
     }
     return v;
   }
@@ -1211,6 +1291,8 @@ Value Engine::call(const std::string& n, const std::vector<Value>& a) {
       for (size_t j = 0; j < a[0].size() && j <= k; ++j) v += a[0].d[j] * a[2].d[k - j];
       for (size_t j = 1; j < a[1].size() && j <= k; ++j) v -= a[1].d[j] * y.d[k - j];
       y.d[k] = v / a[1].d[0];
+      need(std::isfinite(y.d[k].real()) && std::isfinite(y.d[k].imag()),
+           "filter overflow or nonfinite input");
       checkpoint();
     }
     return y;
@@ -1223,11 +1305,11 @@ Value Engine::call(const std::string& n, const std::vector<Value>& a) {
     Value v;
     v.transfer = true;
     for (auto z : a[0].d) {
-      need(z.imag() == 0, "Real coefficients required");
+      need(z.imag() == 0 && std::isfinite(z.real()), "Finite real coefficients required");
       v.num.push_back(z.real());
     }
     for (auto z : a[1].d) {
-      need(z.imag() == 0, "Real coefficients required");
+      need(z.imag() == 0 && std::isfinite(z.real()), "Finite real coefficients required");
       v.den.push_back(z.real());
     }
     return v;
@@ -1239,6 +1321,8 @@ Value Engine::call(const std::string& n, const std::vector<Value>& a) {
         a.size() == 2 ? a[1] : call("linspace", {Value(C(0)), Value(C(10)), Value(C(201))});
     if (times.scalar())
       times = call("linspace", {Value(C(0)), times, Value(C(201))});
+    for (auto time : times.d)
+      need(time.imag() == 0 && std::isfinite(time.real()), "step requires finite real times");
     need(times.size() > 0 && times.d[0].real() == 0, "step time must start at zero");
     int order = a[0].den.size() - 1;
     float a0 = a[0].den[0];
@@ -1314,6 +1398,16 @@ Value Engine::call(const std::string& n, const std::vector<Value>& a) {
       checkpoint();
       if (err < 1e-5f)
         break;
+    }
+    for (auto root : v.d) {
+      std::complex<double> z(root.real(), root.imag()), value{};
+      double scale = 0;
+      for (auto coefficient : a[0].d) {
+        value = value * z + std::complex<double>(coefficient.real(), coefficient.imag());
+        scale = scale * std::abs(z) + std::abs(coefficient);
+      }
+      need(std::isfinite(std::abs(value)) && std::abs(value) <= 2e-5 * std::max(scale, 1e-30),
+           "roots did not converge reliably; rescale polynomial or use lower degree");
     }
     return v;
   }
@@ -1574,6 +1668,7 @@ Value Engine::call(const std::string& n, const std::vector<Value>& a) {
     std::string source = readFile(n + ".m");
     if (!source.empty()) {
       need(callDepth < 4, "Function recursion limit");
+      SourceScope sourceScope(sourceName, n + ".m");
       auto st = statements(source);
       need(!st.empty() && st[0].t[0].s == "function", "Not a function file: " + n);
       auto h = st[0].t;
@@ -1629,7 +1724,12 @@ Value Engine::call(const std::string& n, const std::vector<Value>& a) {
   throw Error("Unsupported function: " + n);
 }
 std::vector<Engine::Stmt> Engine::statements(const std::string& source) {
-  auto t = lex(source);
+  std::vector<Token> t;
+  try {
+    t = lex(source);
+  } catch (const Error& error) {
+    throw error.located(sourceName, 1, 1);
+  }
   std::vector<Stmt> s;
   Stmt current;
   int bracket = 0, paren = 0;
@@ -1642,7 +1742,8 @@ std::vector<Engine::Stmt> Engine::statements(const std::string& source) {
       ++paren;
     if (tok.s == ")" && !tok.string)
       --paren;
-    need(bracket >= 0 && paren >= 0, "Unmatched delimiter");
+    if (bracket < 0 || paren < 0)
+      throw Error("Unmatched delimiter", sourceName, tok.line, tok.column);
     bool separator = !tok.string && bracket == 0 && paren == 0 &&
                      (tok.s == ";" || tok.s == "\n" || tok.s == ",");
     if (separator) {
@@ -1654,7 +1755,10 @@ std::vector<Engine::Stmt> Engine::statements(const std::string& source) {
     } else if (tok.s != "\n" || bracket > 0)
       current.t.push_back(tok);
   }
-  need(bracket == 0 && paren == 0, "Unclosed delimiter");
+  if (bracket || paren) {
+    auto token = t.empty() ? Token{} : t.back();
+    throw Error("Unclosed delimiter", sourceName, token.line, token.column);
+  }
   if (current.t.size())
     s.push_back(std::move(current));
   return s;
@@ -1703,6 +1807,8 @@ void Engine::assign(const std::vector<Token>& lhs, const Value& v) {
   }
   size_t count = idx[0].size() * (idx.size() == 2 ? idx[1].size() : 1);
   need(v.scalar() || v.size() == count, "Assignment dimensions disagree");
+  if (target.text)
+    for (auto z : v.d) character(z);  // Validate before mutating character arrays.
   if (idx.size() == 1) {
     for (size_t i = 0; i < count; ++i) {
       int k = int(idx[0].d[i].real()) - 1;
@@ -1714,6 +1820,11 @@ void Engine::assign(const std::vector<Token>& lhs, const Value& v) {
         target.at(int(idx[0].d[r].real()) - 1, int(idx[1].d[c].real()) - 1) =
             v.scalar() ? v.d[0] : v.linear(c * idx[0].size() + r);
   }
+}
+void Engine::checkWorkspace() const {
+  size_t cells = 0;
+  for (const auto& entry : vars) cells += entry.second.size();
+  need(vars.size() <= 96 && cells <= 8192, "Workspace memory limit");
 }
 Engine::Flow Engine::execute(const std::vector<Stmt>& s, size_t first, size_t last) {
   if (guard)
@@ -1751,6 +1862,7 @@ Engine::Flow Engine::execute(const std::vector<Stmt>& s, size_t first, size_t la
             Value column(list.rows, 1);
             for (int r = 0; r < list.rows; ++r) column.d[r] = list.at(r, c);
             vars[t[1].s] = column;
+            checkWorkspace();
             Flow f = execute(s, pc + 1, finish);
             if (f == Return)
               return f;
@@ -1797,6 +1909,7 @@ Engine::Flow Engine::execute(const std::vector<Stmt>& s, size_t first, size_t la
         for (size_t k = 1; k < t.size(); ++k) {
           need(identifier(t[k]), "Invalid symbol name");
           vars[t[k].s] = symbolicValue(sym::variable(t[k].s));
+          checkWorkspace();
         }
         continue;
       }
@@ -1847,6 +1960,7 @@ Engine::Flow Engine::execute(const std::vector<Stmt>& s, size_t first, size_t la
         if (t.size() == 1 && identifier(t[0]) && !vars.count(cmd) && readFile) {
           std::string source = readFile(cmd + ".m");
           if (!source.empty()) {
+            SourceScope sourceScope(sourceName, cmd + ".m");
             auto child = statements(source);
             Flow flow = execute(child, 0, child.size());
             if (flow != Normal)
@@ -1875,16 +1989,15 @@ Engine::Flow Engine::execute(const std::vector<Stmt>& s, size_t first, size_t la
             execute(statements(source), 0, statements(source).size());
         }
       }
-      size_t cells = 0;
-      for (auto& kv : vars) cells += kv.second.size();
-      need(vars.size() <= 96 && cells <= 8192, "Workspace memory limit");
+      checkWorkspace();
     } catch (const Error& e) {
-      throw Error("Line " + std::to_string(t[0].line) + ": " + e.what());
+      throw e.located(sourceName, t[0].line, t[0].column);
     }
   }
   return Normal;
 }
-void Engine::run(const std::string& script, bool reset) {
+void Engine::run(const std::string& script, bool reset, const std::string& file) {
+  sourceName = file;
   need(script.size() <= MAX_SCRIPT, "Script exceeds 16 KiB");
   steps = 0;
   depth = 0;
@@ -1893,8 +2006,14 @@ void Engine::run(const std::string& script, bool reset) {
     plot.clear();
     plot.hold = false;
   }
-  auto s = statements(script);
-  Flow f = execute(s, 0, s.size());
-  need(f != Break && f != Continue, "break/continue outside loop");
+  try {
+    auto s = statements(script);
+    Flow f = execute(s, 0, s.size());
+    need(f != Break && f != Continue, "break/continue outside loop");
+  } catch (const Error& error) {
+    throw error.located(sourceName, 1, 1);
+  } catch (const std::bad_alloc&) {
+    throw Error("Not enough memory; shorten script or clear variables", sourceName);
+  }
 }
 }  // namespace mm

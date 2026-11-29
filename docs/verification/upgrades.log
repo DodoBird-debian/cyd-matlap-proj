@@ -1,0 +1,904 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+E (361) esp_core_dump_flash: No core dum���ѥѥ���found!
+E (361) esp_core_dump_flash: No core dump partition found!
+SPLASH title at=585 duration=2000
+SPLASH names at=2623 duration=2000
+[  4980][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide0 NOT_FOUND
+[  4988][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide1 NOT_FOUND
+[  4997][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide3 NOT_FOUND
+[  5004][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide4 NOT_FOUND
+[  5012][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide5 NOT_FOUND
+[  5020][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide6 NOT_FOUND
+[  5027][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide7 NOT_FOUND
+[  5035][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide8 NOT_FOUND
+[  5043][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide9 NOT_FOUND
+
+MINIMAT READY heap=302196 flash=4194304 LittleFS=1 labs=10 uptime=5207
+HELP for commands. TEST runs 10 labs. 115200 baud.
+
+> STATUS
+READY heap=302244 min_heap=292188 stack=30272 file=lab03_plotting.m view=0 bytes=315 fs=1 scroll=0 dirty=0 input=0
+
+> BUFFER
+BEGIN SCRIPT
+% Experiment 3 - RC circuit curves
+clear; figure;
+t=linspace(0,0.05,160); R=1000; C=0.00001;
+vc=5*(1-exp(-t/(R*C))); vr=5-vc;
+plot(t,vc,'g-'); hold on; plot(t,vr,'r-');
+grid on; title('RC charge: green Vc / red Vr');
+xlabel('Time (s)'); ylabel('Voltage (V)');
+assert(abs(vc(end)-4.96631)<0.001);
+disp('Lab 03 OK');
+
+END SCRIPT
+
+> UISTATE
+UISTATE view=0 cursor=0 anchor=-1 keyboard=1 readonly=0 undo=0 redo=0 history=0 command=
+PLOTTOOLS enabled=0 panel=0 cursor=0 a=0 b=0 ax=0 ay=0 bx=0 by=0 bounds=0,1,0,1
+
+> DEVICE
+DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=ready rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
+
+> BENCH
+PRECISION float vector_bytes=16384 allocation=16400 dot32_us=61736 accumulation_error=-0.0001 checksum=17.96809
+PRECISION double vector_bytes=32768 allocation=32784 dot32_us=709484 accumulation_error=-6.07736084e-13 checksum=17.96805
+BENCH DONE
+
+UPLOAD OK
+
+> TAP 292 228
+TAP OK
+
+> TAP 16 132
+TAP OK
+
+> BUFFER
+BEGIN SCRIPT
+abcq
+
+END SCRIPT
+
+> UI TOOLS
+UI READY
+
+> TAP 80 40
+TAP OK
+
+> BUFFER
+BEGIN SCRIPT
+abc
+
+END SCRIPT
+
+> UI TOOLS
+UI READY
+
+> TAP 240 40
+TAP OK
+
+> BUFFER
+BEGIN SCRIPT
+abcq
+
+END SCRIPT
+
+> TAP 238 228
+TAP OK
+
+> UI TOOLS
+UI READY
+
+> TAP 80 69
+TAP OK
+
+> TAP 80 228
+TAP OK
+
+> TAP 80 228
+TAP OK
+
+> UI TOOLS
+UI READY
+
+> TAP 240 69
+TAP OK
+
+> TAP 292 228
+TAP OK
+
+> UI TOOLS
+UI READY
+
+> TAP 240 98
+TAP OK
+
+> BUFFER
+BEGIN SCRIPT
+abcqab
+
+END SCRIPT
+
+> TAP 238 228
+TAP OK
+
+> UI TOOLS
+UI READY
+
+> TAP 80 69
+TAP OK
+
+> TAP 80 228
+TAP OK
+
+> TAP 80 228
+TAP OK
+
+> UI TOOLS
+UI READY
+
+> TAP 80 98
+TAP OK
+
+> BUFFER
+BEGIN SCRIPT
+cqab
+
+END SCRIPT
+
+> UI TOOLS
+UI READY
+
+> TAP 80 40
+TAP OK
+
+> BUFFER
+BEGIN SCRIPT
+abcqab
+
+END SCRIPT
+
+> TAP 170 12
+TAP OK
+
+> UISTATE
+UISTATE view=0 cursor=2 anchor=-1 keyboard=0 readonly=0 undo=2 redo=1 history=0 command=
+PLOTTOOLS enabled=0 panel=0 cursor=0 a=0 b=0 ax=0 ay=0 bx=0 by=0 bounds=0,1,0,1
+
+> TAP 170 12
+TAP OK
+
+> UISTATE
+UISTATE view=0 cursor=2 anchor=-1 keyboard=1 readonly=0 undo=2 redo=1 history=0 command=
+PLOTTOOLS enabled=0 panel=0 cursor=0 a=0 b=0 ax=0 ay=0 bx=0 by=0 bounds=0,1,0,1
+
+> TAP 20 105
+TAP OK
+
+> BUFFER
+BEGIN SCRIPT
+ab()cqab
+
+END SCRIPT
+
+> TAP 260 105
+TAP OK
+
+> TAP 80 68
+TAP OK
+
+> BUFFER
+BEGIN SCRIPT
+ab(for k=1:10
+
+end
+)cqab
+
+END SCRIPT
+
+UPLOAD OK
+
+> TAP 292 228
+TAP OK
+
+> TAP 292 204
+TAP OK
+
+> BUFFER
+BEGIN SCRIPT
+for k=1:3
+
+
+END SCRIPT
+
+UPLOAD OK
+
+> RUN
+
+[ERROR] qa_1795947401_error.m:2:4: Cannot multiply 2x3 by 2x2; inner dimensions must match
+
+> TAP 180 228
+TAP OK
+
+> UISTATE
+UISTATE view=0 cursor=31 anchor=-1 keyboard=0 readonly=0 undo=0 redo=0 history=0 command=
+PLOTTOOLS enabled=0 panel=0 cursor=0 a=0 b=0 ax=0 ay=0 bx=0 by=0 bounds=0,1,0,1
+
+> UISTATE
+UISTATE view=0 cursor=31 anchor=-1 keyboard=0 readonly=0 undo=0 redo=0 history=0 command=
+PLOTTOOLS enabled=0 panel=0 cursor=0 a=0 b=0 ax=0 ay=0 bx=0 by=0 bounds=0,1,0,1
+
+UPLOAD OK
+
+UPLOAD OK
+
+> RUN
+[ 19527][E][vfs_api.cpp:105] open(): /littlefs/missing.m does not exist, no permits for creation
+
+[ERROR] qa_1795947401_fn.m:2:12: Unsupported function: missing
+
+> TAP 180 228
+TAP OK
+
+> UISTATE
+UISTATE view=0 cursor=32 anchor=-1 keyboard=0 readonly=1 undo=0 redo=0 history=0 command=
+PLOTTOOLS enabled=0 panel=0 cursor=0 a=0 b=0 ax=0 ay=0 bx=0 by=0 bounds=0,1,0,1
+
+> STATUS
+READY heap=300812 min_heap=247568 stack=21424 file=qa_1795947401_fn.m view=0 bytes=35 fs=1 scroll=0 dirty=0 input=0
+
+> TAP 295 12
+TAP OK
+
+> STATUS
+READY heap=300812 min_heap=247568 stack=21424 file=qa_1795947401_parent.m view=0 bytes=21 fs=1 scroll=0 dirty=1 input=0
+
+> BUFFER
+BEGIN SCRIPT
+qa_1795947401_fn(1);
+
+END SCRIPT
+
+UPLOAD OK
+
+> RUN
+INPUT Number:
+
+> TAP 16 204
+TAP OK
+
+> TAP 16 132
+TAP OK
+
+> TAP 48 132
+TAP OK
+
+> TAP 16 204
+TAP OK
+
+> TAP 292 228
+TAP OK
+
+[OK] Done in 21121 ms heap=300564
+
+UPLOAD OK
+
+> counter=4; A=[1 2 3;4 5 6;7 8 9];
+REPL OK
+
+> RUN
+
+[OK] Done in 3 ms heap=300384
+
+> assert(counter==5);
+REPL OK
+
+> CLEAR_RUN
+
+[ERROR] qa_1795947401_state.m:1:9: Undefined variable: counter
+
+> counter=4; A=[1 2 3;4 5 6;7 8 9];
+REPL OK
+
+> UI WORKSPACE
+UI READY
+
+> TAP 130 40
+TAP OK
+
+> UISTATE
+UISTATE view=12 cursor=0 anchor=-1 keyboard=0 readonly=0 undo=0 redo=0 history=0 command=
+PLOTTOOLS enabled=0 panel=0 cursor=0 a=0 b=0 ax=0 ay=0 bx=0 by=0 bounds=0,1,0,1
+
+> TAP 295 228
+TAP OK
+
+> UI CONSOLE
+UI READY
+
+> TAP 16 204
+TAP OK
+
+> TAP 16 132
+TAP OK
+
+> TAP 16 156
+TAP OK
+
+> TAP 48 132
+TAP OK
+
+> TAP 292 204
+>> 1+2
+3
+REPL OK
+TAP OK
+
+> UISTATE
+UISTATE view=13 cursor=0 anchor=-1 keyboard=0 readonly=0 undo=0 redo=0 history=1 command=
+PLOTTOOLS enabled=0 panel=0 cursor=0 a=0 b=0 ax=0 ay=0 bx=0 by=0 bounds=0,1,0,1
+
+> disp(ans);
+3
+REPL OK
+
+> UI CONSOLE
+UI READY
+
+> TAP 130 228
+TAP OK
+
+> UISTATE
+UISTATE view=13 cursor=0 anchor=-1 keyboard=0 readonly=0 undo=0 redo=0 history=1 command=1+2
+PLOTTOOLS enabled=0 panel=0 cursor=0 a=0 b=0 ax=0 ay=0 bx=0 by=0 bounds=0,1,0,1
+
+> TAP 180 228
+TAP OK
+
+> UISTATE
+UISTATE view=13 cursor=0 anchor=-1 keyboard=0 readonly=0 undo=0 redo=0 history=1 command=
+PLOTTOOLS enabled=0 panel=0 cursor=0 a=0 b=0 ax=0 ay=0 bx=0 by=0 bounds=0,1,0,1
+
+> figure;plot([0 1 2 3],[0 1 4 9]);grid on;
+REPL OK
+
+> TAP 165 12
+TAP OK
+
+> UISTATE
+UISTATE view=1 cursor=0 anchor=-1 keyboard=0 readonly=0 undo=0 redo=0 history=1 command=
+PLOTTOOLS enabled=1 panel=1 cursor=0 a=0 b=0 ax=0 ay=0 bx=0 by=0 bounds=0,3,-0.54,9.54
+
+> TAP 130 114
+TAP OK
+
+> UISTATE
+UISTATE view=1 cursor=0 anchor=-1 keyboard=0 readonly=0 undo=0 redo=0 history=1 command=
+PLOTTOOLS enabled=1 panel=1 cursor=0 a=1 b=0 ax=1 ay=1 bx=0 by=0 bounds=0,3,-0.54,9.54
+
+> TAP 60 204
+TAP OK
+
+> TAP 240 70
+TAP OK
+
+> UISTATE
+UISTATE view=1 cursor=0 anchor=-1 keyboard=0 readonly=0 undo=0 redo=0 history=1 command=
+PLOTTOOLS enabled=1 panel=1 cursor=1 a=1 b=1 ax=1 ay=1 bx=2 by=4 bounds=0,3,-0.54,9.54
+
+> UISTATE
+UISTATE view=1 cursor=0 anchor=-1 keyboard=0 readonly=0 undo=0 redo=0 history=1 command=
+PLOTTOOLS enabled=1 panel=1 cursor=1 a=1 b=1 ax=1 ay=1 bx=2 by=4 bounds=0,3,-0.54,9.54
+
+> TAP 100 204
+TAP OK
+
+> UISTATE
+UISTATE view=1 cursor=0 anchor=-1 keyboard=0 readonly=0 undo=0 redo=0 history=1 command=
+PLOTTOOLS enabled=1 panel=1 cursor=1 a=1 b=1 ax=1 ay=1 bx=2 by=4 bounds=0.75,2.25,1.98,7.02
+
+> UISTATE
+UISTATE view=1 cursor=0 anchor=-1 keyboard=0 readonly=0 undo=0 redo=0 history=1 command=
+PLOTTOOLS enabled=1 panel=1 cursor=1 a=1 b=1 ax=1 ay=1 bx=2 by=4 bounds=0.75,2.25,1.98,7.02
+
+> TAP 120 228
+TAP OK
+
+> UISTATE
+UISTATE view=1 cursor=0 anchor=-1 keyboard=0 readonly=0 undo=0 redo=0 history=1 command=
+PLOTTOOLS enabled=1 panel=1 cursor=1 a=1 b=1 ax=1 ay=1 bx=2 by=4 bounds=1.05,2.55,1.98,7.02
+
+> TAP 205 204
+TAP OK
+
+> UISTATE
+UISTATE view=1 cursor=0 anchor=-1 keyboard=0 readonly=0 undo=0 redo=0 history=1 command=
+PLOTTOOLS enabled=1 panel=1 cursor=0 a=0 b=0 ax=1 ay=1 bx=2 by=4 bounds=0,3,-0.54,9.54
+
+> UISTATE
+UISTATE view=1 cursor=0 anchor=-1 keyboard=0 readonly=0 undo=0 redo=0 history=1 command=
+PLOTTOOLS enabled=1 panel=1 cursor=0 a=0 b=0 ax=1 ay=1 bx=2 by=4 bounds=0,3,-0.54,9.54
+
+> figure;subplot(2,1,1);plot(1:5);subplot(2,1,2);stem([4 2 3]);
+REPL OK
+
+> UISTATE
+UISTATE view=1 cursor=0 anchor=-1 keyboard=0 readonly=0 undo=0 redo=0 history=1 command=
+PLOTTOOLS enabled=1 panel=1 cursor=0 a=0 b=0 ax=1 ay=1 bx=2 by=4 bounds=1,5,0.76,5.24
+
+> UISTATE
+UISTATE view=1 cursor=0 anchor=-1 keyboard=0 readonly=0 undo=0 redo=0 history=1 command=
+PLOTTOOLS enabled=1 panel=1 cursor=0 a=0 b=0 ax=1 ay=1 bx=2 by=4 bounds=1,5,0.76,5.24
+
+> TAP 285 204
+TAP OK
+
+> UISTATE
+UISTATE view=1 cursor=0 anchor=-1 keyboard=0 readonly=0 undo=0 redo=0 history=1 command=
+PLOTTOOLS enabled=1 panel=2 cursor=0 a=0 b=0 ax=1 ay=1 bx=2 by=4 bounds=1,3,-0.24,4.24
+
+> UI GUIDES
+UI READY
+
+> TAP 130 40
+TAP OK
+
+> TAP 80 164
+12  15  18  14  16
+20  22  25  21  24
+8  9  10  11  12
+30  28  32  31  29
+12  15  18  14  16
+20  22  26  21  24
+8  9  10  11  12
+30  28  32  31  29
+Guided checks passed
+
+[OK] Done in 21 ms heap=299384
+TAP OK
+
+> UI GUIDES
+UI READY
+
+> TAP 130 65
+TAP OK
+
+> TAP 80 164
+0.81  0.368182  0.245455
+Guided checks passed
+
+[OK] Done in 23 ms heap=299584
+TAP OK
+
+> UI GUIDES
+UI READY
+
+> TAP 130 90
+TAP OK
+
+> TAP 80 164
+0.01
+Guided checks passed
+
+[OK] Done in 43 ms heap=290512
+TAP OK
+
+> UI GUIDES
+UI READY
+
+> TAP 130 115
+TAP OK
+
+> TAP 80 164
+100-0.83012i
+1.19992+0.00996076i
+0.999966
+Guided checks passed
+
+[OK] Done in 26 ms heap=298816
+TAP OK
+
+> UI GUIDES
+UI READY
+
+> TAP 130 140
+TAP OK
+
+> TAP 80 164
+0.54
+Overloaded
+Guided checks passed
+
+[OK] Done in 19 ms heap=299528
+TAP OK
+
+> UI GUIDES
+UI READY
+
+> TAP 130 165
+TAP OK
+
+> TAP 80 164
+0.81  0.405  0.27  0.2025  0.162
+Guided checks passed
+
+[OK] Done in 31 ms heap=299300
+TAP OK
+
+> UI GUIDES
+UI READY
+
+> TAP 130 190
+TAP OK
+
+> TAP 80 164
+01011101
+5D
+48  49  48  49  49  49  48  49
+Guided checks passed
+
+[OK] Done in 18 ms heap=299696
+TAP OK
+
+> UI GUIDES
+UI READY
+
+> TAP 285 228
+TAP OK
+
+> TAP 130 40
+TAP OK
+
+> TAP 80 164
+1.26316
+0.315789
+3
+2
+Guided checks passed
+
+[OK] Done in 29 ms heap=298724
+TAP OK
+
+> UI GUIDES
+UI READY
+
+> TAP 285 228
+TAP OK
+
+> TAP 130 65
+TAP OK
+
+> TAP 80 164
+1.99519
+((-4*x)+(4*(x^3)))
+Guided checks passed
+
+[OK] Done in 740 ms heap=291028
+TAP OK
+
+> UI GUIDES
+UI READY
+
+> TAP 285 228
+TAP OK
+
+> TAP 130 90
+TAP OK
+
+> TAP 80 164
+Guided checks passed
+
+[OK] Done in 161 ms heap=278100
+TAP OK
+
+> UI GUIDES
+UI READY
+
+> TAP 130 90
+TAP OK
+
+> TAP 140 130
+TAP OK
+
+> TAP 240 204
+TAP OK
+
+> TAP 240 204
+TAP OK
+
+> TAP 240 204
+TAP OK
+
+> TAP 240 204
+TAP OK
+
+> TAP 48 132
+TAP OK
+
+> TAP 304 132
+TAP OK
+
+> TAP 304 132
+TAP OK
+
+> TAP 304 132
+TAP OK
+
+> TAP 265 104
+TAP OK
+
+> TAP 80 164
+0.02
+Guided checks passed
+
+[OK] Done in 43 ms heap=290304
+TAP OK
+
+> assert(R==2000);
+REPL OK
+
+> EDITOR
+
+> UISTATE
+UISTATE view=0 cursor=0 anchor=-1 keyboard=0 readonly=0 undo=0 redo=0 history=1 command=
+PLOTTOOLS enabled=1 panel=2 cursor=0 a=0 b=0 ax=1 ay=1 bx=2 by=4 bounds=0,0.099999994,-0.3,5.3
+
+> TAP 170 12
+TAP OK
+
+> TAP 170 12
+TAP OK
+
+> UI TOOLS
+UI READY
+
+> TAP 160 230
+TAP OK
+
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+E (361) esp_core_dump_flash: No core dum���ѥѥ���found!
+E (361) esp_core_dump_flash: No core dump partition found!
+SPLASH title at=586 duration=2000
+SPLASH names at=2624 duration=2000
+[  5021][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide0 NOT_FOUND
+[  5029][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide1 NOT_FOUND
+[  5037][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide3 NOT_FOUND
+[  5045][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide4 NOT_FOUND
+[  5053][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide5 NOT_FOUND
+[  5060][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide6 NOT_FOUND
+[  5068][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide7 NOT_FOUND
+[  5076][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide8 NOT_FOUND
+[  5083][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide9 NOT_FOUND
+
+MINIMAT READY heap=302188 flash=4194304 LittleFS=1 labs=10 uptime=5217
+HELP for commands. TEST runs 10 labs. 115200 baud.
+
+> UISTATE
+UISTATE view=0 cursor=0 anchor=-1 keyboard=0 readonly=0 undo=0 redo=0 history=0 command=
+PLOTTOOLS enabled=0 panel=0 cursor=0 a=0 b=0 ax=0 ay=0 bx=0 by=0 bounds=0,1,0,1
+
+> UI GUIDES
+UI READY
+
+> TAP 130 90
+TAP OK
+
+> TAP 80 164
+0.02
+Guided checks passed
+
+[OK] Done in 44 ms heap=291756
+TAP OK
+
+> assert(R==2000);
+REPL OK
+
+UPLOAD OK
+
+> TAP 170 12
+TAP OK
+
+> TAP 292 228
+TAP OK
+
+> TAP 292 204
+TAP OK
+
+> BUFFER
+BEGIN SCRIPT
+for k=1:3
+
+
+END SCRIPT
+
+> UI TOOLS
+UI READY
+
+> TAP 160 230
+TAP OK
+
+> UI GUIDES
+UI READY
+
+> TAP 130 90
+TAP OK
+
+> TAP 140 130
+TAP OK
+
+> TAP 16 204
+TAP OK
+
+> TAP 240 204
+TAP OK
+
+> TAP 240 204
+TAP OK
+
+> TAP 240 204
+TAP OK
+
+> TAP 240 204
+TAP OK
+
+> TAP 16 132
+TAP OK
+
+> TAP 304 132
+TAP OK
+
+> TAP 304 132
+TAP OK
+
+> TAP 304 132
+TAP OK
+
+> TAP 265 104
+TAP OK
+
+> UI GUIDES
+UI READY
+
+> TAP 130 40
+TAP OK
+
+> TAP 140 198
+TAP OK
+
+> UISTATE
+UISTATE view=0 cursor=0 anchor=-1 keyboard=1 readonly=1 undo=0 redo=0 history=0 command=
+PLOTTOOLS enabled=0 panel=0 cursor=0 a=0 b=0 ax=0 ay=0 bx=0 by=0 bounds=0,1,0,1
+
+> BUFFER
+BEGIN SCRIPT
+% Experiment 1 - creating and indexing matrices
+clear; clc;
+E=[12 15 18 14 16;20 22 25 21 24;8 9 10 11 12;30 28 32 31 29];
+disp('Energy table (kWh)'); disp(E);
+disp('Labs 1 and 4, all days'); disp(E([1 end],:));
+X=E; X(2,3)=26;
+assert(E(2,3)==25); assert(X(2,3)==26);
+f=50:50:500; disp(f);
+disp('Lab 01 OK');
+
+END SCRIPT
+
+> UISTATE
+UISTATE view=0 cursor=0 anchor=-1 keyboard=1 readonly=1 undo=0 redo=0 history=0 command=
+PLOTTOOLS enabled=0 panel=0 cursor=0 a=0 b=0 ax=0 ay=0 bx=0 by=0 bounds=0,1,0,1
+
+> TAP 16 132
+TAP OK
+
+> BUFFER
+BEGIN SCRIPT
+% Experiment 1 - creating and indexing matrices
+clear; clc;
+E=[12 15 18 14 16;20 22 25 21 24;8 9 10 11 12;30 28 32 31 29];
+disp('Energy table (kWh)'); disp(E);
+disp('Labs 1 and 4, all days'); disp(E([1 end],:));
+X=E; X(2,3)=26;
+assert(E(2,3)==25); assert(X(2,3)==26);
+f=50:50:500; disp(f);
+disp('Lab 01 OK');
+
+END SCRIPT
+
+> SAVE
+Original is read only; MAKE COPY
+
+> UI TOOLS
+UI READY
+
+> TAP 80 156
+TAP OK
+
+> UISTATE
+UISTATE view=0 cursor=0 anchor=-1 keyboard=1 readonly=0 undo=0 redo=0 history=0 command=
+PLOTTOOLS enabled=0 panel=0 cursor=0 a=0 b=0 ax=0 ay=0 bx=0 by=0 bounds=0,1,0,1
+
+> clear;x=sin(2*pi*(0:2047)/64);assert(max(abs(ifft(fft(x))-x))<0.0001);
+REPL OK
+
+> clear;A=1e-20*[3 1;1 2];b=1e-20*[9;8];x=A\b;assert(max(abs(x-[2;3]))<0.0001);
+REPL OK
+
+> [1 1;1 1.0000001]\[1;2];
+ERROR <console>:1:18: Singular or ill-conditioned matrix at float precision
+
+> tf(1,[1 NaN]);
+ERROR <console>:1:13: Finite real coefficients required
+
+> step(tf(1,[1 1]),[0 1j]);
+ERROR <console>:1:24: step requires finite real times
+
+> clear;assert(2+2==4);clf;
+REPL OK
+
+UPGRADE HARDWARE TESTS PASSED
+> REMOVE qa_1795947401_edit.m
+REMOVED qa_1795947401_edit.m
+
+> REMOVE qa_1795947401_indent.m
+REMOVED qa_1795947401_indent.m
+
+> REMOVE qa_1795947401_error.m
+REMOVED qa_1795947401_error.m
+
+> REMOVE qa_1795947401_fn.m
+REMOVED qa_1795947401_fn.m
+
+> REMOVE qa_1795947401_parent.m
+REMOVED qa_1795947401_parent.m
+
+> REMOVE qa_1795947401_input.m
+REMOVED qa_1795947401_input.m
+
+> REMOVE qa_1795947401_state.m
+REMOVED qa_1795947401_state.m
+
+> REMOVE qa_1795947401_noindent.m
+REMOVED qa_1795947401_noindent.m
+
+> LOAD lab03_plotting.m
+BEGIN SCRIPT
+% Experiment 3 - RC circuit curves
+clear; figure;
+t=linspace(0,0.05,160); R=1000; C=0.00001;
+vc=5*(1-exp(-t/(R*C))); vr=5-vc;
+plot(t,vc,'g-'); hold on; plot(t,vr,'r-');
+grid on; title('RC charge: green Vc / red Vr');
+xlabel('Time (s)'); ylabel('Voltage (V)');
+assert(abs(vc(end)-4.96631)<0.001);
+disp('Lab 03 OK');
+END SCRIPT
+
+> BEGIN
+READY send script; .END on its own line finishes; .ABORT cancels
+
+> .END
+UPLOAD OK
+
+> EDITOR
+
+> UISTATE
+UISTATE view=0 cursor=0 anchor=-1 keyboard=1 readonly=0 undo=0 redo=0 history=0 command=
+PLOTTOOLS enabled=0 panel=0 cursor=0 a=0 b=0 ax=0 ay=0 bx=0 by=0 bounds=0,1,0,1

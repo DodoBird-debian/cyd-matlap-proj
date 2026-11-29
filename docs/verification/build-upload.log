@@ -14,22 +14,40 @@ PACKAGES:
  - toolchain-xtensa-esp32 @ 8.4.0+2021r2-patch5
 LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
 LDF Modes: Finder ~ chain, Compatibility ~ soft
-Found 37 compatible libraries
+Found 38 compatible libraries
 Scanning dependencies...
 Dependency Graph
 |-- TFT_eSPI @ 2.5.43
 |-- XPT2046_Touchscreen @ 0.0.0+sha.d57f64c
 |-- MiniMat
 |-- DeviceSupport
+|-- UiSupport
 |-- LittleFS @ 2.0.0
 |-- Preferences @ 2.0.0
 |-- SPI @ 2.0.0
 Building in release mode
+Compiling .pio/build/cyd/src/main.cpp.o
+In file included from src/main.cpp:5:
+.pio/libdeps/cyd/TFT_eSPI/TFT_eSPI.h:973:8: warning: #warning >>>>------>> TOUCH_CS pin not defined, TFT_eSPI touch functions will not be available! [-Wcpp]
+       #warning >>>>------>> TOUCH_CS pin not defined, TFT_eSPI touch functions will not be available!
+        ^~~~~~~
+Compiling .pio/build/cyd/lib6da/MiniMat/MiniMat.cpp.o
+Compiling .pio/build/cyd/lib6da/MiniMat/Symbolic.cpp.o
+Archiving .pio/build/cyd/lib6da/libMiniMat.a
+Indexing .pio/build/cyd/lib6da/libMiniMat.a
+Linking .pio/build/cyd/firmware.elf
 Retrieving maximum program size .pio/build/cyd/firmware.elf
 Checking size .pio/build/cyd/firmware.elf
 Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
-RAM:   [=         ]   8.9% (used 29272 bytes from 327680 bytes)
-Flash: [====      ]  40.5% (used 795961 bytes from 1966080 bytes)
+RAM:   [=         ]   9.1% (used 29896 bytes from 327680 bytes)
+Flash: [====      ]  42.4% (used 833001 bytes from 1966080 bytes)
+Building .pio/build/cyd/firmware.bin with action:
+  "$PYTHONEXE" "$OBJCOPY" --chip esp32 elf2image --flash_mode ${__get_board_flash_mode(__env__)} --flash_freq ${__get_board_f_image(__env__)} --flash_size 4MB --elf-sha256-offset 0xb0 -o $TARGET $SOURCES
+Building .pio/build/cyd/firmware.bin
+esptool.py v4.5.1
+Creating esp32 image...
+Merged 2 ELF sections
+Successfully created esp32 image.
 Configuring upload protocol...
 AVAILABLE: cmsis-dap, esp-bridge, esp-prog, espota, esptool, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa
 CURRENT: upload_protocol = esptool
@@ -38,7 +56,7 @@ Using manually specified: /dev/ttyUSB0
 Uploading .pio/build/cyd/firmware.bin
 esptool.py v4.5.1
 Serial port /dev/ttyUSB0
-Connecting.........
+Connecting.....
 Chip is ESP32-D0WD-V3 (revision v3.1)
 Features: WiFi, BT, Dual Core, 240MHz, VRef calibration in efuse, Coding Scheme None
 Crystal is 40MHz
@@ -52,50 +70,52 @@ Configuring flash size...
 Flash will be erased from 0x00001000 to 0x00005fff...
 Flash will be erased from 0x00008000 to 0x00008fff...
 Flash will be erased from 0x0000e000 to 0x0000ffff...
-Flash will be erased from 0x00010000 to 0x000d2fff...
+Flash will be erased from 0x00010000 to 0x000dbfff...
 Compressed 17536 bytes to 12202...
 Writing at 0x00001000... (100 %)
-Wrote 17536 bytes (12202 compressed) at 0x00001000 in 0.5 seconds (effective 259.5 kbit/s)...
+Wrote 17536 bytes (12202 compressed) at 0x00001000 in 0.5 seconds (effective 262.4 kbit/s)...
 Hash of data verified.
 Compressed 3072 bytes to 129...
 Writing at 0x00008000... (100 %)
-Wrote 3072 bytes (129 compressed) at 0x00008000 in 0.1 seconds (effective 467.2 kbit/s)...
+Wrote 3072 bytes (129 compressed) at 0x00008000 in 0.0 seconds (effective 495.6 kbit/s)...
 Hash of data verified.
 Compressed 8192 bytes to 47...
 Writing at 0x0000e000... (100 %)
-Wrote 8192 bytes (47 compressed) at 0x0000e000 in 0.1 seconds (effective 638.7 kbit/s)...
+Wrote 8192 bytes (47 compressed) at 0x0000e000 in 0.1 seconds (effective 638.8 kbit/s)...
 Hash of data verified.
-Compressed 796320 bytes to 436883...
+Compressed 833360 bytes to 460229...
 Writing at 0x00010000... (3 %)
-Writing at 0x00019a4e... (7 %)
-Writing at 0x00024d1c... (11 %)
-Writing at 0x00030b2e... (14 %)
-Writing at 0x000426d0... (18 %)
-Writing at 0x00047dfe... (22 %)
-Writing at 0x0004d9b3... (25 %)
-Writing at 0x000532e8... (29 %)
-Writing at 0x000593f5... (33 %)
-Writing at 0x0005f5b8... (37 %)
-Writing at 0x00065884... (40 %)
-Writing at 0x0006b4df... (44 %)
-Writing at 0x00070c7a... (48 %)
-Writing at 0x000765f8... (51 %)
-Writing at 0x0007b868... (55 %)
-Writing at 0x00080d7a... (59 %)
-Writing at 0x000875a5... (62 %)
-Writing at 0x0008f380... (66 %)
-Writing at 0x00099316... (70 %)
-Writing at 0x0009f641... (74 %)
-Writing at 0x000a51e2... (77 %)
-Writing at 0x000abce5... (81 %)
-Writing at 0x000b3932... (85 %)
-Writing at 0x000bccbb... (88 %)
-Writing at 0x000c3fb8... (92 %)
-Writing at 0x000c9475... (96 %)
-Writing at 0x000ce8de... (100 %)
-Wrote 796320 bytes (436883 compressed) at 0x00010000 in 10.4 seconds (effective 614.1 kbit/s)...
+Writing at 0x00019bf4... (6 %)
+Writing at 0x00024c2b... (10 %)
+Writing at 0x0002d528... (13 %)
+Writing at 0x000414c5... (17 %)
+Writing at 0x00046b52... (20 %)
+Writing at 0x0004cc8f... (24 %)
+Writing at 0x0005264b... (27 %)
+Writing at 0x00057f62... (31 %)
+Writing at 0x0005e16f... (34 %)
+Writing at 0x000643bf... (37 %)
+Writing at 0x0006a8a8... (41 %)
+Writing at 0x000701f5... (44 %)
+Writing at 0x00075df4... (48 %)
+Writing at 0x0007b765... (51 %)
+Writing at 0x00080bc4... (55 %)
+Writing at 0x00085e6d... (58 %)
+Writing at 0x0008be9e... (62 %)
+Writing at 0x00092d39... (65 %)
+Writing at 0x0009ca97... (68 %)
+Writing at 0x000a42a3... (72 %)
+Writing at 0x000aa0ac... (75 %)
+Writing at 0x000b04f4... (79 %)
+Writing at 0x000b8629... (82 %)
+Writing at 0x000c0cf4... (86 %)
+Writing at 0x000c8b27... (89 %)
+Writing at 0x000d0068... (93 %)
+Writing at 0x000d54d4... (96 %)
+Writing at 0x000dae3a... (100 %)
+Wrote 833360 bytes (460229 compressed) at 0x00010000 in 10.9 seconds (effective 611.6 kbit/s)...
 Hash of data verified.
 
 Leaving...
 Hard resetting via RTS pin...
-========================= [SUCCESS] Took 16.52 seconds =========================
+========================= [SUCCESS] Took 24.30 seconds =========================
