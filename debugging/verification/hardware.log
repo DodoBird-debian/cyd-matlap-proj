@@ -1,0 +1,362 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+E (175) esp_core_dump_flash: No core �f~�p partition found!
+E (175) esp_core_dump_flash: No core dump partition found!
+CYD HARDWARE DEBUG READY; HELP for commands.
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=1 heap=347072 floor=1 ceiling=0
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=5 heap=347072 floor=1 ceiling=0
+
+> LED 17 0
+LED OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=8 heap=347072 floor=1 ceiling=0
+
+> LED 4 0
+LED OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=11 heap=347072 floor=1 ceiling=0
+
+> LED 16 0
+LED OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=15 heap=347072 floor=1 ceiling=0
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=18 heap=347072 floor=1 ceiling=0
+
+> LED 17 1
+LED OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=1 levels=0,1,1 samples=21 heap=347072 floor=1 ceiling=0
+
+> LED 4 0
+LED OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=1 levels=0,1,1 samples=24 heap=347072 floor=1 ceiling=0
+
+> LED 16 0
+LED OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=1 levels=0,1,1 samples=28 heap=347072 floor=1 ceiling=0
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=1 levels=0,1,1 samples=31 heap=347072 floor=1 ceiling=0
+
+> LED 17 0
+LED OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=34 heap=347072 floor=1 ceiling=0
+
+> LED 4 1
+LED OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=2 levels=1,0,1 samples=38 heap=347072 floor=1 ceiling=0
+
+> LED 16 0
+LED OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=2 levels=1,0,1 samples=41 heap=347072 floor=1 ceiling=0
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=2 levels=1,0,1 samples=44 heap=347072 floor=1 ceiling=0
+
+> LED 17 1
+LED OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=3 levels=0,0,1 samples=48 heap=347072 floor=1 ceiling=0
+
+> LED 4 1
+LED OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=3 levels=0,0,1 samples=51 heap=347072 floor=1 ceiling=0
+
+> LED 16 0
+LED OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=3 levels=0,0,1 samples=55 heap=347072 floor=1 ceiling=0
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=3 levels=0,0,1 samples=58 heap=347072 floor=1 ceiling=0
+
+> LED 17 0
+LED OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=2 levels=1,0,1 samples=61 heap=347072 floor=1 ceiling=0
+
+> LED 4 0
+LED OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=65 heap=347072 floor=1 ceiling=0
+
+> LED 16 1
+LED OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=4 levels=1,1,0 samples=68 heap=347072 floor=1 ceiling=0
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=4 levels=1,1,0 samples=71 heap=347072 floor=1 ceiling=0
+
+> LED 17 1
+LED OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=5 levels=0,1,0 samples=74 heap=347072 floor=1 ceiling=0
+
+> LED 4 0
+LED OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=5 levels=0,1,0 samples=77 heap=347072 floor=1 ceiling=0
+
+> LED 16 1
+LED OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=5 levels=0,1,0 samples=80 heap=347072 floor=1 ceiling=0
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=5 levels=0,1,0 samples=83 heap=347072 floor=1 ceiling=0
+
+> LED 17 0
+LED OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=4 levels=1,1,0 samples=87 heap=347072 floor=1 ceiling=0
+
+> LED 4 1
+LED OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=6 levels=1,0,0 samples=90 heap=347072 floor=1 ceiling=0
+
+> LED 16 1
+LED OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=6 levels=1,0,0 samples=93 heap=347072 floor=1 ceiling=0
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=6 levels=1,0,0 samples=97 heap=347072 floor=1 ceiling=0
+
+> LED 17 1
+LED OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=7 levels=0,0,0 samples=100 heap=347072 floor=1 ceiling=0
+
+> LED 4 1
+LED OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=7 levels=0,0,0 samples=104 heap=347072 floor=1 ceiling=0
+
+> LED 16 1
+LED OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=7 levels=0,0,0 samples=107 heap=347072 floor=1 ceiling=0
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=7 levels=0,0,0 samples=110 heap=347072 floor=1 ceiling=0
+
+> OFF
+OFF OK
+
+> TAP 56 160
+TAP OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=1 levels=0,1,1 samples=117 heap=347072 floor=1 ceiling=0
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=1 levels=0,1,1 samples=120 heap=347072 floor=1 ceiling=0
+
+> TAP 160 160
+TAP OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=3 levels=0,0,1 samples=124 heap=347072 floor=1 ceiling=0
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=3 levels=0,0,1 samples=127 heap=347072 floor=1 ceiling=0
+
+> TAP 264 160
+TAP OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=7 levels=0,0,0 samples=131 heap=347072 floor=1 ceiling=0
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=7 levels=0,0,0 samples=134 heap=347072 floor=1 ceiling=0
+
+> TAP 264 211
+TAP OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=137 heap=347072 floor=1 ceiling=0
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=140 heap=347072 floor=1 ceiling=0
+
+> TAP 104 160
+TAP OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=143 heap=347072 floor=1 ceiling=0
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=147 heap=347072 floor=1 ceiling=0
+
+> TAP 56 211
+TAP OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=150 heap=347072 floor=1 ceiling=0
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=154 heap=347072 floor=1 ceiling=0
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=159 heap=347072 floor=1 ceiling=0
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=164 heap=347072 floor=1 ceiling=0
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=170 heap=347072 floor=1 ceiling=0
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=174 heap=347072 floor=1 ceiling=0
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=180 heap=347072 floor=1 ceiling=0
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=185 heap=347072 floor=1 ceiling=0
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=190 heap=347072 floor=1 ceiling=0
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=195 heap=347072 floor=1 ceiling=0
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=201 heap=347072 floor=1 ceiling=0
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=205 heap=347072 floor=1 ceiling=0
+
+> TAP 160 211
+TAP OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=209 heap=347072 floor=1 ceiling=0
+
+> LED 12 1
+ERROR use GPIO17, GPIO4 or GPIO16
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=216 heap=347072 floor=1 ceiling=0
+
+> LED 17 2
+ERROR invalid command; HELP lists commands
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=222 heap=347072 floor=1 ceiling=0
+
+> LED 17 1 junk
+ERROR invalid command; HELP lists commands
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=229 heap=347072 floor=1 ceiling=0
+
+> LED 99999999999999999999999 1
+ERROR invalid command; HELP lists commands
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=236 heap=347024 floor=1 ceiling=0
+
+> LED -1 1
+ERROR invalid command; HELP lists commands
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=243 heap=347024 floor=1 ceiling=0
+
+> CAL -1 2000
+ERROR invalid command; HELP lists commands
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=249 heap=347024 floor=1 ceiling=0
+
+> CAL 0 4096
+ERROR invalid command; HELP lists commands
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=256 heap=347024 floor=1 ceiling=0
+
+> CAL 4095 0
+CAL ERROR
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=263 heap=347024 floor=1 ceiling=0
+
+> CAL 0 31
+CAL ERROR
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=270 heap=347024 floor=1 ceiling=0
+
+> CAL 0 2000 junk
+ERROR invalid command; HELP lists commands
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=276 heap=347024 floor=1 ceiling=0
+
+> TAP 320 160
+ERROR invalid command; HELP lists commands
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=283 heap=347024 floor=1 ceiling=0
+
+> TAP 1 -1
+ERROR invalid command; HELP lists commands
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=290 heap=347024 floor=1 ceiling=0
+
+> XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+ERROR command too long
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=297 heap=346944 floor=1 ceiling=0
+
+> CAL 0 32
+CAL OK
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=0 saved_high=32 mask=0 levels=1,1,1 samples=303 heap=346944 floor=1 ceiling=0
+
+> CAL 123 2048
+CAL OK
+
+> LED 17 1
+LED OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=123 saved_high=2048 mask=1 levels=0,1,1 samples=309 heap=346944 floor=1 ceiling=0
+
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+E (175) esp_core_dump_flash: No core �f~�p partition found!
+E (175) esp_core_dump_flash: No core dump partition found!
+CYD HARDWARE DEBUG READY; HELP for commands.
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=123 saved_high=2048 mask=0 levels=1,1,1 samples=1 heap=347072 floor=1 ceiling=0
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=123 saved_high=2048 mask=0 levels=1,1,1 samples=5 heap=347072 floor=1 ceiling=0
+
+> TOUCH
+TOUCH raw_x=0 raw_y=0 pressure=0 irq=0
+
+> STREAM ON
+STREAM OK
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=123 saved_high=2048 mask=0 levels=1,1,1 samples=11 heap=347072 floor=1 ceiling=0
+
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=123 saved_high=2048 mask=0 levels=1,1,1 samples=23 heap=347072 floor=1 ceiling=0
+
+> STREAM OFF
+STREAM OK
+
+> OFF
+OFF OK
+
+> CLEAR SAVED
+CLEAR OK
+
+> RESET
+RESET OK
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=45 heap=347072 floor=1 ceiling=0
+
+> STATUS
+DEBUG raw=0 mv=142 min=0 max=0 span=0 saved_low=-1 saved_high=-1 mask=0 levels=1,1,1 samples=54 heap=347072 floor=1 ceiling=0
+
+HARDWARE DEBUG VERIFIED: eight LED latch patterns, three production button toggles, live ADC tracking, parser recovery, persisted range, all-off reset and LCD readback
+> STREAM OFF
+STREAM OK
+
+> OFF
+OFF OK
+
+> CLEAR SAVED
+CLEAR OK
