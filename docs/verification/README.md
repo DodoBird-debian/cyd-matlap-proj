@@ -1,12 +1,12 @@
 # Hardware verification
 
-Verified 2026-11-29T17:33:54.073265+03:00 (Asia/Baghdad).
+Verified 2026-11-29T17:54:32.703270+03:00 (Asia/Baghdad).
 
 The firmware is flashed on the connected ESP32. The device was left in the editor with `lab03_plotting.m` loaded. Its LittleFS contains the ten lab scripts and the `two_resistors.m` helper; temporary verification scripts were removed.
 
 | Requirement | Evidence |
 | --- | --- |
-| Lightweight C++ float/complex matrix interpreter; no Octave | `lib/MiniMat/`; final build: 29,896 bytes static RAM, 845,845 bytes program flash |
+| Lightweight C++ float/complex matrix interpreter; no Octave | `lib/MiniMat/`; final build: 29,896 bytes static RAM, 847,561 bytes program flash |
 | Required matrix operators, indexing, constructors and maths | [Native tests](native.log), [core tests](../../tests/core.cpp), [manual helpers](../../tests/manual_helpers.m), and on-device assertions in [board log](board.log) |
 | `for`, `while`, `if/elseif/else/end`, nested execution | Core tests, labs 5–6, and [resource-limit recovery](limits.log) |
 | `conv`, `fft`, `ifft`, `filter`, `tf`, `step` | Lab 10 assertions executed on-device; core tests also check feedback filtering and a first-order step response |
@@ -20,7 +20,7 @@ The firmware is flashed on the connected ESP32. The device was left in the edito
 
 The new [workflow acceptance log](upgrades.log) exercises bounded editor undo/redo, selection and clipboard, keyboard visibility, indentation/templates, source-error navigation (including a separate function file), workspace and matrix views, on-device command history, plot cursors/zoom/pan/panels, guided parameter entry, and all ten guided experiments on the ESP32. [Numerical tests](../../tests/upgrades.cpp) compare reference FFTs, scaled solves and analytic responses; the [precision benchmark](precision-benchmark.log) informed retaining float storage with selected double intermediates. [Manual coverage audit](../lab-coverage.md) distinguishes the guides from original manual tasks.
 
-The [interpreter edge-case review](../interpreter-review.md) and [current hardware acceptance log](interpreter-review.log) cover lexical captures, logical indexing, nested `end`, answer values, empty reductions, statistical normalization, literal conversion, and memory/error recovery. The [logical workspace screenshot](logical-workspace.png) comes from the actual LCD.
+The [interpreter edge-case review](../interpreter-review.md) and [current hardware acceptance log](interpreter-review.log) cover lexical captures, logical indexing, nested `end`, answer values, empty reductions, statistical normalization, literal conversion, left-associated powers/transposes, skipped-operand syntax and depth recovery, character-code signs, loop types, multi-output provenance, block structure, and memory/error recovery. The [logical workspace screenshot](logical-workspace.png) comes from the actual LCD.
 
 Native tests passed with AddressSanitizer, UndefinedBehaviorSanitizer and float-cast-overflow checks, including 100 randomized complex linear-system residual checks and 3,000 malformed scripts. Hardware tests also verified input, cancellation, oversized arrays, execution limits, deep nesting, recursion, and workspace exhaustion, followed by successful interpreter reuse.
 
@@ -40,4 +40,4 @@ This is the documented MATLAB R2011-style educational subset, with single-precis
 
 The SDK's boot message about a missing core-dump partition is a configuration diagnostic; the lab suites did not produce a panic, stack-smashing report, or crash reset.
 
-Application SHA-256: `15838caf95a586a4f9370a784f5036c876f9b4d4b314c84ad440597dfa0b969a`. Binary sizes and source fingerprints are in [manifest.json](manifest.json). The exported application image matches the PlatformIO build byte for byte; the merged image includes its bootloader and partition table.
+Application SHA-256: `0c984908818356819de3909007e85f71dfb84c55984db9e1c907a1be72bc3de3`. Binary sizes and source fingerprints are in [manifest.json](manifest.json). The exported application image matches the PlatformIO build byte for byte; the merged image includes its bootloader and partition table.

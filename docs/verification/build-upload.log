@@ -26,22 +26,11 @@ Dependency Graph
 |-- Preferences @ 2.0.0
 |-- SPI @ 2.0.0
 Building in release mode
-Compiling .pio/build/cyd/lib6da/MiniMat/MiniMat.cpp.o
-Archiving .pio/build/cyd/lib6da/libMiniMat.a
-Indexing .pio/build/cyd/lib6da/libMiniMat.a
-Linking .pio/build/cyd/firmware.elf
 Retrieving maximum program size .pio/build/cyd/firmware.elf
 Checking size .pio/build/cyd/firmware.elf
 Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
 RAM:   [=         ]   9.1% (used 29896 bytes from 327680 bytes)
-Flash: [====      ]  43.0% (used 845845 bytes from 1966080 bytes)
-Building .pio/build/cyd/firmware.bin with action:
-  "$PYTHONEXE" "$OBJCOPY" --chip esp32 elf2image --flash_mode ${__get_board_flash_mode(__env__)} --flash_freq ${__get_board_f_image(__env__)} --flash_size 4MB --elf-sha256-offset 0xb0 -o $TARGET $SOURCES
-Building .pio/build/cyd/firmware.bin
-esptool.py v4.5.1
-Creating esp32 image...
-Merged 2 ELF sections
-Successfully created esp32 image.
+Flash: [====      ]  43.1% (used 847561 bytes from 1966080 bytes)
 Configuring upload protocol...
 AVAILABLE: cmsis-dap, esp-bridge, esp-prog, espota, esptool, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa
 CURRENT: upload_protocol = esptool
@@ -50,7 +39,7 @@ Using manually specified: /dev/ttyUSB0
 Uploading .pio/build/cyd/firmware.bin
 esptool.py v4.5.1
 Serial port /dev/ttyUSB0
-Connecting....
+Connecting.........
 Chip is ESP32-D0WD-V3 (revision v3.1)
 Features: WiFi, BT, Dual Core, 240MHz, VRef calibration in efuse, Coding Scheme None
 Crystal is 40MHz
@@ -64,52 +53,52 @@ Configuring flash size...
 Flash will be erased from 0x00001000 to 0x00005fff...
 Flash will be erased from 0x00008000 to 0x00008fff...
 Flash will be erased from 0x0000e000 to 0x0000ffff...
-Flash will be erased from 0x00010000 to 0x000defff...
+Flash will be erased from 0x00010000 to 0x000dffff...
 Compressed 17536 bytes to 12202...
 Writing at 0x00001000... (100 %)
-Wrote 17536 bytes (12202 compressed) at 0x00001000 in 0.5 seconds (effective 264.9 kbit/s)...
+Wrote 17536 bytes (12202 compressed) at 0x00001000 in 0.5 seconds (effective 260.5 kbit/s)...
 Hash of data verified.
 Compressed 3072 bytes to 129...
 Writing at 0x00008000... (100 %)
-Wrote 3072 bytes (129 compressed) at 0x00008000 in 0.0 seconds (effective 495.6 kbit/s)...
+Wrote 3072 bytes (129 compressed) at 0x00008000 in 0.1 seconds (effective 467.4 kbit/s)...
 Hash of data verified.
 Compressed 8192 bytes to 47...
 Writing at 0x0000e000... (100 %)
-Wrote 8192 bytes (47 compressed) at 0x0000e000 in 0.1 seconds (effective 638.8 kbit/s)...
+Wrote 8192 bytes (47 compressed) at 0x0000e000 in 0.1 seconds (effective 624.1 kbit/s)...
 Hash of data verified.
-Compressed 846208 bytes to 468642...
+Compressed 847920 bytes to 469600...
 Writing at 0x00010000... (3 %)
-Writing at 0x00019c98... (6 %)
-Writing at 0x00024e95... (10 %)
-Writing at 0x0002d3c4... (13 %)
-Writing at 0x00040f65... (17 %)
-Writing at 0x000465ec... (20 %)
-Writing at 0x0004c6fa... (24 %)
-Writing at 0x000520cf... (27 %)
-Writing at 0x00057964... (31 %)
-Writing at 0x0005dab4... (34 %)
-Writing at 0x00063c83... (37 %)
-Writing at 0x00069ca7... (41 %)
-Writing at 0x0006fb33... (44 %)
-Writing at 0x00075980... (48 %)
-Writing at 0x0007b061... (51 %)
-Writing at 0x00080b6e... (55 %)
-Writing at 0x00085d1c... (58 %)
-Writing at 0x0008b08c... (62 %)
-Writing at 0x00091b32... (65 %)
-Writing at 0x0009b075... (68 %)
-Writing at 0x000a381a... (72 %)
-Writing at 0x000a9b61... (75 %)
-Writing at 0x000af68c... (79 %)
-Writing at 0x000b72f7... (82 %)
-Writing at 0x000be7f0... (86 %)
-Writing at 0x000c7113... (89 %)
-Writing at 0x000d072f... (93 %)
-Writing at 0x000d5cb3... (96 %)
-Writing at 0x000db21e... (100 %)
-Wrote 846208 bytes (468642 compressed) at 0x00010000 in 11.0 seconds (effective 615.2 kbit/s)...
+Writing at 0x00019cec... (6 %)
+Writing at 0x00024ef1... (10 %)
+Writing at 0x0002d218... (13 %)
+Writing at 0x00040e4c... (17 %)
+Writing at 0x000464fe... (20 %)
+Writing at 0x0004c60e... (24 %)
+Writing at 0x00052018... (27 %)
+Writing at 0x00057894... (31 %)
+Writing at 0x0005da18... (34 %)
+Writing at 0x00063b70... (37 %)
+Writing at 0x00069a88... (41 %)
+Writing at 0x0006fb51... (44 %)
+Writing at 0x000758ef... (48 %)
+Writing at 0x0007b05e... (51 %)
+Writing at 0x00080b4c... (55 %)
+Writing at 0x00085de7... (58 %)
+Writing at 0x0008b085... (62 %)
+Writing at 0x000919ec... (65 %)
+Writing at 0x0009aa4d... (68 %)
+Writing at 0x000a378b... (72 %)
+Writing at 0x000a9b1c... (75 %)
+Writing at 0x000af781... (79 %)
+Writing at 0x000b688e... (82 %)
+Writing at 0x000be7bc... (86 %)
+Writing at 0x000c7092... (89 %)
+Writing at 0x000d0949... (93 %)
+Writing at 0x000d5ed6... (96 %)
+Writing at 0x000db37c... (100 %)
+Wrote 847920 bytes (469600 compressed) at 0x00010000 in 11.0 seconds (effective 614.6 kbit/s)...
 Hash of data verified.
 
 Leaving...
 Hard resetting via RTS pin...
-========================= [SUCCESS] Took 25.68 seconds =========================
+========================= [SUCCESS] Took 17.25 seconds =========================

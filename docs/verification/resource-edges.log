@@ -10,19 +10,19 @@ load:0x40080400,len:3028
 entry 0x400805e4
 E (366) esp_core_dump_flash: No core dum���ѥѥ���found!
 E (366) esp_core_dump_flash: No core dump partition found!
-SPLASH title at=585 duration=2000
-SPLASH names at=2623 duration=2000
-[  4938][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide0 NOT_FOUND
-[  4946][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide1 NOT_FOUND
-[  4954][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide3 NOT_FOUND
-[  4962][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide4 NOT_FOUND
-[  4970][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide5 NOT_FOUND
-[  4977][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide6 NOT_FOUND
-[  4985][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide7 NOT_FOUND
-[  4993][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide8 NOT_FOUND
-[  5000][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide9 NOT_FOUND
+SPLASH title at=586 duration=2000
+SPLASH names at=2624 duration=2000
+[  4899][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide0 NOT_FOUND
+[  4907][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide1 NOT_FOUND
+[  4915][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide3 NOT_FOUND
+[  4923][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide4 NOT_FOUND
+[  4931][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide5 NOT_FOUND
+[  4939][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide6 NOT_FOUND
+[  4946][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide7 NOT_FOUND
+[  4954][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide8 NOT_FOUND
+[  4962][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide9 NOT_FOUND
 
-MINIMAT READY heap=302340 flash=4194304 LittleFS=1 labs=10 uptime=5178
+MINIMAT READY heap=302340 flash=4194304 LittleFS=1 labs=10 uptime=5136
 HELP for commands. TEST runs 10 labs. 115200 baud.
 
 > STATUS
@@ -46,7 +46,7 @@ UPLOAD OK
 
 > RUN
 
-[ERROR] edge_1795962721_tokens.m:Not enough memory; shorten script or clear variables
+[ERROR] edge_1795963805_tokens.m:Not enough memory; shorten script or clear variables
 
 > clear;assert(2+2==4);
 REPL OK
@@ -55,7 +55,7 @@ UPLOAD OK
 
 > CLEAR_RUN
 
-[ERROR] edge_1795962721_workspace.m:1:567: Workspace memory limit
+[ERROR] edge_1795963805_workspace.m:1:567: Workspace memory limit
 
 > clear;assert(2+2==4);
 REPL OK
@@ -64,7 +64,7 @@ UPLOAD OK
 
 > CLEAR_RUN
 
-[ERROR] edge_1795962721_symbols.m:1:1: Workspace memory limit
+[ERROR] edge_1795963805_symbols.m:1:1: Workspace memory limit
 
 > clear;assert(2+2==4);
 REPL OK
@@ -73,7 +73,7 @@ UPLOAD OK
 
 > CLEAR_RUN
 
-[ERROR] edge_1795962721_loop.m:1:1: Execution limit reached
+[ERROR] edge_1795963805_loop.m:1:1: Execution limit reached
 
 > clear;text='abc';text(1)=Inf;
 ERROR <console>:1:18: Character code must be an integer 0..255
@@ -85,22 +85,22 @@ REPL OK
 REPL OK
 
 > STATUS
-READY heap=285704 min_heap=180840 stack=24560 file=edge_1795962721_loop.m view=1 bytes=13 fs=1 scroll=0 dirty=0 input=0
+READY heap=285704 min_heap=180840 stack=23872 file=edge_1795963805_loop.m view=1 bytes=13 fs=1 scroll=0 dirty=0 input=0
 
-READY heap=285704 min_heap=180840 stack=24560 file=edge_1795962721_loop.m view=1 bytes=13 fs=1 scroll=0 dirty=0 input=0
+READY heap=285704 min_heap=180840 stack=23872 file=edge_1795963805_loop.m view=1 bytes=13 fs=1 scroll=0 dirty=0 input=0
 
 RESOURCE EDGE TESTS PASSED
-> REMOVE edge_1795962721_tokens.m
-REMOVED edge_1795962721_tokens.m
+> REMOVE edge_1795963805_tokens.m
+REMOVED edge_1795963805_tokens.m
 
-> REMOVE edge_1795962721_workspace.m
-REMOVED edge_1795962721_workspace.m
+> REMOVE edge_1795963805_workspace.m
+REMOVED edge_1795963805_workspace.m
 
-> REMOVE edge_1795962721_symbols.m
-REMOVED edge_1795962721_symbols.m
+> REMOVE edge_1795963805_symbols.m
+REMOVED edge_1795963805_symbols.m
 
-> REMOVE edge_1795962721_loop.m
-REMOVED edge_1795962721_loop.m
+> REMOVE edge_1795963805_loop.m
+REMOVED edge_1795963805_loop.m
 
 > LOAD lab03_plotting.m
 BEGIN SCRIPT

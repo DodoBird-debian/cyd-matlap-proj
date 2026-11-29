@@ -500,6 +500,7 @@ class Parser {
   const std::vector<Token>& t;
   size_t p = 0;
   int nesting = 0;
+  bool syntaxOnly = false;
   float endValue = -1;
   bool is(const std::string& s) const {
     return p < t.size() && t[p].s == s && !t[p].string;
@@ -540,34 +541,45 @@ class Parser {
       e.guard();
     need(++nesting <= 12, "Expression nesting limit");
     Value a;
+    bool unary = is("+") || is("-") || is("~");
     if (take("+")) {
       a = expr(9);
-      need(!a.transfer && a.functionBody.empty(), "Unary sign requires numeric or symbolic arrays");
+      need(syntaxOnly || (!a.transfer && a.functionBody.empty()),
+           "Unary sign requires numeric or symbolic arrays");
       a.logical = false;
+      a.text = false;
     } else if (take("-")) {
       a = expr(9);
-      need(!a.transfer && a.functionBody.empty(), "Unary sign requires numeric or symbolic arrays");
+      need(syntaxOnly || (!a.transfer && a.functionBody.empty()),
+           "Unary sign requires numeric or symbolic arrays");
       a.logical = false;
+      a.text = false;
       if (a.symbolic)
         a = symbolicValue(sym::make("*", sym::constant(-1), a.symbolic));
       else
         for (auto& x : a.d) x = -x;
     } else if (take("~")) {
       a = expr(9);
-      need(!a.symbolic && !a.transfer && a.functionBody.empty(),
+      need(syntaxOnly || (!a.symbolic && !a.transfer && a.functionBody.empty()),
            "Logical operation requires numeric arrays");
       for (auto& x : a.d) x = float(x == C{});
       a.logical = true;
       a.text = false;
     } else
       a = primary();
+    if (unary)
+      e.outputs.clear();
     for (;;) {
-      if (take("'")) {
-        a = transpose(a);
+      if (level <= 10 && take("'")) {
+        if (!syntaxOnly)
+          a = transpose(a);
+        e.outputs.clear();
         continue;
       }
-      if (take(".'")) {
-        a = transpose(a, false);
+      if (level <= 10 && take(".'")) {
+        if (!syntaxOnly)
+          a = transpose(a, false);
+        e.outputs.clear();
         continue;
       }
       if (p >= t.size())
@@ -581,39 +593,35 @@ class Parser {
           p + 1 < t.size() && t[p + 1].pos == t[p].pos + 1)
         break;
       Token operatorToken = t[p++];
-      if (op == "&&" || op == "||") {
+      if (!syntaxOnly && (op == "&&" || op == "||")) {
         need(a.scalar(), "Short-circuit logic requires scalars");
         if ((op == "&&" && !a.truth()) || (op == "||" && a.truth())) {
-          int paren = 0, bracket = 0;
-          bool found = false;
-          while (p < t.size()) {
-            const auto& tok = t[p];
-            if (!tok.string && paren == 0 && bracket == 0) {
-              if (tok.s == ")" || tok.s == "]" || tok.s == "," || tok.s == ";" || tok.s == "\n")
-                break;
-              int precedence = prec(tok.s);
-              if (found && precedence > 0 && precedence < q + 1)
-                break;
+          // Parse skipped operands with the same grammar and precedence, but
+          // suppress lookup, dispatch and numeric evaluation. Matrix boundaries
+          // and malformed syntax must behave exactly like evaluated operands.
+          struct SyntaxScope {
+            bool& flag;
+            explicit SyntaxScope(bool& flag) : flag(flag) {
+              flag = true;
             }
-            if (!tok.string) {
-              if (tok.s == "(")
-                ++paren;
-              if (tok.s == ")")
-                --paren;
-              if (tok.s == "[")
-                ++bracket;
-              if (tok.s == "]")
-                --bracket;
+            ~SyntaxScope() {
+              flag = false;
             }
-            ++p;
-            found = true;
-          }
-          need(found, "Missing logical operand");
+          } scope(syntaxOnly);
+          expr(q + 1);
+          e.outputs.clear();
           a = Value::boolean(op == "||");
           continue;
         }
       }
-      Value b = expr(q + (q == 10 ? 0 : 1));
+      Value b = expr(q + 1);
+      e.outputs.clear();
+      if (syntaxOnly) {
+        if (op == ":" && take(":"))
+          expr(q + 1);
+        a = Value(C(1));
+        continue;
+      }
       if (op == "&&" || op == "||")
         need(b.scalar(), "Short-circuit logic requires scalars");
       if (op == ":") {
@@ -649,6 +657,7 @@ class Parser {
   Value primary() {
     need(p < t.size(), "Expected expression");
     Token tok = t[p++];
+    e.outputs.clear();
     Value v;
     if (tok.string)
       return Value::str(tok.s);
@@ -680,7 +689,7 @@ class Parser {
           v.functionBody += t[p].s + " ";
         if (identifier(t[p]) &&
             std::find(v.parameters.begin(), v.parameters.end(), t[p].s) == v.parameters.end()) {
-          auto found = e.vars.find(t[p].s);
+          auto found = syntaxOnly ? e.vars.end() : e.vars.find(t[p].s);
           if (found != e.vars.end() && !closure->captures.count(t[p].s)) {
             if (e.guard)
               e.guard();
@@ -720,6 +729,9 @@ class Parser {
         rows.back().push_back(expr());
       }
       matrixMode = old;
+      e.outputs.clear();
+      if (syntaxOnly)
+        return Value(C(1));
       if (rows.back().empty())
         rows.pop_back();
       if (rows.empty())
@@ -772,7 +784,7 @@ class Parser {
     if (take("(")) {
       std::vector<Value> args;
       std::vector<bool> colonArgs;
-      bool variable = e.vars.count(name) && e.vars.at(name).functionBody.empty();
+      bool variable = !syntaxOnly && e.vars.count(name) && e.vars.at(name).functionBody.empty();
       Value original;
       if (variable)
         original = e.vars.at(name);
@@ -804,7 +816,7 @@ class Parser {
               endValue = original.size();
           }
           if (take(":")) {
-            Value all(int(endValue), 1);
+            Value all(syntaxOnly ? 0 : int(endValue), 1);
             for (size_t i = 0; i < all.size(); ++i) all.d[i] = float(i + 1);
             args.push_back(all);
             colonArgs.push_back(true);
@@ -819,6 +831,7 @@ class Parser {
       endValue = saved;
       matrixMode = old;
       if (variable) {
+        e.outputs.clear();
         need(args.size() == 1 || args.size() == 2, "Index needs one or two subscripts");
         auto index = [](C z, int max) {
           float x = z.real();
@@ -854,8 +867,10 @@ class Parser {
         }
         return v;
       }
-      return e.call(name, args);
+      return syntaxOnly ? Value(C(1)) : e.call(name, args);
     }
+    if (syntaxOnly)
+      return Value(C(1));
     if (name == "end") {
       need(endValue >= 0, "end is only valid inside array indexing");
       return Value(C(endValue));
@@ -2132,7 +2147,7 @@ void Engine::assign(const std::vector<Token>& lhs, const Value& v) {
     int limit = parts.size() == 1 ? target.size() : dim == 0 ? target.rows : target.cols;
     auto tokens = parts[dim];
     Value index;
-    if (tokens.size() == 1 && tokens[0].s == ":") {
+    if (tokens.size() == 1 && !tokens[0].string && tokens[0].s == ":") {
       index = Value(1, limit);
       for (int i = 0; i < limit; ++i) index.d[i] = float(i + 1);
     } else
@@ -2205,23 +2220,35 @@ Engine::Flow Engine::execute(const std::vector<Stmt>& s, size_t first, size_t la
         size_t finish = pc + 1;
         int level = 1;
         std::vector<size_t> branches{pc};
+        bool sawElse = false;
         for (; finish < last; ++finish) {
           if (s[finish].t[0].string)
             continue;
           auto w = s[finish].t[0].s;
           if (w == "if" || w == "for" || w == "while")
             ++level;
-          if (w == "end" && !--level)
+          if (w == "end" && !--level) {
+            need(s[finish].t.size() == 1, "Unexpected tokens after end");
             break;
-          if (level == 1 && (w == "else" || w == "elseif"))
+          }
+          if (level == 1 && (w == "else" || w == "elseif")) {
+            need(cmd == "if" && !sawElse, "Invalid conditional branch order");
+            need(w != "else" || s[finish].t.size() == 1, "Unexpected tokens after else");
+            need(w != "elseif" || s[finish].t.size() > 1, "elseif requires a condition");
+            sawElse = w == "else";
             branches.push_back(finish);
+          }
         }
         need(finish < last, "Missing end for " + cmd);
         if (cmd == "for") {
           need(t.size() > 3 && t[2].s == "=" && identifier(t[1]), "for syntax: for k = values");
           Value list = evaluate(std::vector<Token>(t.begin() + 3, t.end()));
+          need(!list.transfer && !list.symbolic && list.functionBody.empty(),
+               "for requires a numeric or character array");
           for (int c = 0; c < list.cols; ++c) {
             Value column(list.rows, 1);
+            column.text = list.text;
+            column.logical = list.logical;
             for (int r = 0; r < list.rows; ++r) column.d[r] = list.at(r, c);
             vars[t[1].s] = column;
             checkWorkspace();
@@ -2305,14 +2332,27 @@ Engine::Flow Engine::execute(const std::vector<Stmt>& s, size_t first, size_t la
           break;
       if (eq < t.size()) {
         need(eq > 0, "Missing assignment target");
+        std::vector<std::string> names;
+        bool multiple = t[0].s == "[" && !t[0].string;
+        if (multiple) {
+          need(eq > 2 && !t[eq - 1].string && t[eq - 1].s == "]", "Invalid output assignment list");
+          for (size_t i = 1; i + 1 < eq; ++i) {
+            if (!t[i].string && t[i].s == ",") {
+              need(i > 1 && identifier(t[i - 1]) && i + 2 < eq && identifier(t[i + 1]),
+                   "Invalid output assignment separator");
+            } else {
+              need(identifier(t[i]) && t[i].s.size() <= 63, "Invalid output assignment target");
+              names.push_back(t[i].s);
+            }
+          }
+          need(!names.empty(), "Empty output assignment list");
+        }
         outputs.clear();
         Value v = evaluate(std::vector<Token>(t.begin() + eq + 1, t.end()));
         need(v.hasResult(), "Function does not return a value");
-        if (t[0].s == "[" && !t[0].string) {
-          std::vector<std::string> names;
-          for (size_t i = 1; i < eq; ++i)
-            if (identifier(t[i]))
-              names.push_back(t[i].s);
+        if (multiple) {
+          if (outputs.empty())
+            outputs.push_back(v);
           need(outputs.size() >= names.size(), "Function has too few outputs");
           for (size_t i = 0; i < names.size(); ++i) vars[names[i]] = outputs[i];
         } else

@@ -89,5 +89,11 @@ UPGRADE TESTS PASSED: editor history/selection, plot transforms, source location
 RECOVERY TESTS PASSED: caller variables, function handles and call depth survive binding failures; parameter workspaces remain bounded
 void output
 INTERPRETER EDGE SCRIPT PASSED
+INTERPRETER ROUND TWO SCRIPT PASSED
 1
-INTERPRETER REVIEW PASSED: literals, nested indexing, answer values, closures, empty reductions, statistical normalization, large finite ranges and 100 randomized assignments
+INTERPRETER REVIEW PASSED: literals, nested indexing, answer values, closures, empty reductions, statistical normalization, large finite ranges, 125 power chains and 100 randomized assignments
+void output
+INTERPRETER EDGE SCRIPT PASSED
+INTERPRETER ROUND TWO SCRIPT PASSED
+1
+INTERPRETER REVIEW PASSED: literals, nested indexing, answer values, closures, empty reductions, statistical normalization, large finite ranges, 125 power chains and 100 randomized assignments

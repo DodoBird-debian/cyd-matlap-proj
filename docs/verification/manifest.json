@@ -1,23 +1,23 @@
 {
-  "verified_at": "2026-11-29T17:33:54.073265+03:00",
+  "verified_at": "2026-11-29T17:54:32.703270+03:00",
   "target": "ESP32-2432S024R profile; connected ESP32-D0WD-V3 revision 3.1, 4 MiB flash",
   "application": {
     "path": "output/firmware/minimat-cyd-2.4-app.bin",
-    "bytes": 846208,
-    "sha256": "15838caf95a586a4f9370a784f5036c876f9b4d4b314c84ad440597dfa0b969a",
+    "bytes": 847920,
+    "sha256": "0c984908818356819de3909007e85f71dfb84c55984db9e1c907a1be72bc3de3",
     "flash_address": "0x10000"
   },
   "merged_image": {
     "path": "output/firmware/minimat-cyd-2.4-full.bin",
-    "bytes": 911744,
-    "sha256": "6e732b37a8ceb79be4ff16bd5e8db586316ab9af88cfcc758e643a4e54a53642",
+    "bytes": 913456,
+    "sha256": "6bd9292ca3f42cde6b3e9e8bbd45af5e0e2fe3a322cb70563a2f13f7b32a6a2c",
     "flash_address": "0x0"
   },
   "source_sha256": {
     "platformio.ini": "be1a4777eb60f4a55265acfd2a50bb69050d1a8051ec16c864ec68e6b807bebb",
     "partitions.csv": "d7646ed2e14014c713ff841963924d0a368e4f6f767cf2c08afb353cdbc84ca0",
     "src/main.cpp": "62867958c4cbee044e2c92e68ad3e0eb445865d51dfb85f35c5b8c37f59c13d0",
-    "lib/MiniMat/MiniMat.cpp": "3837a5c85e57815df587532f1261f4d225df0b76f87519a4688f7868b2837653",
+    "lib/MiniMat/MiniMat.cpp": "bce31fe987f02e0f89c319bc1344ac68edca9e95fc397fc24195fa87f35cadd3",
     "lib/MiniMat/Symbolic.cpp": "d6978b74d12d599a6896af3d7344d4159540377fb018d6f9a5289b9047b16061",
     "lib/MiniMat/MiniMat.h": "3f0d88ab60f3c80bff34dd8ed790ef86b1a280bfe81597d85f6f153858b566b0",
     "lib/MiniMat/Symbolic.h": "04d2fc732a111d49ff4b6bb7c7ac248f2a8523d4b2edad72fbec5ecff5981bd2",
@@ -59,7 +59,7 @@
       "minimum_free_heap_bytes": 237840
     }
   ],
-  "final_status": "READY heap=282240 min_heap=235456 stack=15200 file=lab03_plotting.m view=0 bytes=315 fs=1 scroll=0 dirty=0 input=0",
+  "final_status": "READY heap=282252 min_heap=235396 stack=13392 file=lab03_plotting.m view=0 bytes=315 fs=1 scroll=0 dirty=0 input=0",
   "left_ready_status": "READY heap=302388 min_heap=292256 stack=30224 file=lab03_plotting.m view=0 bytes=315 fs=1 scroll=0 dirty=0 input=0",
   "left_device_settings": "DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=ready rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002",
   "physical_stylus_tested": false,
@@ -67,6 +67,7 @@
   "ldr_pin_pending": true,
   "six_workflow_upgrades_verified": true,
   "interpreter_edge_cases_verified": true,
+  "interpreter_second_review_verified": true,
   "execution_reboot_recovery_verified": true,
   "settings_upgrade_and_reboot_tested": true,
   "default_rotation": 3,

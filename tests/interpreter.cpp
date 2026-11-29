@@ -12,6 +12,9 @@ int main() {
   mm::Engine engine;
   engine.output = [](const std::string& line) { std::cout << line; };
   engine.run(read("tests/interpreter_edges.m"), true, "interpreter_edges.m");
+  engine.run(read("tests/interpreter_round2.m"), true, "interpreter_round2.m");
+  assert(engine.vars.at("letter").text && engine.vars.at("last").text);
+  assert(engine.vars.at("mask").logical && engine.vars.at("column").logical);
   for (auto source : {"x=.;",
                       "x=end;",
                       "x=sum(end);",
@@ -31,7 +34,30 @@ int main() {
                       "syms x; [x 1];",
                       "A=[1 2];A([true false true]);",
                       "A=[true false];A(1)=NaN;",
-                      "A=[1 2];A(sin([true true]));"}) {
+                      "A=[1 2];A(sin([true true]));",
+                      "x=true || +;",
+                      "x=false && /2;",
+                      "x=true || missing(,);",
+                      "x=false && (1+);",
+                      "x=true || [1+];",
+                      "A=[1 2];A(':')=7;",
+                      "[a,b]=size([1 2])+1;",
+                      "[a,b]=size([1 2])';",
+                      "[a,b]=[size([1 2])];",
+                      "[a,b]=+size([1 2]);",
+                      "A=[1 2];[a,b]=A(size(1));",
+                      "[a+b]=size([1 2]);",
+                      "[a(1),b]=size([1 2]);",
+                      "[a,,b]=size([1 2]);",
+                      "[]=size([1 2]);",
+                      "if 1; else; elseif 1; end;",
+                      "if 0; else; else; end;",
+                      "for k=[]; else; end;",
+                      "while 0; elseif 1; end;",
+                      "if 1; else x=2; end;",
+                      "if 1; end x=2;",
+                      "if 1; elseif; end;",
+                      "for k=tf(1,[1 1]); end;"}) {
     bool rejected = false;
     try {
       engine.run(source, true, "invalid.m");
@@ -41,6 +67,22 @@ int main() {
     assert(rejected);
     engine.run("assert(2+2==4);", true);
   }
+  // Skipped operands must still respect the parser/ESP32 stack budget.
+  try {
+    engine.run("x=true || " + std::string(80, '(') + "1" + std::string(80, ')') + ";", true);
+    assert(false);
+  } catch (const mm::Error&) {
+  }
+  engine.run("assert(2+2==4);", true);
+  engine.run("clear;figure;x=true || plot(1:3);y=false && input('skip');", true);
+  assert(!engine.plot.hasData());
+  // A malformed target must be rejected before evaluating a plot-producing RHS.
+  try {
+    engine.run("[a+b]=plot(1:3);", true);
+    assert(false);
+  } catch (const mm::Error&) {
+  }
+  assert(!engine.plot.hasData());
   engine.readFile = [](const std::string& name) {
     return name == "factory.m" ? "function f=factory(scale)\nf=@(x)scale*x;\n" : "";
   };
@@ -84,6 +126,16 @@ int main() {
   }
   // Handles sharing one immutable environment should not be counted repeatedly.
   engine.run("A=ones(1,2048);f=@()A;g=f;h=f;i=f;clear A;assert(sum(i())==2048);", true);
+  // Independently evaluate left-associated power chains within float range.
+  for (int base = 1; base <= 5; ++base)
+    for (int first = 0; first <= 4; ++first)
+      for (int second = 0; second <= 4; ++second) {
+        auto result = engine.eval(std::to_string(base) + "^" + std::to_string(first) + "^" +
+                                  std::to_string(second));
+        double expected = std::pow(std::pow(double(base), first), second);
+        assert(std::abs(double(result.real()) - expected) <=
+               1e-6 * std::max(1.0, std::abs(expected)));
+      }
   // Randomized numeric indexing and nested-end assignments checked independently.
   std::mt19937 random(251);
   for (int trial = 0; trial < 100; ++trial) {
@@ -96,6 +148,7 @@ int main() {
       assert(result.d[index].real() == (index == selected - 1 ? -7 : index + 1));
   }
   std::cout << "INTERPRETER REVIEW PASSED: literals, nested indexing, answer values, closures, "
-               "empty reductions, statistical normalization, large finite ranges and 100 "
+               "empty reductions, statistical normalization, large finite ranges, 125 power chains "
+               "and 100 "
                "randomized assignments\n";
 }

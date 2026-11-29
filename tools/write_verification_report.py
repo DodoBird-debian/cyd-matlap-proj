@@ -12,6 +12,8 @@ assert 'ALL TESTS PASSED' in read('native.log') and 'ROBUSTNESS PASSED' in read(
 assert 'UPGRADE TESTS PASSED' in read('native.log')
 assert 'RECOVERY TESTS PASSED' in read('native.log')
 assert 'INTERPRETER REVIEW PASSED' in read('native.log')
+assert 'INTERPRETER ROUND TWO SCRIPT PASSED' in read('native.log')
+assert 'INTERPRETER ROUND TWO SCRIPT PASSED' in read('interpreter-review.log')
 assert 'INTERPRETER HARDWARE REVIEW PASSED' in read('interpreter-review.log')
 assert 'RUN RECOVERY TESTS PASSED' in read('run-recovery.log')
 assert 'UPGRADE HARDWARE TESTS PASSED' in read('upgrades.log')
@@ -46,6 +48,7 @@ manifest={
  'ldr_pin_pending':True,
  'six_workflow_upgrades_verified':'UPGRADE HARDWARE TESTS PASSED' in read('upgrades.log'),
  'interpreter_edge_cases_verified':True,
+ 'interpreter_second_review_verified':True,
  'execution_reboot_recovery_verified':'RUN RECOVERY TESTS PASSED' in read('run-recovery.log'),
  'settings_upgrade_and_reboot_tested':'PERSISTENCE PASSED' in read('persistence.log'),
  'default_rotation':3,
@@ -76,7 +79,7 @@ The firmware is flashed on the connected ESP32. The device was left in the edito
 
 The new [workflow acceptance log](upgrades.log) exercises bounded editor undo/redo, selection and clipboard, keyboard visibility, indentation/templates, source-error navigation (including a separate function file), workspace and matrix views, on-device command history, plot cursors/zoom/pan/panels, guided parameter entry, and all ten guided experiments on the ESP32. [Numerical tests](../../tests/upgrades.cpp) compare reference FFTs, scaled solves and analytic responses; the [precision benchmark](precision-benchmark.log) informed retaining float storage with selected double intermediates. [Manual coverage audit](../lab-coverage.md) distinguishes the guides from original manual tasks.
 
-The [interpreter edge-case review](../interpreter-review.md) and [current hardware acceptance log](interpreter-review.log) cover lexical captures, logical indexing, nested `end`, answer values, empty reductions, statistical normalization, literal conversion, and memory/error recovery. The [logical workspace screenshot](logical-workspace.png) comes from the actual LCD.
+The [interpreter edge-case review](../interpreter-review.md) and [current hardware acceptance log](interpreter-review.log) cover lexical captures, logical indexing, nested `end`, answer values, empty reductions, statistical normalization, literal conversion, left-associated powers/transposes, skipped-operand syntax and depth recovery, character-code signs, loop types, multi-output provenance, block structure, and memory/error recovery. The [logical workspace screenshot](logical-workspace.png) comes from the actual LCD.
 
 Native tests passed with AddressSanitizer, UndefinedBehaviorSanitizer and float-cast-overflow checks, including 100 randomized complex linear-system residual checks and 3,000 malformed scripts. Hardware tests also verified input, cancellation, oversized arrays, execution limits, deep nesting, recursion, and workspace exhaustion, followed by successful interpreter reuse.
 

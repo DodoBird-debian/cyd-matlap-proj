@@ -14,7 +14,7 @@ int main(int argc, char** argv) {
   try {
     e.run(
         "A=[1 2;3 4]; B=A*A; assert(B(2,2)==22); assert(A(1,end)==2); A(:,2)=[8;9]; "
-        "assert(A(2,2)==9); v=[1 -2 3]; assert(v(2)==-2); assert(-2^2==-4); assert(2^3^2==512); "
+        "assert(A(2,2)==9); v=[1 -2 3]; assert(v(2)==-2); assert(-2^2==-4); assert(2^3^2==64); "
         "z=3+4j; assert(abs(z)==5); assert(z'==3-4j); assert(sum([1 2 3])==6); assert(mean([1 2;3 "
         "4],2)==[1.5;3.5]);");
     e.run(

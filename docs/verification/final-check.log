@@ -8,21 +8,21 @@ load:0x3fff0030,len:1184
 load:0x40078000,len:13232
 load:0x40080400,len:3028
 entry 0x400805e4
-E (366) esp_core_dump_flash: No core dum���ѥѥ���found!
+E (366) esp_core_dump_flash: No core dum����ѥѥ���found!
 E (366) esp_core_dump_flash: No core dump partition found!
-SPLASH title at=585 duration=2000
-SPLASH names at=2623 duration=2000
-[  4908][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide0 NOT_FOUND
-[  4916][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide1 NOT_FOUND
-[  4925][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide3 NOT_FOUND
-[  4932][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide4 NOT_FOUND
-[  4940][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide5 NOT_FOUND
-[  4948][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide6 NOT_FOUND
-[  4955][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide7 NOT_FOUND
-[  4963][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide8 NOT_FOUND
-[  4971][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide9 NOT_FOUND
+SPLASH title at=586 duration=2000
+SPLASH names at=2624 duration=2000
+[  4921][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide0 NOT_FOUND
+[  4929][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide1 NOT_FOUND
+[  4937][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide3 NOT_FOUND
+[  4945][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide4 NOT_FOUND
+[  4953][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide5 NOT_FOUND
+[  4961][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide6 NOT_FOUND
+[  4968][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide7 NOT_FOUND
+[  4976][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide8 NOT_FOUND
+[  4984][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide9 NOT_FOUND
 
-MINIMAT READY heap=302340 flash=4194304 LittleFS=1 labs=10 uptime=5149
+MINIMAT READY heap=302340 flash=4194304 LittleFS=1 labs=10 uptime=5167
 HELP for commands. TEST runs 10 labs. 115200 baud.
 
 lab01_matrices.m
@@ -95,7 +95,7 @@ Resistor powers
 0.81  0.368182  0.245455
 Lab 02 OK
 
-[OK] Done in 54 ms heap=298916
+[OK] Done in 56 ms heap=298916
 
 BEGIN SCRIPT
 % Experiment 3 - RC circuit curves
@@ -111,7 +111,7 @@ END SCRIPT
 
 Lab 03 OK
 
-[OK] Done in 40 ms heap=291068
+[OK] Done in 42 ms heap=291068
 
 BEGIN SCRIPT
 % Experiment 4 - series RLC impedance
@@ -131,7 +131,7 @@ Current = 1.2000 A, phase = 0.48 deg
 Power factor = 1.0000
 Lab 04 OK
 
-[OK] Done in 37 ms heap=294344
+[OK] Done in 38 ms heap=294344
 
 BEGIN SCRIPT
 % Experiment 5 - script decisions and formatted output
@@ -154,7 +154,7 @@ Power = 0.54 W
 Resistor overloaded
 Lab 05 OK
 
-[OK] Done in 19 ms heap=295056
+[OK] Done in 20 ms heap=295056
 
 BEGIN SCRIPT
 % Experiment 6 - for / while / continue / break
@@ -189,7 +189,7 @@ Resistor powers
 First sum above 100: N=14 S=105
 Lab 06 OK
 
-[OK] Done in 289 ms heap=294084
+[OK] Done in 233 ms heap=294076
 
 BEGIN SCRIPT
 % Experiment 7 - text, ASCII, number bases
@@ -218,7 +218,7 @@ Load current = 0.35 A
 5D
 Lab 07 OK
 
-[OK] Done in 76 ms heap=293808
+[OK] Done in 80 ms heap=293804
 
 BEGIN SCRIPT
 % Experiment 8 - numerical systems and polynomial roots
@@ -255,7 +255,7 @@ Symbolic system solutions
 2.77778  4.6875  5
 Lab 08 OK
 
-[OK] Done in 118 ms heap=290600
+[OK] Done in 120 ms heap=290628
 
 BEGIN SCRIPT
 % Experiment 9 - symbolic and numerical calculus
@@ -289,7 +289,7 @@ Derivative
 ((-4*x)+(4*(x^3)))
 Lab 09 OK
 
-[OK] Done in 2222 ms heap=288540
+[OK] Done in 2413 ms heap=288560
 
 BEGIN SCRIPT
 % Experiment 10 - communications / filter / FFT
@@ -311,7 +311,7 @@ END SCRIPT
 SNR = 16.48 dB
 Lab 10 OK
 
-[OK] Done in 2488 ms heap=281908
+[OK] Done in 2559 ms heap=281916
 
 BEGIN SCRIPT
 function [Rs,Rp] = two_resistors(R1,R2)
@@ -320,4 +320,4 @@ Rp=R1*R2/(R1+R2);
 end
 END SCRIPT
 
-READY heap=282240 min_heap=235456 stack=15200 file=lab03_plotting.m view=0 bytes=315 fs=1 scroll=0 dirty=0 input=0
+READY heap=282252 min_heap=235396 stack=13392 file=lab03_plotting.m view=0 bytes=315 fs=1 scroll=0 dirty=0 input=0

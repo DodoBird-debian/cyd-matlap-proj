@@ -8,75 +8,100 @@ load:0x3fff0030,len:1184
 load:0x40078000,len:13232
 load:0x40080400,len:3028
 entry 0x400805e4
-E (366) esp_core_dump_flash: No core dum���ѥѥ���found!
+E (366) esp_core_dump_flash: No core dum����ѥѥ���found!
 E (366) esp_core_dump_flash: No core dump partition found!
-SPLASH title at=585 duration=2000
-SPLASH names at=2623 duration=2000
-[  5029][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide0 NOT_FOUND
-[  5037][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide1 NOT_FOUND
-[  5046][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide3 NOT_FOUND
-[  5053][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide4 NOT_FOUND
-[  5061][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide5 NOT_FOUND
-[  5069][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide6 NOT_FOUND
-[  5076][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide7 NOT_FOUND
-[  5084][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide8 NOT_FOUND
-[  5092][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide9 NOT_FOUND
+SPLASH title at=586 duration=2000
+SPLASH names at=2624 duration=2000
+[  4896][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide0 NOT_FOUND
+[  4904][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide1 NOT_FOUND
+[  4912][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide3 NOT_FOUND
+[  4920][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide4 NOT_FOUND
+[  4928][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide5 NOT_FOUND
+[  4935][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide6 NOT_FOUND
+[  4943][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide7 NOT_FOUND
+[  4951][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide8 NOT_FOUND
+[  4959][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide9 NOT_FOUND
 
-MINIMAT READY heap=302196 flash=4194304 LittleFS=1 labs=10 uptime=5270
+MINIMAT READY heap=302340 flash=4194304 LittleFS=1 labs=10 uptime=5130
 HELP for commands. TEST runs 10 labs. 115200 baud.
 
 > STATUS
-READY heap=302244 min_heap=292112 stack=30224 file=lab03_plotting.m view=0 bytes=315 fs=1 scroll=0 dirty=0 input=0
+READY heap=302388 min_heap=292256 stack=30224 file=lab03_plotting.m view=0 bytes=315 fs=1 scroll=0 dirty=0 input=0
 
 UPLOAD OK
 
 > RUN
 
-[OK] Done in 527 ms heap=301252
+[OK] Done in 188 ms heap=301396
 
 UPLOAD OK
 
 > RUN
 
-[OK] Done in 217 ms heap=299548
+[OK] Done in 331 ms heap=299692
 
 UPLOAD OK
 
 > RUN
 void output
 
-[OK] Done in 320 ms heap=298792
+[OK] Done in 205 ms heap=298936
 
 UPLOAD OK
 
 > RUN
 
-[OK] Done in 541 ms heap=296652
+[OK] Done in 290 ms heap=296796
 
 UPLOAD OK
 
 > RUN
 
-[OK] Done in 319 ms heap=295228
+[OK] Done in 282 ms heap=295372
 
 UPLOAD OK
 
 > RUN
 
-[OK] Done in 261 ms heap=295436
+[OK] Done in 338 ms heap=295580
 
 UPLOAD OK
 
 > RUN
 
-[OK] Done in 558 ms heap=294552
+[OK] Done in 350 ms heap=294696
 
 UPLOAD OK
 
 > RUN
 INTERPRETER EDGE SCRIPT PASSED
 
-[OK] Done in 250 ms heap=295084
+[OK] Done in 221 ms heap=295228
+
+UPLOAD OK
+
+> RUN
+
+[OK] Done in 360 ms heap=299332
+
+UPLOAD OK
+
+> RUN
+
+[OK] Done in 357 ms heap=298440
+
+UPLOAD OK
+
+> RUN
+
+[OK] Done in 320 ms heap=298164
+
+UPLOAD OK
+
+> RUN
+INTERPRETER ROUND TWO SCRIPT PASSED
+
+[OK] Done in 291 ms heap=297028
 
 > x=.;
 ERROR <console>:1:3: Invalid numeric literal
@@ -145,20 +170,146 @@ ERROR <console>:1:1: Function does not return a value
 > assert(2+2==4);
 REPL OK
 
+> x=true || +;
+ERROR <console>:1:11: Expected expression
+
+> assert(2+2==4);
+REPL OK
+
+> x=false && /2;
+ERROR <console>:1:12: Unexpected token '/'
+
+> assert(2+2==4);
+REPL OK
+
+> x=true || missing(,);
+ERROR <console>:1:19: Unexpected token ','
+
+> assert(2+2==4);
+REPL OK
+
+> x=false && (1+);
+ERROR <console>:1:15: Unexpected token ')'
+
+> assert(2+2==4);
+REPL OK
+
+> x=true || [1+];
+ERROR <console>:1:14: Unexpected token ']'
+
+> assert(2+2==4);
+REPL OK
+
+> A=[1 2];A(':')=7;
+ERROR <console>:1:9: Assignment index out of bounds
+
+> assert(2+2==4);
+REPL OK
+
+> [a,b]=size([1 2])+1;
+ERROR <console>:1:1: Function has too few outputs
+
+> assert(2+2==4);
+REPL OK
+
+> [a,b]=size([1 2])';
+ERROR <console>:1:1: Function has too few outputs
+
+> assert(2+2==4);
+REPL OK
+
+> [a,b]=[size([1 2])];
+ERROR <console>:1:1: Function has too few outputs
+
+> assert(2+2==4);
+REPL OK
+
+> [a,b]=+size([1 2]);
+ERROR <console>:1:1: Function has too few outputs
+
+> assert(2+2==4);
+REPL OK
+
+> A=[1 2];[a,b]=A(size(1));
+ERROR <console>:1:9: Function has too few outputs
+
+> assert(2+2==4);
+REPL OK
+
+> [a+b]=size([1 2]);
+ERROR <console>:1:1: Invalid output assignment target
+
+> assert(2+2==4);
+REPL OK
+
+> [a(1),b]=size([1 2]);
+ERROR <console>:1:1: Invalid output assignment target
+
+> assert(2+2==4);
+REPL OK
+
+> [a,,b]=size([1 2]);
+ERROR <console>:1:1: Invalid output assignment separator
+
+> assert(2+2==4);
+REPL OK
+
+> []=size([1 2]);
+ERROR <console>:1:1: Invalid output assignment list
+
+> assert(2+2==4);
+REPL OK
+
+> if 1; else; elseif 1; end;
+ERROR <console>:1:1: Invalid conditional branch order
+
+> assert(2+2==4);
+REPL OK
+
+> if 0; else; else; end;
+ERROR <console>:1:1: Invalid conditional branch order
+
+> assert(2+2==4);
+REPL OK
+
+> for k=[]; else; end;
+ERROR <console>:1:1: Invalid conditional branch order
+
+> assert(2+2==4);
+REPL OK
+
+> while 0; elseif 1; end;
+ERROR <console>:1:1: Invalid conditional branch order
+
+> assert(2+2==4);
+REPL OK
+
+> if 1; end x=2;
+ERROR <console>:1:1: Unexpected tokens after end
+
+> assert(2+2==4);
+REPL OK
+
+> x=true || ((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((1))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))));
+ERROR <console>:1:18: Stack safety limit: simplify nested expressions
+
+> assert(2+2==4);
+REPL OK
+
 UPLOAD OK
 
-> clear;f=interp_1795962518_factory(3);g=interp_1795962518_factory(7);assert(f(4)==12);assert(g(4)==28);assert(f(4)==12);
+> clear;f=interp_1795963940_factory(3);g=interp_1795963940_factory(7);assert(f(4)==12);assert(g(4)==28);assert(f(4)==12);
 REPL OK
 
 UPLOAD OK
 
 > RUN
 
-[OK] Done in 423 ms heap=298112
+[OK] Done in 345 ms heap=298316
 
 > f(3);
-[ 22344][E][vfs_api.cpp:105] open(): /littlefs/missing.m does not exist, no permits for creation
-ERROR interp_1795962518_def.m:2:16: Unsupported function: missing
+[ 32980][E][vfs_api.cpp:105] open(): /littlefs/missing.m does not exist, no permits for creation
+ERROR interp_1795963940_def.m:2:16: Unsupported function: missing
 
 > clear;A=ones(1,2048);f=@()A;g=@()A;h=@()A;i=@()A;
 ERROR <console>:1:43: Workspace memory limit
@@ -179,40 +330,52 @@ UI READY
 REPL OK
 
 > STATUS
-READY heap=299864 min_heap=179968 stack=15472 file=interp_1795962518_def.m view=1 bytes=35 fs=1 scroll=0 dirty=0 input=0
+READY heap=300024 min_heap=180112 stack=7104 file=interp_1795963940_def.m view=1 bytes=35 fs=1 scroll=0 dirty=0 input=0
 
-READY heap=299864 min_heap=179968 stack=15472 file=interp_1795962518_def.m view=1 bytes=35 fs=1 scroll=0 dirty=0 input=0
+READY heap=300024 min_heap=180112 stack=7104 file=interp_1795963940_def.m view=1 bytes=35 fs=1 scroll=0 dirty=0 input=0
 
 INTERPRETER HARDWARE REVIEW PASSED: all edge groups, invalid-input recovery, lexical closures, logical indexing, capture budgets and source diagnostics
-> REMOVE interp_1795962518_0.m
-REMOVED interp_1795962518_0.m
+> REMOVE interp_1795963940_0.m
+REMOVED interp_1795963940_0.m
 
-> REMOVE interp_1795962518_1.m
-REMOVED interp_1795962518_1.m
+> REMOVE interp_1795963940_1.m
+REMOVED interp_1795963940_1.m
 
-> REMOVE interp_1795962518_2.m
-REMOVED interp_1795962518_2.m
+> REMOVE interp_1795963940_2.m
+REMOVED interp_1795963940_2.m
 
-> REMOVE interp_1795962518_3.m
-REMOVED interp_1795962518_3.m
+> REMOVE interp_1795963940_3.m
+REMOVED interp_1795963940_3.m
 
-> REMOVE interp_1795962518_4.m
-REMOVED interp_1795962518_4.m
+> REMOVE interp_1795963940_4.m
+REMOVED interp_1795963940_4.m
 
-> REMOVE interp_1795962518_5.m
-REMOVED interp_1795962518_5.m
+> REMOVE interp_1795963940_5.m
+REMOVED interp_1795963940_5.m
 
-> REMOVE interp_1795962518_6.m
-REMOVED interp_1795962518_6.m
+> REMOVE interp_1795963940_6.m
+REMOVED interp_1795963940_6.m
 
-> REMOVE interp_1795962518_7.m
-REMOVED interp_1795962518_7.m
+> REMOVE interp_1795963940_7.m
+REMOVED interp_1795963940_7.m
 
-> REMOVE interp_1795962518_factory.m
-REMOVED interp_1795962518_factory.m
+> REMOVE interp_1795963940_8.m
+REMOVED interp_1795963940_8.m
 
-> REMOVE interp_1795962518_def.m
-REMOVED interp_1795962518_def.m
+> REMOVE interp_1795963940_9.m
+REMOVED interp_1795963940_9.m
+
+> REMOVE interp_1795963940_10.m
+REMOVED interp_1795963940_10.m
+
+> REMOVE interp_1795963940_11.m
+REMOVED interp_1795963940_11.m
+
+> REMOVE interp_1795963940_factory.m
+REMOVED interp_1795963940_factory.m
+
+> REMOVE interp_1795963940_def.m
+REMOVED interp_1795963940_def.m
 
 > LOAD lab03_plotting.m
 BEGIN SCRIPT

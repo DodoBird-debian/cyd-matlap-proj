@@ -18,15 +18,22 @@ try:
  (root/'tmp/pre-interpreter-review-editor.json').write_text(json.dumps(original))
  # Keep all cases, in original order, within the board's token-memory budget.
  # Each chunk runs in the same interpreter workspace as the native corpus.
- chunks=[s for s in (root/'tests/interpreter_edges.m').read_text().split('\n\n') if s.strip()]
+ chunks=[s for file in ['interpreter_edges.m','interpreter_round2.m'] for s in (root/'tests'/file).read_text().split('\n\n') if s.strip()]
  for index,source in enumerate(chunks):
   put(prefix+'_'+str(index)+'.m',source)
   result=cmd('RUN','[OK]');assert '[ERROR]' not in result,result
   print('EDGE GROUP',index+1,'PASSED',flush=True)
  for source in ['x=.;','x=end;','std([1 2 3],2);',"sort([1 2],'bogus');",'f=@(x,x)x;',
                 'A=[1 2];A([true false true]);','A=[true false];A(1)=NaN;',
-                'A=[1 2];A(sin([true true]));','f=@()7;+f;',"f=@()7;f';",'x=disp(1);']:
+                'A=[1 2];A(sin([true true]));','f=@()7;+f;',"f=@()7;f';",'x=disp(1);', 'x=true || +;', 'x=false && /2;', 'x=true || missing(,);',
+                'x=false && (1+);', 'x=true || [1+];', "A=[1 2];A(':')=7;",
+                '[a,b]=size([1 2])+1;', "[a,b]=size([1 2])';", '[a,b]=[size([1 2])];',
+                '[a,b]=+size([1 2]);', 'A=[1 2];[a,b]=A(size(1));',
+                '[a+b]=size([1 2]);', '[a(1),b]=size([1 2]);', '[a,,b]=size([1 2]);',
+                '[]=size([1 2]);', 'if 1; else; elseif 1; end;', 'if 0; else; else; end;',
+                'for k=[]; else; end;', 'while 0; elseif 1; end;', 'if 1; end x=2;']:
   cmd(source,'ERROR');cmd('assert(2+2==4);','REPL OK')
+ cmd('x=true || '+'('*80+'1'+')'*80+';','ERROR');cmd('assert(2+2==4);','REPL OK')
  factory=prefix+'_factory.m';name=factory[:-2]
  put(factory,'function f='+name+'(scale)\nf=@(x)scale*x;\n')
  cmd('clear;f='+name+'(3);g='+name+'(7);assert(f(4)==12);assert(g(4)==28);assert(f(4)==12);','REPL OK')
