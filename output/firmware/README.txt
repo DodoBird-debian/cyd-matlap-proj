@@ -20,3 +20,14 @@ Device-settings revision:
   dark theme, and two 2-second startup pages.
 - GPIOs for RGB and LDR are disabled until supplied. Edit DeviceConfig.h or
   use the RGB/LDR Serial commands; settings persist in NVS.
+
+Workflow revision:
+- Editor keyboard toggle, reading mode, bounded undo/redo, selection/clipboard,
+  indentation and templates; source errors with jump-to-error navigation.
+- Workspace/matrix inspection, command history, Run and Clear & Run.
+- Plot cursors, delta measurements, zoom/pan/reset and enlarged subplots.
+- Ten parameterized lab guides, read-only originals and editable personal copies.
+- Radix-2 FFT, numerical checks, workspace limits and recoverable parser memory errors.
+
+Use normal PlatformIO uploads or the application-only image to preserve NVS.
+First-boot hardware defaults do not replace existing saved device preferences.

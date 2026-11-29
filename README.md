@@ -165,6 +165,8 @@ python3 tools/embed_labs.py
 .venv/bin/pio device monitor --baud 115200
 ```
 
+Normal PlatformIO application uploads preserve NVS settings. The merged full-flash image replaces NVS; use it for a fresh installation.
+
 The compiled firmware embeds the labs, so `uploadfs` is unnecessary. Do not use `uploadfs` on a board containing scripts you want to keep: it replaces the filesystem. A blank filesystem is formatted on first mount; normal boots preserve files. The partition table reserves two 1.875 MiB application slots and 192 KiB for LittleFS.
 
 The pin profile is specifically for the 2.4-inch **S024R**, not the common 2.8-inch S028R. Display/touch share HSPI: SCLK 14, MOSI 13, MISO 12; TFT CS 15, DC 2, no reset GPIO; XPT2046 CS 33, IRQ 36; backlight 27. TFT_eSPI uses its alternative ILI9341 initialization. The shared-bus adapter restores full duplex before XPT2046 reads because TFT_eSPI sets transmit-only mode during drawing. The pin map follows the [Sunton board definition](https://github.com/rzeldent/platformio-espressif32-sunton/blob/main/esp32-2432S024R.json).

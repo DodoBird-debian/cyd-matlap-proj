@@ -99,7 +99,7 @@ try:
  before=state()['bounds'];tap(120,228);assert state()['bounds']!=before
  tap(205,204);assert state()['a']=='0';assert state()['bounds']=='0,3,-0.54,9.54'
  cmd('figure;subplot(2,1,1);plot(1:5);subplot(2,1,2);stem([4 2 3]);','REPL OK')
- 
+
  if state()['enabled']=='0':tap(165,12)
  panel=state()['panel'];tap(285,204);assert state()['panel']!=panel;capture('plot-panel-enlarged')
  # All guided experiments run through their actual touch button.
