@@ -1,0 +1,24 @@
+UPLOAD OK
+
+
+[ERROR] Line 1: Line 1: Line 1: Line 1: Line 1: Line 1: Line 1: Line 1: Stack safety limit: simplify nested expressions
+
+REPL OK
+
+UPLOAD OK
+
+UPLOAD OK
+
+
+[ERROR] Line 1: Line 2: Line 3: Line 2: Line 3: Line 2: Line 3: Line 2: Stack safety limit: simplify nested expressions
+
+REPL OK
+
+UPLOAD OK
+
+
+[ERROR] Line 1: Workspace memory limit
+
+REPL OK
+
+READY heap=318152 min_heap=212372 stack=7760 file=lab03_plotting.m view=0 bytes=315 fs=1

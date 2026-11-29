@@ -1,0 +1,14 @@
+clear;
+A=[1 2;3 4];
+assert(fliplr(A)==[2 1;4 3]); assert(flipud(A)==[3 4;1 2]);
+assert(diag([2 3])==[2 0;0 3]); assert(tril(A)==[1 0;3 4]);
+assert(sort([3 1 2],'descend')==[3 2 1]);
+assert(median([9 1 3])==3); assert(abs(std([1 2 3])-1)<0.0001);
+assert(floor(-3.6)==-4); assert(ceil(-3.6)==-3); assert(fix(-3.6)==-3);
+assert(mod(-5,3)==1); assert(rem(-5,3)==-2);
+assert(or([0 1],[1 0])==[1 1]); assert(xor([0 1],[0 1])==[0 0]);
+assert(dec2base(93,8)=='135'); assert(base2dec('135',8)==93);
+assert(str2num('4.7')>4.6); assert(lower('ABC')=='abc');
+assert(reshape(1:6,2,3)==[1 3 5;2 4 6]);
+[r,c]=size(A); assert(r==2); assert(c==2);
+disp('Manual helper functions OK');

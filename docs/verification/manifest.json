@@ -1,0 +1,61 @@
+{
+  "verified_at": "2026-11-29T07:15:36.954175+03:00",
+  "target": "ESP32-2432S024R profile; connected ESP32-D0WD-V3 revision 3.1, 4 MiB flash",
+  "application": {
+    "path": "output/firmware/minimat-cyd-2.4-app.bin",
+    "bytes": 567136,
+    "sha256": "cd98598c9fcc53ca48305da2f04650a8c46b7c4ab104ab5f3539f70ed7915d2c",
+    "flash_address": "0x10000"
+  },
+  "merged_image": {
+    "path": "output/firmware/minimat-cyd-2.4-full.bin",
+    "bytes": 632672,
+    "sha256": "0274ce3d971dc919d06e77bfab0c21ac4e4bf59cd89fd1c7c6d06b7817e23be1",
+    "flash_address": "0x0"
+  },
+  "source_sha256": {
+    "platformio.ini": "be1a4777eb60f4a55265acfd2a50bb69050d1a8051ec16c864ec68e6b807bebb",
+    "partitions.csv": "d7646ed2e14014c713ff841963924d0a368e4f6f767cf2c08afb353cdbc84ca0",
+    "src/main.cpp": "71d4fe7bce18aa397136fec5f36bd6fbbedd0c912fe4228e8f454f000b442835",
+    "lib/MiniMat/MiniMat.cpp": "a19126d10b53d109d0e9352a0838e72e4f9b437a67def44a1e9afed1488e7081",
+    "lib/MiniMat/Symbolic.cpp": "d6978b74d12d599a6896af3d7344d4159540377fb018d6f9a5289b9047b16061",
+    "lib/MiniMat/MiniMat.h": "9425f0fc43b1fbb57b56d607d5912d85e59d5b387b40439ac0440afe6a83c4d2",
+    "lib/MiniMat/Symbolic.h": "04d2fc732a111d49ff4b6bb7c7ac248f2a8523d4b2edad72fbec5ecff5981bd2",
+    "include/BuiltinLabs.h": "5d53984e8feaea126b7564490cae8dad7275e79a3bddd9c2c59145fd55b952f9",
+    "data/lab01_matrices.m": "aaf4c041133c5f49d5f86b881cb0020a8da139cf8fcd14033d7b9ebcb54e8576",
+    "data/lab02_statistics.m": "ab842f4614edcaa7c22d7127a0d3d99448a3288a3f3c7ff454201c325b504a1c",
+    "data/lab03_plotting.m": "6249282b650d2813d6394c99d76e5bca5164f1659eaf954fa83a68949a86d70d",
+    "data/lab04_complex.m": "0fc9bece644c23ea261d0c01f49e1324d9557ebbfdd399faefbf739f78d8cb5d",
+    "data/lab05_decisions.m": "dc9975c355883cfc73d5a8634cae5ea22a8686856c16ed2b2aad199b1cf73f29",
+    "data/lab06_loops.m": "22f76745f28fed4f2253eb2fd40b94cf035348c9ad0d725f0ab569885fe77163",
+    "data/lab07_text_bits.m": "8130eb6cf57109617324fa09988f236af687b0d72985b5410e63e92306f27331",
+    "data/lab08_systems.m": "9d3259931ecec3edac183d03b472eb870cf1495961971622551681ff27e5e2e9",
+    "data/lab09_calculus.m": "6cf92e2922f9dfd6b7259ae09f415244fb69d689c8a760e78c60d4ecf438b9ae",
+    "data/lab10_signals.m": "1d91312584073d41b15a6c303399fd1236dce73f226d9982e0cf91f29dffe28a",
+    "data/two_resistors.m": "81dc665f2cce1101a9e4176afaebeaa8b0c0cf460b4fd1018be45ddad16368e5"
+  },
+  "repeated_lab_suites": [
+    {
+      "passed": 10,
+      "heap_before": 311576,
+      "heap_after": 310700,
+      "minimum_free_heap_bytes": 217924
+    },
+    {
+      "passed": 10,
+      "heap_before": 310780,
+      "heap_after": 310708,
+      "minimum_free_heap_bytes": 217824
+    },
+    {
+      "passed": 10,
+      "heap_before": 310788,
+      "heap_after": 310700,
+      "minimum_free_heap_bytes": 217824
+    }
+  ],
+  "final_status": "READY heap=297948 min_heap=252064 stack=17568 file=lab03_plotting.m view=0 bytes=315 fs=1",
+  "physical_stylus_tested": false,
+  "boot_lab_provisioning_verified": true,
+  "left_ready_status": "READY heap=318724 min_heap=308528 stack=29904 file=lab03_plotting.m view=0 bytes=315 fs=1"
+}

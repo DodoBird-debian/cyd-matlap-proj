@@ -1,0 +1,228 @@
+> LOAD touchcheck.m
+BEGIN SCRIPT
+1+2
+END SCRIPT
+
+> EDITOR
+
+> TAP 295 12
+TAP OK
+
+> TAP 150 68
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 247 204
+TAP OK
+
+> TAP 208 132
+TAP OK
+
+> TAP 240 132
+TAP OK
+
+> TAP 272 180
+TAP OK
+
+> TAP 208 180
+TAP OK
+
+> TAP 300 204
+TAP OK
+
+> STATUS
+READY heap=318524 min_heap=307712 stack=29824 file=ui.m view=0 bytes=3 fs=1
+
+> BUFFER
+BEGIN SCRIPT
+1+2
+END SCRIPT
+
+> TAP 295 12
+TAP OK
+
+> TAP 150 40
+TAP OK
+
+> STATUS
+READY heap=318524 min_heap=307712 stack=29824 file=ui.m view=0 bytes=3 fs=1
+
+> LIST
+errorcheck.m
+inputcheck.m
+lab01_matrices.m
+lab02_statistics.m
+lab03_plotting.m
+lab04_complex.m
+lab05_decisions.m
+lab06_loops.m
+lab07_text_bits.m
+lab08_systems.m
+lab09_calculus.m
+lab10_signals.m
+nestedcheck.m
+recursioncheck.m
+recursive.m
+touchcheck.m
+two_resistors.m
+ui.m
+verification.m
+workspacecheck.m
+END LIST
+
+> TAP 295 12
+TAP OK
+
+> TAP 150 94
+
+> TAP 150 90
+TAP OK
+
+> STATUS
+TAP OK
+READY heap=316984 min_heap=306120 stack=29824 file=lab01_matrices.m view=0 bytes=309 fs=1
+
+> RUN
+Energy table (kWh)
+12  15  18  14  16
+20  22  25  21  24
+8  9  10  11  12
+30  28  32  31  29
+Labs 1 and 4, all days
+12  15  18  14  16
+30  28  32  31  29
+50  100  150  200  250  300  350  400  450  500
+Lab 01 OK
+
+[OK] Done in 25 ms heap=315372
+
+> LOAD lab03_plotting.m
+BEGIN SCRIPT
+% Experiment 3 - RC circuit curves
+clear; figure;
+t=linspace(0,0.05,160); R=1000; C=0.00001;
+vc=5*(1-exp(-t/(R*C))); vr=5-vc;
+plot(t,vc,'g-'); hold on; plot(t,vr,'r-');
+grid on; title('RC charge: green Vc / red Vr');
+xlabel('Time (s)'); ylabel('Voltage (V)');
+assert(abs(vc(end)-4.96631)<0.001);
+disp('Lab 03 OK');
+END SCRIPT
+
+> EDITOR

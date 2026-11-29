@@ -1,0 +1,14 @@
+{
+  "removed": [
+    "verification.m",
+    "touchcheck.m",
+    "ui.m",
+    "errorcheck.m",
+    "inputcheck.m",
+    "nestedcheck.m",
+    "recursive.m",
+    "recursioncheck.m",
+    "workspacecheck.m"
+  ],
+  "modified_test_files_preserved": []
+}

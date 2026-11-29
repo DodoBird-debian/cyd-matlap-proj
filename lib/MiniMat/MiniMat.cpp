@@ -1,0 +1,1860 @@
+#include "MiniMat.h"
+
+#include <cctype>
+#include <cstdio>
+#include <cstdlib>
+#include <iomanip>
+#include <limits>
+#include <sstream>
+namespace mm {
+static void need(bool b, const std::string& s) {
+  if (!b)
+    throw Error(s);
+}
+Value::Value(int r, int c, C x) : rows(r), cols(c) {
+  need(r >= 0 && c >= 0 && size_t(r) * c <= MAX_ELEMENTS, "Array limit: 2048 elements");
+  d.assign(r * c, x);
+}
+Value Value::str(const std::string& s) {
+  Value v(1, s.size());
+  v.text = true;
+  for (size_t i = 0; i < s.size(); ++i) v.d[i] = C((unsigned char)s[i]);
+  return v;
+}
+std::string Value::string() const {
+  std::string s;
+  for (auto z : d) s += char(int(z.real()));
+  return s;
+}
+C Value::one() const {
+  if (symbolic) {
+    auto z = sym::evaluate(symbolic);
+    return C(z.real(), z.imag());
+  }
+  need(scalar(), "Expected a scalar");
+  return d[0];
+}
+float Value::real() const {
+  C z = one();
+  need(std::abs(z.imag()) < 1e-6f, "Expected real value");
+  return z.real();
+}
+bool Value::truth() const {
+  if (d.empty())
+    return false;
+  for (auto z : d)
+    if (z == C{})
+      return false;
+  return true;
+}
+void Plot::clear() {
+  static_cast<PlotPanel&>(*this) = PlotPanel{};
+  panels.clear();
+  panelRows = panelCols = active = 1;
+}
+bool Plot::hasData() const {
+  if (!curves.empty())
+    return true;
+  for (const auto& item : panels)
+    if (!item.second.curves.empty())
+      return true;
+  return false;
+}
+size_t Plot::points() const {
+  size_t count = 0;
+  for (const auto& curve : curves) count += curve.x.size();
+  for (const auto& item : panels)
+    for (const auto& curve : item.second.curves) count += curve.x.size();
+  return count;
+}
+void Plot::subplot(int rows, int cols, const std::vector<int>& indices) {
+  need(rows >= 1 && cols >= 1 && rows * cols <= 4 && !indices.empty(), "subplot: at most 4 panels");
+  int r0 = rows, r1 = 0, c0 = cols, c1 = 0;
+  for (int index : indices) {
+    need(index >= 1 && index <= rows * cols, "subplot index out of range");
+    int r = (index - 1) / cols, c = (index - 1) % cols;
+    r0 = std::min(r0, r);
+    r1 = std::max(r1, r);
+    c0 = std::min(c0, c);
+    c1 = std::max(c1, c);
+  }
+  need(int(indices.size()) == (r1 - r0 + 1) * (c1 - c0 + 1),
+       "subplot indices must fill a rectangle");
+  if (rows != panelRows || cols != panelCols) {
+    clear();
+    panelRows = rows;
+    panelCols = cols;
+    active = 0;
+  }
+  int key = r0 * cols + c0 + 1;
+  if (active == key && row0 == r0 && row1 == r1 && col0 == c0 && col1 == c1)
+    return;
+  if (active)
+    panels[active] = std::move(static_cast<PlotPanel&>(*this));
+  static_cast<PlotPanel&>(*this) = PlotPanel{};
+  for (auto it = panels.begin(); it != panels.end();) {
+    auto& p = it->second;
+    bool intersects = !(p.row1 < r0 || p.row0 > r1 || p.col1 < c0 || p.col0 > c1);
+    if (intersects) {
+      if (p.row0 == r0 && p.row1 == r1 && p.col0 == c0 && p.col1 == c1)
+        static_cast<PlotPanel&>(*this) = std::move(p);
+      it = panels.erase(it);
+    } else
+      ++it;
+  }
+  active = key;
+  row0 = r0;
+  row1 = r1;
+  col0 = c0;
+  col1 = c1;
+}
+static std::string number(C z) {
+  char b[96];
+  if (std::abs(z.imag()) < 1e-6f)
+    snprintf(b, sizeof b, "%.6g", double(z.real()));
+  else
+    snprintf(b, sizeof b, "%.6g%+.6gi", double(z.real()), double(z.imag()));
+  return b;
+}
+std::string format(const Value& v) {
+  if (v.symbolic)
+    return sym::print(v.symbolic);
+  if (!v.functionBody.empty())
+    return "@(" + v.parameters.front() + ") " + v.functionBody;
+  if (v.transfer)
+    return "Continuous-time SISO transfer function";
+  if (v.text) {
+    std::string s;
+    for (int r = 0; r < v.rows; ++r) {
+      if (r)
+        s += '\n';
+      for (int c = 0; c < v.cols; ++c) s += char(int(v.at(r, c).real()));
+    }
+    return s;
+  }
+  std::string s;
+  for (int r = 0; r < v.rows; ++r) {
+    for (int c = 0; c < v.cols; ++c) {
+      if (c)
+        s += "  ";
+      s += number(v.at(r, c));
+      if (s.size() > 4096)
+        return s += " ...";
+    }
+    if (r + 1 < v.rows)
+      s += '\n';
+  }
+  return v.size() ? s : "[]";
+}
+std::vector<Token> lex(const std::string& s) {
+  std::vector<Token> t;
+  int line = 1;
+  bool operand = true;
+  int bracketDepth = 0;
+  for (size_t i = 0; i < s.size();) {
+    char c = s[i];
+    if (c == '\r' || c == ' ' || c == '\t') {
+      ++i;
+      continue;
+    }
+    if (c == '%') {
+      while (i < s.size() && s[i] != '\n') ++i;
+      continue;
+    }
+    if (s.compare(i, 3, "...") == 0) {
+      while (i < s.size() && s[i] != '\n') ++i;
+      if (i < s.size()) {
+        ++i;
+        ++line;
+      }
+      continue;
+    }
+    Token a;
+    a.pos = i;
+    a.line = line;
+    if (c == '\n') {
+      a.s = "\n";
+      ++i;
+      ++line;
+      operand = true;
+    } else if (c == '\'' && (operand || (bracketDepth > 0 && i > 0 && std::isspace(s[i - 1])))) {
+      a.string = true;
+      ++i;
+      bool closed = false;
+      while (i < s.size()) {
+        if (s[i] == '\'') {
+          if (i + 1 < s.size() && s[i + 1] == '\'') {
+            a.s += '\'';
+            i += 2;
+            continue;
+          }
+          ++i;
+          closed = true;
+          break;
+        }
+        a.s += s[i++];
+      }
+      need(closed, "Unterminated string");
+      operand = false;
+    } else if (std::isdigit(c) || (c == '.' && i + 1 < s.size() && std::isdigit(s[i + 1]))) {
+      char* e;
+      std::strtof(s.c_str() + i, &e);
+      size_t n = e - (s.c_str() + i);
+      if (n && s[i + n - 1] == '.' && i + n < s.size() &&
+          std::string("*/^\\'").find(s[i + n]) != std::string::npos)
+        --n;
+      a.s = s.substr(i, n);
+      i += n;
+      if (i < s.size() && (s[i] == 'i' || s[i] == 'j'))
+        a.s += s[i++];
+      operand = false;
+    } else if (std::isalpha(c) || c == '_') {
+      while (i < s.size() && (std::isalnum(s[i]) || s[i] == '_')) a.s += s[i++];
+      operand = false;
+    } else {
+      a.s = c;
+      if (c == '[')
+        ++bracketDepth;
+      if (c == ']')
+        --bracketDepth;
+      ++i;
+      if (i < s.size()) {
+        std::string p = a.s + s[i];
+        if (p == ".*" || p == "./" || p == ".^" || p == ".'" || p == "<=" || p == ">=" ||
+            p == "==" || p == "~=" || p == "&&" || p == "||" || p == ".\\") {
+          a.s = p;
+          ++i;
+        }
+      }
+      operand = !(a.s == ")" || a.s == "]" || a.s == "'" || a.s == ".'");
+    }
+    t.push_back(a);
+    need(t.size() <= 8192, "Too many tokens");
+  }
+  return t;
+}
+Value transpose(const Value& a, bool conjugate) {
+  Value b(a.cols, a.rows);
+  b.text = a.text;
+  for (int r = 0; r < a.rows; ++r)
+    for (int c = 0; c < a.cols; ++c) b.at(c, r) = conjugate ? std::conj(a.at(r, c)) : a.at(r, c);
+  return b;
+}
+static Value solve(Value a, Value b) {
+  need(a.rows == a.cols && a.rows == b.rows, "Solve requires square A and matching rows");
+  int n = a.rows;
+  for (int k = 0; k < n; ++k) {
+    int p = k;
+    for (int r = k + 1; r < n; ++r)
+      if (std::abs(a.at(r, k)) > std::abs(a.at(p, k)))
+        p = r;
+    need(std::abs(a.at(p, k)) > 1e-10, "Singular matrix");
+    for (int c = 0; c < n; ++c) std::swap(a.at(k, c), a.at(p, c));
+    for (int c = 0; c < b.cols; ++c) std::swap(b.at(k, c), b.at(p, c));
+    C q = a.at(k, k);
+    for (int c = k; c < n; ++c) a.at(k, c) /= q;
+    for (int c = 0; c < b.cols; ++c) b.at(k, c) /= q;
+    for (int r = 0; r < n; ++r)
+      if (r != k) {
+        q = a.at(r, k);
+        for (int c = k; c < n; ++c) a.at(r, c) -= q * a.at(k, c);
+        for (int c = 0; c < b.cols; ++c) b.at(r, c) -= q * b.at(k, c);
+      }
+  }
+  return b;
+}
+static sym::S asSymbol(const Value& v) {
+  if (v.symbolic)
+    return v.symbolic;
+  C z = v.one();
+  return sym::constant(sym::Z(z.real(), z.imag()));
+}
+static Value symbolicValue(sym::S s) {
+  Value v(C{});
+  v.symbolic = s;
+  return v;
+}
+Value binary(const std::string& op, const Value& a, const Value& b) {
+  if (a.symbolic || b.symbolic) {
+    std::string o = op;
+    if (o.size() == 2 && o[0] == '.')
+      o = o.substr(1);
+    need(o == "+" || o == "-" || o == "*" || o == "/" || o == "^", "Unsupported symbolic operator");
+    return symbolicValue(sym::make(o, asSymbol(a), asSymbol(b)));
+  }
+  if (op == "*" && !a.scalar() && !b.scalar()) {
+    need(a.cols == b.rows, "Matrix multiply dimensions disagree");
+    Value v(a.rows, b.cols);
+    for (int r = 0; r < v.rows; ++r)
+      for (int c = 0; c < v.cols; ++c)
+        for (int k = 0; k < a.cols; ++k) v.at(r, c) += a.at(r, k) * b.at(k, c);
+    return v;
+  }
+  if (op == "\\")
+    return a.scalar() ? binary("./", b, a) : solve(a, b);
+  if (op == "/" && !b.scalar())
+    return transpose(solve(transpose(b, false), transpose(a, false)), false);
+  if (op == "^" && !a.scalar()) {
+    float f = b.real();
+    need(f == std::floor(f) && std::abs(f) <= 64 && a.rows == a.cols,
+         "Matrix power needs square matrix, integer exponent <=64");
+    int n = int(f);
+    Value v(a.rows, a.cols);
+    for (int i = 0; i < a.rows; ++i) v.at(i, i) = 1;
+    Value base = a;
+    if (n < 0) {
+      base = solve(a, v);
+      n = -n;
+    }
+    while (n) {
+      if (n & 1)
+        v = binary("*", v, base);
+      n >>= 1;
+      if (n)
+        base = binary("*", base, base);
+    }
+    return v;
+  }
+  need(a.scalar() || b.scalar() || (a.rows == b.rows && a.cols == b.cols),
+       "Array dimensions disagree");
+  Value v(a.scalar() ? b.rows : a.rows, a.scalar() ? b.cols : a.cols);
+  for (size_t i = 0; i < v.size(); ++i) {
+    C x = a.d[a.scalar() ? 0 : i], y = b.d[b.scalar() ? 0 : i], z;
+    if (x.imag() == 0)
+      x.imag(0);
+    if (y.imag() == 0)
+      y.imag(0);
+    if (op == "+")
+      z = x + y;
+    else if (op == "-")
+      z = x - y;
+    else if (op == "*" || op == ".*")
+      z = x * y;
+    else if (op == "/" || op == "./") {
+      need(y != C{}, "Division by zero");
+      z = x / y;
+    } else if (op == ".\\") {
+      need(x != C{}, "Division by zero");
+      z = y / x;
+    } else if (op == "^" || op == ".^") {
+      if (y.imag() == 0 && std::isfinite(y.real()) && y.real() == std::floor(y.real()) &&
+          std::abs(y.real()) <= 64) {
+        int exponent = int(y.real());
+        bool inverse = exponent < 0;
+        exponent = std::abs(exponent);
+        z = C(1);
+        C base = x;
+        while (exponent) {
+          if (exponent & 1)
+            z *= base;
+          exponent >>= 1;
+          if (exponent)
+            base *= base;
+        }
+        if (inverse) {
+          need(z != C{}, "Division by zero in power");
+          z = C(1) / z;
+        }
+      } else if (x.imag() == 0 && y.imag() == 0 && x.real() >= 0)
+        z = C(std::pow(x.real(), y.real()));
+      else
+        z = std::pow(x, y);
+    } else if (op == "==")
+      z = float(x == y);
+    else if (op == "~=")
+      z = float(x != y);
+    else if (op == "<")
+      z = float(x.real() < y.real());
+    else if (op == ">")
+      z = float(x.real() > y.real());
+    else if (op == "<=")
+      z = float(x.real() <= y.real());
+    else if (op == ">=")
+      z = float(x.real() >= y.real());
+    else if (op == "&" || op == "&&")
+      z = float(x != C{} && y != C{});
+    else if (op == "|" || op == "||")
+      z = float(x != C{} || y != C{});
+    else
+      throw Error("Unknown operator " + op);
+    v.d[i] = z;
+  }
+  return v;
+}
+static bool identifier(const Token& t) {
+  return !t.string && !t.s.empty() && (std::isalpha(t.s[0]) || t.s[0] == '_');
+}
+class Parser {
+  Engine& e;
+  const std::vector<Token>& t;
+  size_t p = 0;
+  int nesting = 0;
+  float endValue = 0;
+  bool is(const std::string& s) const {
+    return p < t.size() && t[p].s == s && !t[p].string;
+  }
+  bool take(const std::string& s) {
+    if (is(s)) {
+      ++p;
+      return true;
+    }
+    return false;
+  }
+  void expect(const std::string& s) {
+    need(take(s), "Expected '" + s + "'");
+  }
+  static int prec(const std::string& s) {
+    if (s == "||")
+      return 1;
+    if (s == "&&")
+      return 2;
+    if (s == "|")
+      return 3;
+    if (s == "&")
+      return 4;
+    if (s == "==" || s == "~=" || s == "<" || s == ">" || s == "<=" || s == ">=")
+      return 5;
+    if (s == ":")
+      return 6;
+    if (s == "+" || s == "-")
+      return 7;
+    if (s == "*" || s == "/" || s == "\\" || s == ".*" || s == "./" || s == ".\\")
+      return 8;
+    if (s == "^" || s == ".^")
+      return 10;
+    return 0;
+  }
+  Value expr(int level = 1) {
+    if (e.guard)
+      e.guard();
+    need(++nesting <= 12, "Expression nesting limit");
+    Value a;
+    if (take("+"))
+      a = expr(9);
+    else if (take("-")) {
+      a = expr(9);
+      if (a.symbolic)
+        a = symbolicValue(sym::make("*", sym::constant(-1), a.symbolic));
+      else
+        for (auto& x : a.d) x = -x;
+    } else if (take("~")) {
+      a = expr(9);
+      for (auto& x : a.d) x = float(x == C{});
+    } else
+      a = primary();
+    for (;;) {
+      if (take("'")) {
+        a = transpose(a);
+        continue;
+      }
+      if (take(".'")) {
+        a = transpose(a, false);
+        continue;
+      }
+      if (p >= t.size())
+        break;
+      std::string op = t[p].s;
+      int q = t[p].string ? 0 : prec(op);
+      if (q < level || !q)
+        break;
+      // A whitespace-separated signed value starts the next matrix entry.
+      if (matrixMode && (op == "-" || op == "+") && p > 0 && t[p].pos > tokenEnd(p - 1) &&
+          p + 1 < t.size() && t[p + 1].pos == t[p].pos + 1)
+        break;
+      ++p;
+      if (op == "&&" || op == "||") {
+        need(a.scalar(), "Short-circuit logic requires scalars");
+        if ((op == "&&" && !a.truth()) || (op == "||" && a.truth())) {
+          int paren = 0, bracket = 0;
+          bool found = false;
+          while (p < t.size()) {
+            const auto& tok = t[p];
+            if (!tok.string && paren == 0 && bracket == 0) {
+              if (tok.s == ")" || tok.s == "]" || tok.s == "," || tok.s == ";" || tok.s == "\n")
+                break;
+              int precedence = prec(tok.s);
+              if (found && precedence > 0 && precedence < q + 1)
+                break;
+            }
+            if (!tok.string) {
+              if (tok.s == "(")
+                ++paren;
+              if (tok.s == ")")
+                --paren;
+              if (tok.s == "[")
+                ++bracket;
+              if (tok.s == "]")
+                --bracket;
+            }
+            ++p;
+            found = true;
+          }
+          need(found, "Missing logical operand");
+          a = Value(C(op == "||" ? 1 : 0));
+          continue;
+        }
+      }
+      Value b = expr(q + (q == 10 ? 0 : 1));
+      if (op == "&&" || op == "||")
+        need(b.scalar(), "Short-circuit logic requires scalars");
+      if (op == ":") {
+        float start = a.real(), step = 1, last = b.real();
+        if (take(":")) {
+          step = last;
+          last = expr(q + 1).real();
+        }
+        need(std::isfinite(start) && std::isfinite(step) && std::isfinite(last) && step != 0,
+             "Invalid colon range");
+        float nf = (last - start) / step;
+        need(nf < MAX_ELEMENTS, "Colon range too large");
+        int n = nf < 0 ? 0 : int(std::floor(nf + 1e-5f)) + 1;
+        a = Value(1, n);
+        for (int i = 0; i < n; ++i) a.d[i] = start + i * step;
+      } else
+        a = binary(op, a, b);
+      e.checkpoint();
+    }
+    --nesting;
+    return a;
+  }
+  int tokenEnd(size_t i) const {
+    return t[i].pos + t[i].s.size() + (t[i].string ? 2 : 0);
+  }
+  bool matrixMode = false;
+  Value primary() {
+    need(p < t.size(), "Expected expression");
+    Token tok = t[p++];
+    Value v;
+    if (tok.string)
+      return Value::str(tok.s);
+    if (tok.s == "@") {
+      expect("(");
+      do {
+        need(p < t.size() && identifier(t[p]), "Anonymous function needs parameter name");
+        v.parameters.push_back(t[p++].s);
+      } while (take(","));
+      expect(")");
+      need(p < t.size(), "Anonymous function needs body");
+      for (; p < t.size(); ++p) {
+        if (t[p].string)
+          v.functionBody += "'" + t[p].s + "' ";
+        else
+          v.functionBody += t[p].s + " ";
+      }
+      return v;
+    }
+    if (tok.s == "(") {
+      bool old = matrixMode;
+      matrixMode = false;
+      v = expr();
+      expect(")");
+      matrixMode = old;
+      return v;
+    }
+    if (tok.s == "[") {
+      std::vector<std::vector<Value>> rows(1);
+      bool old = matrixMode;
+      matrixMode = true;
+      while (!take("]")) {
+        need(p < t.size(), "Unclosed matrix");
+        if (take(";") || take("\n")) {
+          if (!rows.back().empty())
+            rows.emplace_back();
+          continue;
+        }
+        take(",");
+        if (is("]"))
+          continue;
+        rows.back().push_back(expr());
+      }
+      matrixMode = old;
+      if (rows.back().empty())
+        rows.pop_back();
+      if (rows.empty())
+        return Value(0, 0);
+      int nr = 0, nc = -1;
+      bool text = true;
+      for (auto& row : rows) {
+        int cols = 0, h = -1;
+        for (auto& x : row) {
+          cols += x.cols;
+          if (h < 0)
+            h = x.rows;
+          need(h == x.rows, "Concatenation row mismatch");
+          text = text && x.text;
+        }
+        if (nc < 0)
+          nc = cols;
+        need(nc == cols, "Concatenation column mismatch");
+        nr += h;
+      }
+      v = Value(nr, nc);
+      v.text = text;
+      int rr = 0;
+      for (auto& row : rows) {
+        int cc = 0;
+        for (auto& x : row) {
+          for (int r = 0; r < x.rows; ++r)
+            for (int c = 0; c < x.cols; ++c) v.at(rr + r, cc + c) = x.at(r, c);
+          cc += x.cols;
+        }
+        rr += row.front().rows;
+      }
+      return v;
+    }
+    if (std::isdigit(tok.s[0]) || tok.s[0] == '.') {
+      bool imaginary = tok.s.back() == 'i' || tok.s.back() == 'j';
+      float f = std::strtof(tok.s.c_str(), nullptr);
+      return Value(imaginary ? C(0, f) : C(f));
+    }
+    need(identifier(tok), "Unexpected token '" + tok.s + "'");
+    std::string name = tok.s;
+    if (take("(")) {
+      std::vector<Value> args;
+      bool variable = e.vars.count(name) && e.vars.at(name).functionBody.empty();
+      Value original;
+      if (variable)
+        original = e.vars.at(name);
+      float saved = endValue;
+      bool old = matrixMode;
+      matrixMode = false;
+      int dim = 0;
+      if (!take(")")) {
+        do {
+          endValue = variable ? (dim == 0 ? original.rows : original.cols) : 0;
+          if (variable && dim == 0) {
+            size_t j = p;
+            int balance = 0;
+            bool comma = false;
+            for (; j < t.size(); ++j) {
+              if (t[j].s == "(" || t[j].s == "[")
+                ++balance;
+              if (t[j].s == ")" && balance == 0)
+                break;
+              if (t[j].s == ")" || t[j].s == "]")
+                --balance;
+              if (t[j].s == "," && balance == 0)
+                comma = true;
+            }
+            if (!comma)
+              endValue = original.size();
+          }
+          if (take(":")) {
+            Value all(int(endValue), 1);
+            for (size_t i = 0; i < all.size(); ++i) all.d[i] = float(i + 1);
+            args.push_back(all);
+          } else
+            args.push_back(expr());
+          ++dim;
+        } while (take(","));
+        expect(")");
+      }
+      endValue = saved;
+      matrixMode = old;
+      if (variable) {
+        need(args.size() == 1 || args.size() == 2, "Index needs one or two subscripts");
+        auto index = [](C z, int max) {
+          float x = z.real();
+          need(z.imag() == 0 && x >= 1 && x <= max && x == std::floor(x), "Index out of range");
+          return int(x) - 1;
+        };
+        if (args.size() == 1) {
+          v = Value(args[0].rows, args[0].cols);
+          v.text = original.text;
+          for (size_t i = 0; i < v.size(); ++i)
+            v.d[i] = original.linear(index(args[0].d[i], original.size()));
+        } else {
+          v = Value(args[0].size(), args[1].size());
+          v.text = original.text;
+          for (int r = 0; r < v.rows; ++r)
+            for (int c = 0; c < v.cols; ++c)
+              v.at(r, c) = original.at(index(args[0].d[r], original.rows),
+                                       index(args[1].d[c], original.cols));
+        }
+        return v;
+      }
+      return e.call(name, args);
+    }
+    if (name == "end")
+      return Value(C(endValue));
+    if (e.vars.count(name))
+      return e.vars.at(name);
+    if (name == "pi")
+      return Value(C(3.14159265358979323846f));
+    if (name == "i" || name == "j")
+      return Value(C(0, 1));
+    if (name == "eps")
+      return Value(C(std::numeric_limits<float>::epsilon()));
+    if (name == "Inf" || name == "inf")
+      return Value(C(INFINITY));
+    if (name == "NaN")
+      return Value(C(NAN));
+    if (name == "true")
+      return Value(C(1));
+    if (name == "false")
+      return Value(C(0));
+    throw Error("Undefined variable: " + name);
+  }
+
+ public:
+  Parser(Engine& engine, const std::vector<Token>& tokens) : e(engine), t(tokens) {}
+  Value parse() {
+    Value v = expr();
+    need(p == t.size(), p < t.size() ? "Unexpected token: " + t[p].s : "Expression error");
+    return v;
+  }
+};
+void Engine::checkpoint() {
+  need(++steps <= 200000, "Execution limit reached");
+  if (tick && steps % 32 == 0)
+    tick();
+}
+Value Engine::evaluate(const std::vector<Token>& t) {
+  return Parser(*this, t).parse();
+}
+Value Engine::eval(const std::string& s) {
+  steps = 0;
+  return evaluate(lex(s));
+}
+static int integer(float x, int lo = 0, int hi = 2048) {
+  need(std::isfinite(x) && x >= lo && x <= hi && x == std::floor(x),
+       "Integer argument out of range");
+  return int(x);
+}
+Value Engine::call(const std::string& n, const std::vector<Value>& a) {
+  if (guard)
+    guard();
+  checkpoint();
+  outputs.clear();
+  if (vars.count(n) && !vars.at(n).functionBody.empty()) {
+    Value fn = vars.at(n);
+    need(fn.parameters.size() == a.size(), "Anonymous function argument count");
+    need(callDepth < 4, "Function recursion limit");
+    auto saved = vars;
+    for (size_t i = 0; i < a.size(); ++i) vars[fn.parameters[i]] = a[i];
+    ++callDepth;
+    try {
+      Value result = evaluate(lex(fn.functionBody));
+      vars = std::move(saved);
+      --callDepth;
+      return result;
+    } catch (...) {
+      vars = std::move(saved);
+      --callDepth;
+      throw;
+    }
+  }
+  auto arity = [&](int lo, int hi) {
+    need(int(a.size()) >= lo && int(a.size()) <= hi, n + ": wrong number of arguments");
+  };
+  auto unary = [&](std::function<C(C)> f) {
+    arity(1, 1);
+    Value v = a[0];
+    v.text = false;
+    if (v.symbolic)
+      return symbolicValue(sym::make(n, v.symbolic));
+    for (auto& x : v.d) {
+      // Real arrays carry an unused zero imaginary component. Normalize its sign
+      // before branch-cut functions (sqrt/angle) so -1 behaves as a MATLAB real.
+      if (x.imag() == 0)
+        x.imag(0);
+      x = f(x);
+      if (x.imag() == 0)
+        x.imag(0);
+    }
+    return v;
+  };
+  if (n == "simplify" || n == "expand") {
+    arity(1, 1);
+    return symbolicValue(n == "expand" ? sym::expand(asSymbol(a[0]))
+                                       : sym::simplify(asSymbol(a[0])));
+  }
+  if (n == "subs") {
+    arity(3, 3);
+    auto vars = sym::variables(asSymbol(a[1]));
+    need(vars.size() == 1, "subs needs a single symbol");
+    std::string variable = *vars.begin();
+    if (a[2].symbolic)
+      return symbolicValue(sym::substitute(asSymbol(a[0]), variable, a[2].symbolic));
+    Value v = a[2];
+    for (auto& z : v.d) {
+      auto s = sym::substitute(asSymbol(a[0]), variable, sym::constant(sym::Z(z.real(), z.imag())));
+      if (!sym::variables(s).empty()) {
+        need(v.scalar(), "Symbolic vector substitution unsupported");
+        return symbolicValue(sym::simplify(s));
+      }
+      auto r = sym::evaluate(s);
+      z = C(r.real(), r.imag());
+    }
+    return v;
+  }
+  if (n == "diff") {
+    arity(1, 3);
+    if (!a[0].symbolic) {
+      int order = a.size() > 1 ? integer(a[1].real(), 1, 16) : 1;
+      Value v = a[0];
+      for (int pass = 0; pass < order; ++pass) {
+        bool row = v.rows == 1;
+        Value next(row ? 1 : std::max(0, v.rows - 1), row ? std::max(0, v.cols - 1) : v.cols);
+        if (row) {
+          for (int i = 0; i < next.cols; ++i) next.d[i] = v.d[i + 1] - v.d[i];
+        } else
+          for (int r = 0; r < next.rows; ++r)
+            for (int c = 0; c < next.cols; ++c) next.at(r, c) = v.at(r + 1, c) - v.at(r, c);
+        v = next;
+      }
+      return v;
+    }
+    auto vars = sym::variables(a[0].symbolic);
+    std::string variable = vars.empty() ? "x" : *vars.begin();
+    int order = 1;
+    if (a.size() > 1) {
+      if (a[1].symbolic) {
+        auto names = sym::variables(a[1].symbolic);
+        need(names.size() == 1, "diff needs symbol");
+        variable = *names.begin();
+      } else
+        order = integer(a[1].real(), 1, 8);
+    }
+    if (a.size() > 2)
+      order = integer(a[2].real(), 1, 8);
+    auto s = a[0].symbolic;
+    for (int i = 0; i < order; ++i) s = sym::simplify(sym::derivative(s, variable));
+    return symbolicValue(s);
+  }
+  if (n == "int") {
+    arity(1, 4);
+    auto vars = sym::variables(asSymbol(a[0]));
+    std::string variable = vars.empty() ? "x" : *vars.begin();
+    if (a.size() > 1) {
+      auto names = sym::variables(asSymbol(a[1]));
+      need(names.size() == 1, "int needs symbol as second argument");
+      variable = *names.begin();
+    }
+    auto s = sym::integrate(asSymbol(a[0]), variable);
+    if (a.size() == 4)
+      s = sym::simplify(sym::make("-", sym::substitute(s, variable, asSymbol(a[3])),
+                                  sym::substitute(s, variable, asSymbol(a[2]))));
+    else
+      need(a.size() < 3, "int syntax: int(f,x,a,b)");
+    if (sym::variables(s).empty()) {
+      auto z = sym::evaluate(s);
+      return Value(C(z.real(), z.imag()));
+    }
+    return symbolicValue(s);
+  }
+  if (n == "limit") {
+    arity(3, 4);
+    auto names = sym::variables(asSymbol(a[1]));
+    need(names.size() == 1, "limit needs a symbol");
+    auto z =
+        sym::limit(asSymbol(a[0]), *names.begin(), a[2].real(), a.size() == 4 ? a[3].string() : "");
+    return Value(C(z.real(), z.imag()));
+  }
+  if (n == "symsum") {
+    arity(4, 4);
+    auto names = sym::variables(asSymbol(a[1]));
+    need(names.size() == 1, "symsum needs a symbol");
+    std::string variable = *names.begin();
+    int first = integer(a[2].real(), 0, 10000);
+    bool infinite = std::isinf(a[3].real());
+    int last = infinite ? first + 2000 : integer(a[3].real(), 0, 10000);
+    need(last - first <= 10000, "Series term limit");
+    sym::Z total{};
+    int small = 0;
+    for (int k = first; k <= last; ++k) {
+      auto term = sym::evaluate(asSymbol(a[0]), {{variable, double(k)}});
+      need(std::isfinite(term.real()) && std::isfinite(term.imag()), "Non-finite series term");
+      total += term;
+      checkpoint();
+      if (infinite) {
+        if (std::abs(term) < 1e-10 * (1 + std::abs(total)))
+          ++small;
+        else
+          small = 0;
+        if (small >= 8)
+          return Value(C(total.real(), total.imag()));
+      }
+    }
+    need(!infinite, "Infinite series did not converge within 2000 terms");
+    return Value(C(total.real(), total.imag()));
+  }
+  if (n == "solve") {
+    arity(1, 4);
+    auto s = asSymbol(a[0]);
+    auto names = sym::variables(s);
+    need(!names.empty(), "solve needs a symbolic equation");
+    std::string variable = *names.begin();
+    if (a.size() == 2) {
+      auto v = sym::variables(asSymbol(a[1]));
+      need(v.size() == 1, "solve variable required");
+      variable = *v.begin();
+    }
+    if (a.size() == 4) {
+      auto vx = sym::variables(asSymbol(a[2])), vy = sym::variables(asSymbol(a[3]));
+      need(vx.size() == 1 && vy.size() == 1, "solve needs two symbols");
+      std::string x = *vx.begin(), y = *vy.begin();
+      auto linear = asSymbol(a[1]);
+      auto coefficient = sym::simplify(sym::derivative(linear, y));
+      need(!sym::depends(coefficient, x) && !sym::depends(coefficient, y),
+           "Second solve equation must be linear in second variable");
+      auto zero = sym::simplify(sym::substitute(linear, y, sym::constant(0)));
+      auto yexpr = sym::make("/", sym::make("*", sym::constant(-1), zero), coefficient);
+      Value xs = call("solve", {symbolicValue(sym::substitute(s, y, yexpr)), a[2]}),
+            ys(xs.rows, xs.cols);
+      for (size_t i = 0; i < xs.size(); ++i) {
+        auto z = sym::evaluate(yexpr, {{x, sym::Z(xs.d[i].real(), xs.d[i].imag())}});
+        ys.d[i] = C(z.real(), z.imag());
+      }
+      outputs = {xs, ys};
+      return xs;
+    }
+    try {
+      auto coefficients = sym::polynomial(sym::simplify(s), variable);
+      Value c(1, coefficients.size());
+      for (size_t i = 0; i < c.size(); ++i)
+        c.d[i] = C(coefficients[i].real(), coefficients[i].imag());
+      return call("roots", {c});
+    } catch (const Error&) {
+    }
+    auto derivative = sym::derivative(s, variable);
+    sym::Z x(0.5);
+    bool converged = false;
+    for (int i = 0; i < 60; ++i) {
+      auto f = sym::evaluate(s, {{variable, x}}), d = sym::evaluate(derivative, {{variable, x}});
+      need(std::abs(d) > 1e-12, "solve derivative zero");
+      auto change = f / d;
+      x -= change;
+      checkpoint();
+      if (std::abs(change) < 1e-10) {
+        converged = true;
+        break;
+      }
+    }
+    need(converged, "solve did not converge");
+    return Value(C(x.real(), x.imag()));
+  }
+
+  if (n == "sin")
+    return unary([](C x) { return std::sin(x); });
+  if (n == "cos")
+    return unary([](C x) { return std::cos(x); });
+  if (n == "tan")
+    return unary([](C x) { return std::tan(x); });
+  if (n == "exp")
+    return unary([](C x) { return std::exp(x); });
+  if (n == "sqrt")
+    return unary([](C x) { return std::sqrt(x); });
+  if (n == "log")
+    return unary([](C x) { return std::log(x); });
+  if (n == "log10")
+    return unary([](C x) { return std::log10(x); });
+  if (n == "abs")
+    return unary([](C x) { return C(std::abs(x)); });
+  if (n == "angle")
+    return unary([](C x) { return C(std::arg(x)); });
+  if (n == "real")
+    return unary([](C x) { return C(x.real()); });
+  if (n == "imag")
+    return unary([](C x) { return C(x.imag()); });
+  if (n == "conj")
+    return unary([](C x) { return std::conj(x); });
+  if (n == "round")
+    return unary([](C x) { return C(std::round(x.real()), std::round(x.imag())); });
+  if (n == "floor")
+    return unary([](C x) { return C(std::floor(x.real()), std::floor(x.imag())); });
+  if (n == "ceil")
+    return unary([](C x) { return C(std::ceil(x.real()), std::ceil(x.imag())); });
+  if (n == "fix")
+    return unary([](C x) { return C(std::trunc(x.real()), std::trunc(x.imag())); });
+  if (n == "complex") {
+    arity(1, 2);
+    if (a.size() == 1)
+      return a[0];
+    return binary("+", a[0], binary(".*", Value(C(0, 1)), a[1]));
+  }
+  if (n == "zeros" || n == "ones" || n == "eye" || n == "rand") {
+    arity(1, 2);
+    int r, c;
+    if (a.size() == 1 && a[0].size() == 2) {
+      r = integer(a[0].d[0].real());
+      c = integer(a[0].d[1].real());
+    } else {
+      r = integer(a[0].real());
+      c = a.size() == 2 ? integer(a[1].real()) : r;
+    }
+    Value v(r, c, n == "ones" ? C(1) : C{});
+    if (n == "eye")
+      for (int i = 0; i < std::min(r, c); ++i) v.at(i, i) = 1;
+    if (n == "rand")
+      for (auto& x : v.d) x = float(std::rand()) / RAND_MAX;
+    return v;
+  }
+  if (n == "linspace") {
+    arity(2, 3);
+    int count = a.size() == 3 ? integer(a[2].real()) : 100;
+    Value v(1, count);
+    for (int i = 0; i < count; ++i)
+      v.d[i] = count == 1 ? a[1].one()
+                          : a[0].one() + (a[1].one() - a[0].one()) * float(i) / float(count - 1);
+    return v;
+  }
+  if (n == "size") {
+    arity(1, 2);
+    if (a.size() == 2)
+      return Value(C(integer(a[1].real(), 1, 2) == 1 ? a[0].rows : a[0].cols));
+    Value v(1, 2);
+    v.d = {C(a[0].rows), C(a[0].cols)};
+    outputs = {Value(C(a[0].rows)), Value(C(a[0].cols))};
+    return v;
+  }
+  if (n == "length" || n == "numel") {
+    arity(1, 1);
+    return Value(C(n == "numel" ? a[0].size() : std::max(a[0].rows, a[0].cols)));
+  }
+  if (n == "reshape") {
+    arity(3, 3);
+    int r = integer(a[1].real()), c = integer(a[2].real());
+    need(size_t(r) * c == a[0].size(), "reshape: element count differs");
+    Value v(r, c);
+    for (size_t i = 0; i < v.size(); ++i) v.at(i % r, i / r) = a[0].linear(i);
+    v.text = a[0].text;
+    return v;
+  }
+  if (n == "sum" || n == "mean" || n == "max" || n == "min" || n == "median" || n == "std" ||
+      n == "sort" || n == "any" || n == "all") {
+    arity(1, 3);
+    if ((n == "max" || n == "min") && a.size() == 2 && a[1].size()) {
+      Value delta = binary(n == "max" ? ">" : "<", a[0], a[1]);
+      Value v = delta;
+      for (size_t i = 0; i < v.size(); ++i)
+        v.d[i] = delta.d[i] != C{} ? a[0].d[a[0].scalar() ? 0 : i] : a[1].d[a[1].scalar() ? 0 : i];
+      return v;
+    }
+    int dim = a[0].rows == 1 ? 2 : 1;
+    bool descend = false;
+    if (a.size() > 1) {
+      if (a[1].text)
+        descend = a[1].string() == "descend";
+      else if (a[1].size())
+        dim = integer(a[1].real(), 1, 2);
+    }
+    if (a.size() > 2) {
+      if (a[2].text)
+        descend = a[2].string() == "descend";
+      else
+        dim = integer(a[2].real(), 1, 2);
+    }
+    int count = dim == 1 ? a[0].rows : a[0].cols, groups = dim == 1 ? a[0].cols : a[0].rows;
+    Value v = n == "sort" ? a[0] : Value(dim == 1 ? 1 : groups, dim == 1 ? groups : 1);
+    for (int g = 0; g < groups; ++g) {
+      std::vector<C> x;
+      for (int k = 0; k < count; ++k) x.push_back(dim == 1 ? a[0].at(k, g) : a[0].at(g, k));
+      std::sort(x.begin(), x.end(), [](C l, C r) { return l.real() < r.real(); });
+      C z{};
+      if (n == "sort") {
+        if (descend)
+          std::reverse(x.begin(), x.end());
+        for (int k = 0; k < count; ++k) (dim == 1 ? v.at(k, g) : v.at(g, k)) = x[k];
+        continue;
+      }
+      if (n == "sum" || n == "mean" || n == "std") {
+        for (auto q : x) z += q;
+        if (n == "mean" || n == "std") {
+          z /= float(count ? count : 1);
+          if (n == "std") {
+            float variance = 0;
+            for (auto q : x) variance += std::norm(q - z);
+            z = C(std::sqrt(variance / std::max(1, count - 1)));
+          }
+        }
+      } else if (n == "any") {
+        for (auto q : x)
+          if (q != C{})
+            z = 1;
+      } else if (n == "all") {
+        z = 1;
+        for (auto q : x)
+          if (q == C{})
+            z = 0;
+      } else {
+        need(count > 0, "Empty reduction");
+        if (n == "max")
+          z = x.back();
+        if (n == "min")
+          z = x.front();
+        if (n == "median")
+          z = count % 2 ? x[count / 2] : (x[count / 2 - 1] + x[count / 2]) / 2.0f;
+      }
+      v.d[g] = z;
+    }
+    return v;
+  }
+  if (n == "diag") {
+    arity(1, 2);
+    int k = a.size() > 1 ? integer(std::abs(a[1].real()), 0, 100) : 0;
+    bool neg = a.size() > 1 && a[1].real() < 0;
+    if (a[0].rows == 1 || a[0].cols == 1) {
+      Value v(a[0].size() + k, a[0].size() + k);
+      for (size_t i = 0; i < a[0].size(); ++i)
+        v.at(i + (neg ? k : 0), i + (neg ? 0 : k)) = a[0].d[i];
+      return v;
+    }
+    int len = std::min(a[0].rows - (neg ? k : 0), a[0].cols - (neg ? 0 : k));
+    Value v(std::max(0, len), 1);
+    for (int i = 0; i < len; ++i) v.d[i] = a[0].at(i + (neg ? k : 0), i + (neg ? 0 : k));
+    return v;
+  }
+  if (n == "tril" || n == "triu") {
+    arity(1, 1);
+    Value v = a[0];
+    for (int r = 0; r < v.rows; ++r)
+      for (int c = 0; c < v.cols; ++c)
+        if (n == "tril" ? c > r : r > c)
+          v.at(r, c) = 0;
+    return v;
+  }
+  if (n == "inv") {
+    arity(1, 1);
+    Value eye(a[0].rows, a[0].rows);
+    for (int i = 0; i < eye.rows; ++i) eye.at(i, i) = 1;
+    return solve(a[0], eye);
+  }
+  if (n == "fliplr" || n == "flipud") {
+    arity(1, 1);
+    Value v = a[0];
+    for (int r = 0; r < v.rows; ++r)
+      for (int c = 0; c < v.cols; ++c)
+        v.at(r, c) =
+            a[0].at(n == "flipud" ? v.rows - 1 - r : r, n == "fliplr" ? v.cols - 1 - c : c);
+    return v;
+  }
+  if (n == "not")
+    return unary([](C x) { return C(x == C{} ? 1 : 0); });
+  if (n == "and" || n == "or" || n == "xor") {
+    arity(2, 2);
+    if (n == "and" || n == "or")
+      return binary(n == "and" ? "&" : "|", a[0], a[1]);
+    Value left = a[0], right = a[1];
+    for (auto& z : left.d) z = C(z != C{} ? 1 : 0);
+    for (auto& z : right.d) z = C(z != C{} ? 1 : 0);
+    return binary("~=", left, right);
+  }
+  if (n == "bitand" || n == "bitor" || n == "bitxor") {
+    arity(2, 2);
+    Value v = binary("+", a[0], a[1]);
+    for (size_t i = 0; i < v.size(); ++i) {
+      C x = a[0].d[a[0].scalar() ? 0 : i], y = a[1].d[a[1].scalar() ? 0 : i];
+      need(x.imag() == 0 && y.imag() == 0, "Bit operations need real integers");
+      unsigned ix = integer(x.real(), 0, 16777215), iy = integer(y.real(), 0, 16777215);
+      v.d[i] = float(n == "bitand" ? ix & iy : n == "bitor" ? ix | iy : ix ^ iy);
+    }
+    return v;
+  }
+  if (n == "mod" || n == "rem") {
+    arity(2, 2);
+    Value v = binary("./", a[0], a[1]);
+    for (auto& x : v.d) x = n == "mod" ? std::floor(x.real()) : std::trunc(x.real());
+    return binary("-", a[0], binary(".*", v, a[1]));
+  }
+  if (n == "conv") {
+    arity(2, 2);
+    need(a[0].size() && a[1].size(), "conv: empty input");
+    Value v(1, a[0].size() + a[1].size() - 1);
+    for (size_t i = 0; i < a[0].size(); ++i) {
+      for (size_t j = 0; j < a[1].size(); ++j) v.d[i + j] += a[0].d[i] * a[1].d[j];
+      checkpoint();
+    }
+    return v;
+  }
+  if (n == "fft" || n == "ifft") {
+    arity(1, 2);
+    need(a[0].rows == 1 || a[0].cols == 1, "FFT supports vectors");
+    int count = a.size() == 2 ? integer(a[1].real(), 1) : a[0].size();
+    need(count > 0, "FFT input empty");
+    Value v(a[0].rows == 1 ? 1 : count, a[0].rows == 1 ? count : 1);
+    for (int k = 0; k < count; ++k) {
+      C z{};
+      for (int j = 0; j < std::min(count, int(a[0].size())); ++j) {
+        float angle = (n == "fft" ? -1 : 1) * 6.28318530718f * k * j / count;
+        z += a[0].d[j] * C(std::cos(angle), std::sin(angle));
+        if (j % 32 == 0)
+          checkpoint();
+      }
+      v.d[k] = n == "ifft" ? z / float(count) : z;
+    }
+    return v;
+  }
+  if (n == "filter") {
+    arity(3, 3);
+    need(a[0].size() && a[1].size() && a[1].d[0] != C{}, "filter: invalid coefficients");
+    Value y(a[2].rows, a[2].cols);
+    for (size_t k = 0; k < y.size(); ++k) {
+      C v{};
+      for (size_t j = 0; j < a[0].size() && j <= k; ++j) v += a[0].d[j] * a[2].d[k - j];
+      for (size_t j = 1; j < a[1].size() && j <= k; ++j) v -= a[1].d[j] * y.d[k - j];
+      y.d[k] = v / a[1].d[0];
+      checkpoint();
+    }
+    return y;
+  }
+  if (n == "tf") {
+    arity(2, 2);
+    need(a[0].size() && a[1].size() && a[1].d[0] != C{}, "tf: invalid coefficients");
+    need(a[0].size() <= a[1].size() && a[1].size() <= 9,
+         "tf requires proper SISO transfer, order <=8");
+    Value v;
+    v.transfer = true;
+    for (auto z : a[0].d) {
+      need(z.imag() == 0, "Real coefficients required");
+      v.num.push_back(z.real());
+    }
+    for (auto z : a[1].d) {
+      need(z.imag() == 0, "Real coefficients required");
+      v.den.push_back(z.real());
+    }
+    return v;
+  }
+  if (n == "step") {
+    arity(1, 2);
+    need(a[0].transfer, "step expects tf(num,den)");
+    Value times =
+        a.size() == 2 ? a[1] : call("linspace", {Value(C(0)), Value(C(10)), Value(C(201))});
+    if (times.scalar())
+      times = call("linspace", {Value(C(0)), times, Value(C(201))});
+    need(times.size() > 0 && times.d[0].real() == 0, "step time must start at zero");
+    int order = a[0].den.size() - 1;
+    float a0 = a[0].den[0];
+    std::vector<float> den = a[0].den, b(order + 1, 0), state(order, 0);
+    for (auto& v : den) v /= a0;
+    int offset = b.size() - a[0].num.size();
+    for (size_t k = 0; k < a[0].num.size(); ++k) b[k + offset] = a[0].num[k] / a0;
+    Value y(times.rows, times.cols);
+    auto deriv = [&](const std::vector<float>& x) {
+      std::vector<float> d(order);
+      for (int i = 0; i < order - 1; ++i) d[i] = x[i + 1];
+      if (order) {
+        d[order - 1] = 1;
+        for (int i = 0; i < order; ++i) d[order - 1] -= den[order - i] * x[i];
+      }
+      return d;
+    };
+    for (size_t k = 0; k < times.size(); ++k) {
+      if (k) {
+        float dt = times.d[k].real() - times.d[k - 1].real();
+        need(dt > 0 && std::isfinite(dt), "step time must increase");
+        float scale = 1;
+        for (auto z : den) scale = std::max(scale, std::abs(z));
+        double requested = std::ceil(double(dt) * double(scale) * 10.0);
+        need(std::isfinite(requested) && requested <= 2000, "step interval too large for system");
+        int sub = std::max(1, int(requested));
+        float h = dt / sub;
+        for (int q = 0; q < sub; ++q) {
+          auto k1 = deriv(state), tmp = state;
+          for (int i = 0; i < order; ++i) tmp[i] = state[i] + h * k1[i] / 2;
+          auto k2 = deriv(tmp);
+          for (int i = 0; i < order; ++i) tmp[i] = state[i] + h * k2[i] / 2;
+          auto k3 = deriv(tmp);
+          for (int i = 0; i < order; ++i) tmp[i] = state[i] + h * k3[i];
+          auto k4 = deriv(tmp);
+          for (int i = 0; i < order; ++i)
+            state[i] += h * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]) / 6;
+          checkpoint();
+        }
+      }
+      float z = b[0];
+      for (int i = 0; i < order; ++i) z += (b[order - i] - b[0] * den[order - i]) * state[i];
+      need(std::isfinite(z), "step response overflow");
+      y.d[k] = z;
+    }
+    outputs = {y, transpose(times, false)};
+    return y;
+  }
+  if (n == "roots") {
+    arity(1, 1);
+    int count = a[0].size() - 1;
+    need(count >= 1 && count <= 12 && a[0].d[0] != C{}, "roots: degree 1..12");
+    Value v(count, 1);
+    float radius = 1;
+    for (size_t i = 1; i < a[0].size(); ++i)
+      radius = std::max(radius, 1 + std::abs(a[0].d[i] / a[0].d[0]));
+    for (int i = 0; i < count; ++i) v.d[i] = std::polar(radius, 6.2831853f * i / count + 0.13f);
+    for (int pass = 0; pass < 150; ++pass) {
+      float err = 0;
+      for (int i = 0; i < count; ++i) {
+        C z = a[0].d[0];
+        for (size_t j = 1; j < a[0].size(); ++j) z = z * v.d[i] + a[0].d[j];
+        C d = a[0].d[0];
+        for (int j = 0; j < count; ++j)
+          if (i != j)
+            d *= v.d[i] - v.d[j];
+        if (std::abs(d) < 1e-20f)
+          d = C(1e-20f);
+        C change = z / d;
+        v.d[i] -= change;
+        err = std::max(err, std::abs(change));
+      }
+      checkpoint();
+      if (err < 1e-5f)
+        break;
+    }
+    return v;
+  }
+  if (n == "polyval") {
+    arity(2, 2);
+    Value v = a[1];
+    for (auto& x : v.d) {
+      C z{};
+      for (auto c : a[0].d) z = z * x + c;
+      x = z;
+    }
+    return v;
+  }
+  if (n == "double" || n == "char") {
+    arity(1, 1);
+    if (a[0].symbolic)
+      return Value(a[0].one());
+    Value v = a[0];
+    v.text = n == "char";
+    return v;
+  }
+  if (n == "upper" || n == "lower") {
+    arity(1, 1);
+    Value v = a[0];
+    v.text = true;
+    for (auto& x : v.d)
+      x = float(n == "upper" ? std::toupper(int(x.real())) : std::tolower(int(x.real())));
+    return v;
+  }
+  if (n == "strcat") {
+    std::string s;
+    for (auto& v : a) {
+      std::string part = v.string();
+      while (!part.empty() && part.back() == ' ') part.pop_back();
+      s += part;
+    }
+    return Value::str(s);
+  }
+  if (n == "num2str") {
+    arity(1, 2);
+    return Value::str(format(a[0]));
+  }
+  if (n == "str2num" || n == "str2double") {
+    arity(1, 1);
+    return evaluate(lex(a[0].string()));
+  }
+  if (n == "dec2bin" || n == "dec2hex" || n == "dec2base") {
+    arity(n == "dec2base" ? 2 : 1, n == "dec2base" ? 3 : 2);
+    int base = n == "dec2bin" ? 2 : n == "dec2hex" ? 16 : integer(a[1].real(), 2, 36);
+    int minwidth = a.size() > size_t(n == "dec2base" ? 2 : 1) ? integer(a.back().real(), 0, 32) : 0;
+    std::vector<std::string> lines;
+    int width = minwidth;
+    for (auto z : a[0].d) {
+      need(z.imag() == 0 && z.real() >= 0 && z.real() <= 16777215 &&
+               z.real() == std::floor(z.real()),
+           "Base conversion expects integer 0..16777215");
+      unsigned x = z.real();
+      std::string s;
+      do {
+        s = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"[x % base] + s;
+        x /= base;
+      } while (x);
+      width = std::max(width, int(s.size()));
+      lines.push_back(s);
+    }
+    Value v(lines.size(), width);
+    v.text = true;
+    for (int r = 0; r < v.rows; ++r) {
+      std::string s(width - lines[r].size(), '0');
+      s += lines[r];
+      for (int c = 0; c < width; ++c) v.at(r, c) = float(s[c]);
+    }
+    return v;
+  }
+  if (n == "bin2dec" || n == "hex2dec" || n == "base2dec") {
+    arity(n == "base2dec" ? 2 : 1, n == "base2dec" ? 2 : 1);
+    int base = n == "bin2dec" ? 2 : n == "hex2dec" ? 16 : integer(a[1].real(), 2, 36);
+    Value v(a[0].rows, 1);
+    for (int r = 0; r < a[0].rows; ++r) {
+      float z = 0;
+      for (int c = 0; c < a[0].cols; ++c) {
+        int ch = std::toupper(int(a[0].at(r, c).real())),
+            digit = ch >= 'A' ? ch - 'A' + 10 : ch - '0';
+        need(digit >= 0 && digit < base, "Invalid base digit");
+        z = z * base + digit;
+      }
+      v.d[r] = z;
+    }
+    return v;
+  }
+  if (n == "disp") {
+    arity(1, 1);
+    if (output)
+      output(format(a[0]) + "\n");
+    return Value();
+  }
+  if (n == "fprintf") {
+    arity(1, 20);
+    need(a[0].text, "fprintf format must be text");
+    std::string f = a[0].string(), s;
+    size_t arg = 1, element = 0;
+    for (size_t i = 0; i < f.size(); ++i) {
+      if (f[i] == '\\' && i + 1 < f.size()) {
+        char c = f[++i];
+        s += c == 'n' ? '\n' : c == 't' ? '\t' : c;
+        continue;
+      }
+      if (f[i] != '%') {
+        s += f[i];
+        continue;
+      }
+      size_t start = i;
+      if (i + 1 < f.size() && f[i + 1] == '%') {
+        s += '%';
+        ++i;
+        continue;
+      }
+      ++i;
+      while (i < f.size() && (std::isdigit(f[i]) || f[i] == '.' || f[i] == '-' || f[i] == '+')) ++i;
+      need(i < f.size(), "Invalid fprintf format");
+      while (arg < a.size() && element >= a[arg].size()) {
+        ++arg;
+        element = 0;
+      }
+      need(arg < a.size(), "Not enough fprintf values");
+      char conv = f[i];
+      need(conv == 'f' || conv == 'g' || conv == 'e' || conv == 'd' || conv == 's',
+           "Unsupported fprintf format");
+      std::string spec = f.substr(start, i - start + 1);
+      need(spec.size() < 12, "Format too long");
+      int field = 0;
+      for (char ch : spec) {
+        if (std::isdigit(static_cast<unsigned char>(ch))) {
+          field = field * 10 + (ch - '0');
+          need(field <= 80, "fprintf width/precision limit: 80");
+        } else
+          field = 0;
+      }
+      char buf[256];
+      if (conv == 's') {
+        snprintf(buf, sizeof buf, "%s", a[arg].string().c_str());
+        element = a[arg].size();
+      } else if (conv == 'd')
+        snprintf(buf, sizeof buf, spec.c_str(), int(a[arg].d[element++].real()));
+      else
+        snprintf(buf, sizeof buf, spec.c_str(), double(a[arg].d[element++].real()));
+      s += buf;
+      need(s.size() < 4096, "Output limit");
+    }
+    if (output)
+      output(s);
+    return Value(C(s.size()));
+  }
+  if (n == "input") {
+    arity(1, 2);
+    need(bool(input), "Interactive input unavailable");
+    Value v = input(a[0].string());
+    return v;
+  }
+  if (n == "assert") {
+    arity(1, 2);
+    need(a[0].truth(), a.size() > 1 ? a[1].string() : "Assertion failed");
+    return Value();
+  }
+  if (n == "plot" || n == "stem") {
+    arity(1, 18);
+    if (!plot.hold)
+      plot.curves.clear();
+    size_t p = 0;
+    while (p < a.size()) {
+      need(!a[p].text, "plot expects numeric vectors");
+      Value x, y;
+      std::string style;
+      if (p + 1 < a.size() && !a[p + 1].text) {
+        x = a[p++];
+        y = a[p++];
+        need(x.size() == y.size(), "Plot lengths differ");
+      } else {
+        y = a[p++];
+        x = Value(y.rows, y.cols);
+        for (size_t i = 0; i < x.size(); ++i) x.d[i] = float(i + 1);
+      }
+      if (p < a.size() && a[p].text)
+        style = a[p++].string();
+      need(plot.curves.size() < 8, "Plot limit: 8 curves");
+      Curve c;
+      c.stem = n == "stem";
+      c.style = style;
+      for (size_t i = 0; i < y.size(); ++i) {
+        c.x.push_back(x.d[i].real());
+        c.y.push_back(y.d[i].real());
+      }
+      need(plot.points() + c.x.size() <= 8192, "Figure point limit: 8192");
+      plot.curves.push_back(std::move(c));
+    }
+    return Value();
+  }
+  if (n == "title" || n == "xlabel" || n == "ylabel") {
+    arity(1, 1);
+    (n == "title" ? plot.title : n == "xlabel" ? plot.xlabel : plot.ylabel) = a[0].string();
+    return Value();
+  }
+  if (n == "hold" || n == "grid") {
+    arity(1, 1);
+    (n == "hold" ? plot.hold : plot.grid) = a[0].text ? a[0].string() == "on" : a[0].truth();
+    return Value();
+  }
+  if (n == "figure" || n == "clf") {
+    arity(0, 1);
+    plot.clear();
+    plot.hold = false;
+    return Value();
+  }
+  if (n == "axis") {
+    arity(1, 1);
+    if (a[0].text) {
+      plot.manual = false;
+      return Value();
+    }
+    need(a[0].size() == 4, "axis needs [xmin xmax ymin ymax]");
+    plot.xmin = a[0].d[0].real();
+    plot.xmax = a[0].d[1].real();
+    plot.ymin = a[0].d[2].real();
+    plot.ymax = a[0].d[3].real();
+    need(plot.xmax > plot.xmin && plot.ymax > plot.ymin, "Invalid axis bounds");
+    plot.manual = true;
+    return Value();
+  }
+  if (n == "legend") {
+    arity(1, 8);
+    plot.legend.clear();
+    for (const auto& label : a) plot.legend.push_back(label.string());
+    return Value();
+  }
+  if (n == "subplot") {
+    arity(3, 3);
+    std::vector<int> indices;
+    for (auto z : a[2].d) indices.push_back(integer(z.real(), 1, 4));
+    plot.subplot(integer(a[0].real(), 1, 4), integer(a[1].real(), 1, 4), indices);
+    return Value();
+  }
+  if (n == "clc")
+    return Value();
+  if (readFile) {
+    std::string source = readFile(n + ".m");
+    if (!source.empty()) {
+      need(callDepth < 4, "Function recursion limit");
+      auto st = statements(source);
+      need(!st.empty() && st[0].t[0].s == "function", "Not a function file: " + n);
+      auto h = st[0].t;
+      size_t eq = 0;
+      for (; eq < h.size() && h[eq].s != "="; ++eq) {
+      }
+      need(eq < h.size(), "Function needs named output");
+      std::vector<std::string> names;
+      for (size_t i = 1; i < eq; ++i)
+        if (identifier(h[i]))
+          names.push_back(h[i].s);
+      std::vector<std::string> params;
+      for (size_t i = eq + 3; i < h.size(); ++i)
+        if (identifier(h[i]))
+          params.push_back(h[i].s);
+      need(params.size() == a.size(), "Function input count mismatch");
+      auto saved = std::move(vars);
+      vars.clear();
+      for (size_t i = 0; i < a.size(); ++i) vars[params[i]] = a[i];
+      ++callDepth;
+      std::vector<Value> result;
+      try {
+        size_t last = st.size();
+        int blocks = 0;
+        for (size_t k = 1; k < st.size(); ++k) {
+          const auto& command = st[k].t[0].s;
+          if (command == "for" || command == "while" || command == "if")
+            ++blocks;
+          if (command == "end") {
+            if (blocks == 0) {
+              last = k;
+              break;
+            }
+            --blocks;
+          }
+        }
+        execute(st, 1, last);
+        for (auto& name : names) {
+          need(vars.count(name), "Function output not assigned");
+          result.push_back(vars.at(name));
+        }
+      } catch (...) {
+        vars = std::move(saved);
+        --callDepth;
+        throw;
+      }
+      vars = std::move(saved);
+      --callDepth;
+      outputs = result;
+      return result.empty() ? Value() : result[0];
+    }
+  }
+  throw Error("Unsupported function: " + n);
+}
+std::vector<Engine::Stmt> Engine::statements(const std::string& source) {
+  auto t = lex(source);
+  std::vector<Stmt> s;
+  Stmt current;
+  int bracket = 0, paren = 0;
+  for (auto tok : t) {
+    if (tok.s == "[" && !tok.string)
+      ++bracket;
+    if (tok.s == "]" && !tok.string)
+      --bracket;
+    if (tok.s == "(" && !tok.string)
+      ++paren;
+    if (tok.s == ")" && !tok.string)
+      --paren;
+    need(bracket >= 0 && paren >= 0, "Unmatched delimiter");
+    bool separator = !tok.string && bracket == 0 && paren == 0 &&
+                     (tok.s == ";" || tok.s == "\n" || tok.s == ",");
+    if (separator) {
+      if (current.t.size()) {
+        current.quiet = tok.s == ";";
+        s.push_back(std::move(current));
+        current = Stmt{};
+      }
+    } else if (tok.s != "\n" || bracket > 0)
+      current.t.push_back(tok);
+  }
+  need(bracket == 0 && paren == 0, "Unclosed delimiter");
+  if (current.t.size())
+    s.push_back(std::move(current));
+  return s;
+}
+void Engine::assign(const std::vector<Token>& lhs, const Value& v) {
+  need(lhs.size() && identifier(lhs[0]), "Invalid assignment target");
+  std::string name = lhs[0].s;
+  if (lhs.size() == 1) {
+    vars[name] = v;
+    return;
+  }
+  need(vars.count(name), "Indexed assignment needs existing array");
+  need(lhs[1].s == "(" && lhs.back().s == ")", "Invalid indexed assignment");
+  Value& target = vars.at(name);
+  std::vector<std::vector<Token>> parts(1);
+  int nesting = 0;
+  for (size_t i = 2; i + 1 < lhs.size(); ++i) {
+    auto tok = lhs[i];
+    if (tok.s == "(" || tok.s == "[")
+      ++nesting;
+    if (tok.s == ")" || tok.s == "]")
+      --nesting;
+    if (tok.s == "," && nesting == 0)
+      parts.emplace_back();
+    else
+      parts.back().push_back(tok);
+  }
+  need(parts.size() <= 2, "Too many indices");
+  std::vector<Value> idx;
+  for (size_t dim = 0; dim < parts.size(); ++dim) {
+    int limit = parts.size() == 1 ? target.size() : dim == 0 ? target.rows : target.cols;
+    auto tokens = parts[dim];
+    for (auto& tok : tokens)
+      if (tok.s == "end")
+        tok.s = std::to_string(limit);
+    Value index;
+    if (tokens.size() == 1 && tokens[0].s == ":") {
+      index = Value(1, limit);
+      for (int i = 0; i < limit; ++i) index.d[i] = float(i + 1);
+    } else
+      index = evaluate(tokens);
+    for (auto x : index.d)
+      need(x.imag() == 0 && x.real() >= 1 && x.real() <= limit && std::floor(x.real()) == x.real(),
+           "Assignment index out of bounds");
+    idx.push_back(index);
+  }
+  size_t count = idx[0].size() * (idx.size() == 2 ? idx[1].size() : 1);
+  need(v.scalar() || v.size() == count, "Assignment dimensions disagree");
+  if (idx.size() == 1) {
+    for (size_t i = 0; i < count; ++i) {
+      int k = int(idx[0].d[i].real()) - 1;
+      target.at(k % target.rows, k / target.rows) = v.scalar() ? v.d[0] : v.linear(i);
+    }
+  } else {
+    for (size_t c = 0; c < idx[1].size(); ++c)
+      for (size_t r = 0; r < idx[0].size(); ++r)
+        target.at(int(idx[0].d[r].real()) - 1, int(idx[1].d[c].real()) - 1) =
+            v.scalar() ? v.d[0] : v.linear(c * idx[0].size() + r);
+  }
+}
+Engine::Flow Engine::execute(const std::vector<Stmt>& s, size_t first, size_t last) {
+  if (guard)
+    guard();
+  need(++depth <= 8, "Block nesting limit");
+  struct Guard {
+    int& n;
+    ~Guard() {
+      --n;
+    }
+  } guard{depth};
+  for (size_t pc = first; pc < last; ++pc) {
+    checkpoint();
+    const auto& t = s[pc].t;
+    const std::string& cmd = t[0].s;
+    try {
+      if (cmd == "for" || cmd == "while" || cmd == "if") {
+        size_t finish = pc + 1;
+        int level = 1;
+        std::vector<size_t> branches{pc};
+        for (; finish < last; ++finish) {
+          auto w = s[finish].t[0].s;
+          if (w == "if" || w == "for" || w == "while")
+            ++level;
+          if (w == "end" && !--level)
+            break;
+          if (level == 1 && (w == "else" || w == "elseif"))
+            branches.push_back(finish);
+        }
+        need(finish < last, "Missing end for " + cmd);
+        if (cmd == "for") {
+          need(t.size() > 3 && t[2].s == "=" && identifier(t[1]), "for syntax: for k = values");
+          Value list = evaluate(std::vector<Token>(t.begin() + 3, t.end()));
+          for (int c = 0; c < list.cols; ++c) {
+            Value column(list.rows, 1);
+            for (int r = 0; r < list.rows; ++r) column.d[r] = list.at(r, c);
+            vars[t[1].s] = column;
+            Flow f = execute(s, pc + 1, finish);
+            if (f == Return)
+              return f;
+            if (f == Break)
+              break;
+          }
+        } else if (cmd == "while") {
+          std::vector<Token> cond(t.begin() + 1, t.end());
+          while (evaluate(cond).truth()) {
+            checkpoint();
+            Flow f = execute(s, pc + 1, finish);
+            if (f == Return)
+              return f;
+            if (f == Break)
+              break;
+          }
+        } else {
+          branches.push_back(finish);
+          for (size_t b = 0; b + 1 < branches.size(); ++b) {
+            const auto& bt = s[branches[b]].t;
+            bool yes =
+                bt[0].s == "else" || evaluate(std::vector<Token>(bt.begin() + 1, bt.end())).truth();
+            if (yes) {
+              Flow f = execute(s, branches[b] + 1, branches[b + 1]);
+              if (f != Normal)
+                return f;
+              break;
+            }
+          }
+        }
+        pc = finish;
+        continue;
+      }
+      if (cmd == "end" || cmd == "else" || cmd == "elseif")
+        throw Error("Unexpected " + cmd);
+      if (cmd == "break")
+        return Break;
+      if (cmd == "continue")
+        return Continue;
+      if (cmd == "return")
+        return Return;
+      if (cmd == "syms") {
+        need(t.size() > 1, "syms requires names");
+        for (size_t k = 1; k < t.size(); ++k) {
+          need(identifier(t[k]), "Invalid symbol name");
+          vars[t[k].s] = symbolicValue(sym::variable(t[k].s));
+        }
+        continue;
+      }
+      if (cmd == "clear") {
+        if (t.size() == 1)
+          vars.clear();
+        else
+          for (size_t i = 1; i < t.size(); ++i) vars.erase(t[i].s);
+        continue;
+      }
+      if (cmd == "clc")
+        continue;
+      if (cmd == "who" || cmd == "whos") {
+        if (output)
+          for (auto& kv : vars)
+            output(kv.first + "  " + std::to_string(kv.second.rows) + "x" +
+                   std::to_string(kv.second.cols) + "\n");
+        continue;
+      }
+      if ((cmd == "hold" || cmd == "grid") && t.size() == 2 && identifier(t[1])) {
+        call(cmd, {Value::str(t[1].s)});
+        continue;
+      }
+      if ((cmd == "figure" || cmd == "clf") && t.size() == 1) {
+        call(cmd, {});
+        continue;
+      }
+      size_t eq = 0;
+      for (; eq < t.size(); ++eq)
+        if (t[eq].s == "=" && !t[eq].string)
+          break;
+      if (eq < t.size()) {
+        need(eq > 0, "Missing assignment target");
+        outputs.clear();
+        Value v = evaluate(std::vector<Token>(t.begin() + eq + 1, t.end()));
+        if (t[0].s == "[") {
+          std::vector<std::string> names;
+          for (size_t i = 1; i < eq; ++i)
+            if (identifier(t[i]))
+              names.push_back(t[i].s);
+          need(outputs.size() >= names.size(), "Function has too few outputs");
+          for (size_t i = 0; i < names.size(); ++i) vars[names[i]] = outputs[i];
+        } else
+          assign(std::vector<Token>(t.begin(), t.begin() + eq), v);
+        if (!s[pc].quiet && output)
+          output(t[0].s + " =\n" + format(v) + "\n");
+      } else {
+        if (t.size() == 1 && identifier(t[0]) && !vars.count(cmd) && readFile) {
+          std::string source = readFile(cmd + ".m");
+          if (!source.empty()) {
+            auto child = statements(source);
+            Flow flow = execute(child, 0, child.size());
+            if (flow != Normal)
+              return flow;
+            continue;
+          }
+        }
+        Value v = evaluate(t);
+        if (v.size() && !s[pc].quiet) {
+          vars["ans"] = v;
+          if (output)
+            output(format(v) + "\n");
+        } else if (t.size() == 1 && identifier(t[0])) {
+          std::string source = readFile ? readFile(cmd + ".m") : "";
+          if (!source.empty())
+            execute(statements(source), 0, statements(source).size());
+        }
+      }
+      size_t cells = 0;
+      for (auto& kv : vars) cells += kv.second.size();
+      need(vars.size() <= 96 && cells <= 8192, "Workspace memory limit");
+    } catch (const Error& e) {
+      throw Error("Line " + std::to_string(t[0].line) + ": " + e.what());
+    }
+  }
+  return Normal;
+}
+void Engine::run(const std::string& script, bool reset) {
+  need(script.size() <= MAX_SCRIPT, "Script exceeds 16 KiB");
+  steps = 0;
+  depth = 0;
+  if (reset) {
+    vars.clear();
+    plot.clear();
+    plot.hold = false;
+  }
+  auto s = statements(script);
+  Flow f = execute(s, 0, s.size());
+  need(f != Break && f != Continue, "break/continue outside loop");
+}
+}  // namespace mm

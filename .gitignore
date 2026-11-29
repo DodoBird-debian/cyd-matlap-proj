@@ -1,0 +1,8 @@
+.pio/
+.venv/
+tmp/
+__pycache__/
+
+# Local lab-manual reference inputs
+/only first 7 exp.pdf
+/docs/lab-manual.txt

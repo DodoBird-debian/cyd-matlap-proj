@@ -1,0 +1,25 @@
+clear;
+syms x y k
+p=expand((x+2)^3); assert(double(subs(p,x,3))==125);
+q=simplify((x^2-9)/(x-3)); assert(double(subs(q,x,4))==7);
+r=x*y+y^2; assert(double(subs(subs(r,y,2),x,3))==10);
+r2=subs(r,x,y); assert(double(subs(r2,y,3))==18);
+s=solve(x^2-6*x+7); assert(max(abs(s.^2-6*s+7))<0.0001);
+[xs,ys]=solve(x^2+y^2-25,x-y-1,x,y);
+assert(max(abs(xs.^2+ys.^2-25))<0.0001); assert(max(abs(xs-ys-1))<0.0001);
+t=solve(sin(x)+x-1); assert(abs(sin(t)+t-1)<0.0001);
+f=x^4-2*x^2+5; d1=diff(f); d2=diff(f,2);
+assert(double(subs(d1,x,1))==0); assert(double(subs(d2,x,2))==44);
+f=x^3*y^2; mixed=diff(diff(f,x),y); assert(double(subs(subs(mixed,x,2),y,3))==72);
+assert(int(3*x^2+2,x,0,2)==12);
+assert(abs(int(int(x+y,y,0,x),x,0,1)-0.5)<0.0001);
+assert(abs(limit(sin(2*x)/x,x,0)-2)<0.0001);
+assert(abs(limit((x^2-4)/(x-2),x,2)-4)<0.0001);
+assert(limit(abs(x-1)/(x-1),x,1,'right')==1);
+assert(limit(abs(x-1)/(x-1),x,1,'left')==-1);
+assert(abs(limit((3*x^2+1)/(x^2+5),x,Inf)-3)<0.0001);
+assert(symsum(k^3,k,1,4)==100); assert(abs(symsum(1/3^k,k,0,Inf)-1.5)<0.0001);
+q=2*(1-exp(-3*x)); current=diff(q,x); assert(abs(double(subs(current,x,0))-6)<0.0001);
+assert(abs(int(exp(-2*x),x,0,1)-(1-exp(-2))/2)<0.0001);
+P=@(R) 100*R./(5+R).^2; assert(abs(P(3)-4.6875)<0.0001); assert(max(abs(P([0 5])-[0 5]))<0.0001);
+disp('Symbolic and anonymous function tests OK');

@@ -1,0 +1,128 @@
+# CYD MiniMat
+
+Standalone C++ firmware for the **ESP32-2432S024R 2.4-inch CYD**, with an ILI9341 320×240 landscape display, XPT2046 resistive touch, a script editor, plots, and a MATLAB R2011-style mini-interpreter. No Octave, network connection, or computer is needed after flashing.
+
+## Use the board
+
+- The editor opens with the RC charging example. Tap **RUN** for a plot and **BACK** to edit again. **TEXT/PLOT** switches the result display.
+- Tap a line to position the cursor. The bottom keyboard has **123/ABC**, **shift**, space, delete, enter, and cursor controls. **PgUp/PgDn** move through the script; long lines scroll with the cursor.
+- **MENU** contains Save, Save as, Load, Pre-burned Labs, Clear, Touch calibration, and Help. The 10 lab examples are always available from firmware; their `.m` files and the helper function are installed into LittleFS on first boot. Existing files are preserved.
+- Edits get a separate recovery autosave after 2.5 seconds. **Save** writes the named script. **Save as** allows a new filename; Enter confirms it. The last recovery buffer survives resets.
+- If taps are offset, choose **MENU → Touch calibration** and tap the four crosses with a stylus. Calibration is saved in NVS. The initial mapping uses typical raw endpoints 200–3800.
+- `input('Prompt')` opens the keyboard during execution. Enter submits a MATLAB expression; the top-right button cancels. Serial can supply the value too. During other execution, the top-right Stop button cancels.
+
+## USB Serial, 115200 baud
+
+Commands are uppercase and line oriented. Script filenames are case sensitive; `.m` is added when omitted.
+
+| Command | Result |
+| --- | --- |
+| `HELP` | Command summary |
+| `LIST` | List saved scripts |
+| `LOAD lab03_plotting` | Load into editor and print its source |
+| `SAVE myscript` | Save editor under that name |
+| `RUN` | Run editor and display plot or console |
+| `REMOVE name` | Delete a saved `.m` file (bundled labs are restored on a later boot) |
+| `BEGIN` | Receive a replacement editor buffer, terminated by `.END` |
+| `PUT myscript` | Receive and save a script, terminated by `.END` |
+| `.ABORT` | Abort a pending upload |
+| `STOP` or Ctrl-C | Stop execution or a pending input |
+| `BUFFER` | Print the current editor buffer |
+| `TEST` | Run all 10 firmware lab examples and report heap/stack usage |
+| `STATUS` | Report heap, stack margin, current file, and filesystem status |
+| `EDITOR` | Return to the editor |
+| any MATLAB expression | Execute in the current interpreter workspace |
+
+Example upload:
+
+```text
+PUT hello
+x=linspace(0,2*pi,100);
+plot(x,sin(x)); grid on;
+title('Hello CYD'); xlabel('Radians'); ylabel('sin(x)');
+.END
+RUN
+```
+
+Host helper (requires `pyserial`):
+
+```bash
+.venv/bin/python tools/minimat.py upload data/lab03_plotting.m --run
+.venv/bin/python tools/minimat.py command TEST
+.venv/bin/python tools/minimat.py command 'disp(fft([1 2 3 4]))'
+```
+
+Diagnostics: `TAP x y` injects an event into the same dispatcher used by physical touch; `TOUCH` reports raw XPT2046 readings; `SCREEN` emits a binary PPM read directly from LCD memory. `tools/capture.py` saves that PPM.
+
+## Interpreter
+
+| Area | Implemented |
+| --- | --- |
+| Arrays | Real/complex scalars and 2D matrices; `[1 2;3 4]`; whitespace/comma concatenation; one-based column-major indexing; `A(:,end)`; submatrix indexing and indexed assignment to existing arrays |
+| Operators | `+ - * .* / ./ \ .\ ^ .^ ' .' :`; unary signs, comparisons, `& \| ~ && \|\|` |
+| Construction | `linspace zeros ones eye rand reshape size length numel` |
+| Maths | `sin cos tan exp sqrt log log10 abs angle real imag conj complex round fix floor ceil mod rem inv roots polyval` |
+| Data | `sum mean min max median std sort diag tril triu fliplr flipud any all` |
+| Scripts | `%` comments, `...` continuation, semicolon suppression, `clear clc who whos`, `disp fprintf input assert` |
+| Control flow | Nested `for`, `while`, `if/elseif/else/end`, `break`, `continue`, `return` |
+| Functions | Named `.m` functions with private workspaces and multiple outputs; single-expression anonymous `@(x)` functions |
+| Text/bits | Character arrays; `strcat double char upper lower num2str str2num str2double`; binary/hex/general-base conversion; `and or xor not bitand bitor bitxor` |
+| Signals/control | Vector `conv fft ifft filter`; continuous-time proper real SISO `tf` and `step` |
+| Plotting | `plot stem hold on/off grid on/off title xlabel ylabel figure clf axis legend subplot`; up to four subplot cells, including rectangular spans such as `subplot(2,2,3:4)` |
+| Symbolic subset | `syms expand simplify subs solve diff int limit symsum`; polynomial/elementary expressions and the guided symbolic examples in experiments 8–9 |
+
+Plots auto-scale finite values, clip lines to axes, include zero for stems, and support MATLAB color/style strings and legends. The compact screen uses solid lines and circular markers; dash patterns are not reproduced.
+
+This is a bounded educational subset, **not full MATLAB or its toolboxes**:
+
+- Numeric matrices use `complex<float>`; use tolerances around `1e-4` rather than the manual's desktop-double `1e-10` checks. Symbolic expression evaluation uses double precision internally; final numeric arrays remain floats.
+- Each array: 2048 elements. Workspace: 8192 elements and 96 names. Script: 16 KiB. Figure: 8192 points, eight curves per axes, four subplot cells. Limits produce diagnostics.
+- Expression nesting: 12; executing blocks: 8; function call depth: 4. A separate hardware stack-headroom check can stop a deeply combined expression sooner. Execution stops after 200,000 checkpoints; Stop remains available through cooperative callbacks.
+- Matrix division solves square nonsingular systems. Matrix powers require square arrays and integer exponents from -64 to 64. There is no automatic array growth or implicit expansion beyond scalars.
+- FFT/IFFT use a bounded direct DFT, support arbitrary vector lengths and optional transform length, and are intended for short lab signals. `filter` starts with zero state.
+- `tf` accepts proper real continuous-time SISO systems of order at most eight. `step` uses a subdivided RK4 controllable-canonical realization and requires increasing time samples starting at zero. It is not a general Control System Toolbox implementation.
+- Symbolic algebra limits polynomial degree to 16 and expanded terms to 128. `solve` handles one-variable polynomials (numeric roots), Newton iteration for elementary equations, and two-equation systems where the second equation is linear in the second variable. Elementary polynomial/trigonometric/exponential integrals, convergent sampled limits, and bounded series are supported. Unsupported algebra raises an error instead of inventing an answer.
+- A single current figure is retained; `figure` starts a fresh figure. There is no desktop window manager, symbolic toolbox package, cells/structs, objects, or arbitrary MATLAB toolbox support.
+
+## Built-in labs
+
+1. Creating/indexing vectors and matrices
+2. Statistics, sorting, and array operators
+3. RC circuit plots
+4. Complex RLC impedance and power factor
+5. Decisions and formatted script output
+6. Loops and a two-output function
+7. Text, ASCII, bases, and bit masks
+8. Linear systems, roots, symbolic algebra, and anonymous functions
+9. Symbolic/numerical derivatives, integrals, limits, and series
+10. Communication signals, moving-average filter, FFT round trip, convolution, and transfer-function step response
+
+The examples are adaptations of the project's laboratory manual, with assertions for their expected results. They do not reproduce every exercise in the manual.
+
+## Build and flash
+
+```bash
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python platformio pyserial
+python3 tools/embed_labs.py
+.venv/bin/pio run
+.venv/bin/pio run -t upload --upload-port /dev/ttyUSB0
+.venv/bin/pio device monitor --baud 115200
+```
+
+The compiled firmware embeds the labs, so `uploadfs` is unnecessary. Do not use `uploadfs` on a board containing scripts you want to keep: it replaces the filesystem. A blank filesystem is formatted on first mount; normal boots preserve files. The partition table reserves two 1.875 MiB application slots and 192 KiB for LittleFS.
+
+The pin profile is specifically for the 2.4-inch **S024R**, not the common 2.8-inch S028R. Display/touch share HSPI: SCLK 14, MOSI 13, MISO 12; TFT CS 15, DC 2, no reset GPIO; XPT2046 CS 33, IRQ 36; backlight 27. TFT_eSPI uses its alternative ILI9341 initialization. The shared-bus adapter restores full duplex before XPT2046 reads because TFT_eSPI sets transmit-only mode during drawing. The pin map follows the [Sunton board definition](https://github.com/rzeldent/platformio-espressif32-sunton/blob/main/esp32-2432S024R.json).
+
+Compiled application and merged flash images are in `output/firmware/`; address instructions are included there.
+
+## Verification
+
+```bash
+./tools/test_native.sh
+.venv/bin/python tools/verify_board.py
+```
+
+Native tests use AddressSanitizer and UndefinedBehaviorSanitizer, numerical residual checks, symbolic examples, user functions, control flow, resource-limit/error recovery checks, and 3000 malformed scripts. Hardware verification installs and reads back the `.m` files, executes every lab from LittleFS, repeats the ROM suite, exercises keyboard/menu dispatch, saving/loading, input, cancellation, and recovery from errors. **The hardware verifier overwrites the named bundled lab files and creates test scripts.** Close serial monitors before running it.
+
+The [verification report](docs/verification/README.md) links the test output, firmware hashes, and LCD readbacks. LCD memory readback verifies rendered content; injected taps exercise firmware event routing. These do not substitute for physically pressing the resistive panel with a stylus.
