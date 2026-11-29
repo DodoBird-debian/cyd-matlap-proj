@@ -317,11 +317,35 @@ bool writeText(const std::string& name, const std::string& s) {
   }
   return LittleFS.rename(tmp.c_str(), path.c_str());
 }
+bool recoveryPending() {
+  return preview.active ? preview.dirty : dirty;
+}
+bool saveRecovery() {
+  const auto& source = preview.active ? preview.source : editor;
+  const auto& name = preview.active ? preview.name : filename;
+  bool saved = writeText("autosave.m", source) && writeText("last.txt", name);
+  if (preview.active)
+    preview.dirty = !saved;
+  else
+    dirty = !saved;
+  return saved;
+}
 void logText(const std::string& s) {
   Serial.print(s.c_str());
   consoleText += s;
   if (consoleText.size() > 6000)
     consoleText.erase(0, consoleText.size() - 6000);
+}
+bool saveBeforeExecution() {
+  if (!recoveryPending())
+    return true;
+  auto previous = phase;
+  setPhase(device::Phase::Saving);
+  bool saved = saveRecovery();
+  setPhase(previous);
+  if (!saved)
+    logText("[WARN] Recovery save failed; edits remain in RAM only.\n");
+  return saved;
 }
 void text(int x, int y, const std::string& s, uint16_t fg = INK, uint16_t bg = BG, int font = 1) {
   tft.setTextColor(fg, bg);
@@ -929,7 +953,7 @@ void loadScript(const std::string& name, const std::string& source, bool readOnl
   status = "Loaded " + name;
   view = Editor;
   setPhase(device::Phase::Ready);
-  if (!writeText("autosave.m", editor) || !writeText("last.txt", filename)) {
+  if (!saveRecovery()) {
     status = "Loaded; recovery save failed";
     setPhase(device::Phase::Error);
   }
@@ -946,7 +970,7 @@ void saveCurrent() {
     setPhase(device::Phase::Error);
     return;
   }
-  if (writeText("autosave.m", editor) && writeText("last.txt", filename)) {
+  if (saveRecovery()) {
     status = "Saved " + filename;
     dirty = false;
     setPhase(device::Phase::Success);
@@ -1557,13 +1581,15 @@ void runScript(bool reset) {
   draw();
   header("RUNNING / tap STOP", "STOP");
   uint32_t start = millis();
+  bool recoverySaved = true;
   try {
     errorNavigable = false;
     plotTools.reset();
+    recoverySaved = saveBeforeExecution();
     engine.run(editor, reset, filename);
     status = "Done in " + std::to_string(millis() - start) + " ms";
     logText("\n[OK] " + status + " heap=" + std::to_string(ESP.getFreeHeap()) + "\n");
-    showConsole = !engine.plot.hasData();
+    showConsole = !recoverySaved || !engine.plot.hasData();
     setPhase(device::Phase::Success);
   } catch (const mm::Error& e) {
     setPhase(cancelRun ? device::Phase::Stopped : device::Phase::Error);
@@ -1592,10 +1618,21 @@ void selfTest() {
   setPhase(device::Phase::Running);
   running = true;
   consoleText.clear();
+  consoleScroll = 0;
   cancelRun = false;
   view = Result;
   showConsole = true;
   draw();
+  bool recoverySaved = true;
+  try {
+    recoverySaved = saveBeforeExecution();
+  } catch (const std::exception& error) {
+    logText(std::string("[ERROR] Cannot protect editor: ") + error.what() + "\n");
+    setPhase(device::Phase::Error);
+    running = false;
+    draw();
+    return;
+  }
   int passed = 0;
   uint32_t startHeap = ESP.getFreeHeap();
   for (int i = 0; i < LAB_COUNT; ++i) {
@@ -1621,6 +1658,10 @@ void selfTest() {
   logText("TEST SUMMARY " + std::to_string(passed) + "/10 heap_before=" +
           std::to_string(startHeap) + " heap_after=" + std::to_string(ESP.getFreeHeap()) +
           " min_heap=" + std::to_string(ESP.getMinFreeHeap()) + "\n");
+  if (!recoverySaved) {
+    logText("[WARN] Editor recovery was not saved.\n");
+    setPhase(device::Phase::Error);
+  }
   editor = saved;
   running = false;
   draw();
@@ -1985,9 +2026,11 @@ void command(const std::string& s) {
     cancelRun = false;
     consoleText.clear();
     consoleScroll = 0;
+    bool recoverySaved = true;
     try {
       errorNavigable = false;
       plotTools.reset();
+      recoverySaved = saveBeforeExecution();
       engine.run(s, false, "<console>");
       Serial.println("REPL OK");
       setPhase(device::Phase::Success);
@@ -1997,7 +2040,7 @@ void command(const std::string& s) {
     }
     running = false;
     view = Result;
-    showConsole = !engine.plot.hasData();
+    showConsole = !recoverySaved || !engine.plot.hasData();
     draw();
   }
 }
@@ -2229,11 +2272,13 @@ void loop() {
   updateHardware();
   processSerial();
   pollTouch();
-  if (dirty && !preview.active && fsReady && millis() - editedAt > 2500 && !running) {
-    if (writeText("autosave.m", editor)) {
-      dirty = false;
+  if (recoveryPending() && fsReady && millis() - editedAt > 2500 && !running) {
+    if (saveRecovery())
       status = "Autosaved recovery buffer";
-      writeText("last.txt", filename);
+    else {
+      status = "Recovery save failed";
+      setPhase(device::Phase::Error);
+      editedAt = millis();  // Retry after the debounce interval, not every loop tick.
     }
   }
   delay(5);

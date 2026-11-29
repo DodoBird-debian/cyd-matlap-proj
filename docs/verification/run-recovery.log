@@ -1,0 +1,336 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+E (361) esp_core_dump_flash: No core du����ѥѥ���found!
+E (361) esp_core_dump_flash: No core dump partition found!
+SPLASH title at=586 duration=2000
+SPLASH names at=2625 duration=2000
+[  5015][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide0 NOT_FOUND
+[  5023][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide1 NOT_FOUND
+[  5032][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide3 NOT_FOUND
+[  5040][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide4 NOT_FOUND
+[  5047][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide5 NOT_FOUND
+[  5055][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide6 NOT_FOUND
+[  5063][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide7 NOT_FOUND
+[  5070][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide8 NOT_FOUND
+[  5078][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide9 NOT_FOUND
+
+MINIMAT READY heap=302340 flash=4194304 LittleFS=1 labs=10 uptime=5261
+HELP for commands. TEST runs 10 labs. 115200 baud.
+
+> STATUS
+READY heap=302388 min_heap=292256 stack=30224 file=lab03_plotting.m view=0 bytes=315 fs=1 scroll=0 dirty=0 input=0
+
+UPLOAD OK
+
+TAP OK
+TAP OK
+INPUT Recovery RUN:
+
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+E (361) esp_core_dump_flash: No core du����ѥѥ���found!
+E (361) esp_core_dump_flash: No core dump partition found!
+SPLASH title at=586 duration=2000
+SPLASH names at=2625 duration=2000
+[  4942][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide0 NOT_FOUND
+[  4950][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide1 NOT_FOUND
+[  4959][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide3 NOT_FOUND
+[  4966][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide4 NOT_FOUND
+[  4974][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide5 NOT_FOUND
+[  4982][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide6 NOT_FOUND
+[  4989][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide7 NOT_FOUND
+[  4997][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide8 NOT_FOUND
+[  5005][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide9 NOT_FOUND
+
+MINIMAT READY heap=302620 flash=4194304 LittleFS=1 labs=10 uptime=5178
+HELP for commands. TEST runs 10 labs. 115200 baud.
+
+RUN REBOOT RECOVERED "value=input('Recovery RUN: ');;\n"
+> STATUS
+READY heap=302668 min_heap=292536 stack=30272 file=recover_1795948490_run.m view=0 bytes=32 fs=1 scroll=0 dirty=0 input=0
+
+> LOAD recover_1795948490_run.m
+BEGIN SCRIPT
+value=input('Recovery RUN: ');
+END SCRIPT
+
+UPLOAD OK
+
+TAP OK
+TAP OK
+INPUT Recovery CLEAR_RUN:
+
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+E (361) esp_core_dump_flash: No core du����ѥѥ���found!
+E (361) esp_core_dump_flash: No core dump partition found!
+SPLASH title at=586 duration=2000
+SPLASH names at=2625 duration=2000
+[  4997][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide0 NOT_FOUND
+[  5005][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide1 NOT_FOUND
+[  5014][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide3 NOT_FOUND
+[  5021][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide4 NOT_FOUND
+[  5029][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide5 NOT_FOUND
+[  5037][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide6 NOT_FOUND
+[  5044][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide7 NOT_FOUND
+[  5052][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide8 NOT_FOUND
+[  5060][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide9 NOT_FOUND
+
+MINIMAT READY heap=302604 flash=4194304 LittleFS=1 labs=10 uptime=5207
+HELP for commands. TEST runs 10 labs. 115200 baud.
+
+CLEAR_RUN REBOOT RECOVERED "value=input('Recovery CLEAR_RUN: ');;\n"
+> STATUS
+READY heap=302652 min_heap=292520 stack=30272 file=recover_1795948490_clear_run.m view=0 bytes=38 fs=1 scroll=0 dirty=0 input=0
+
+> LOAD recover_1795948490_clear_run.m
+BEGIN SCRIPT
+value=input('Recovery CLEAR_RUN: ');
+END SCRIPT
+
+UPLOAD OK
+
+TAP OK
+TAP OK
+INPUT Recovery CONSOLE:
+
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+E (361) esp_core_dump_flash: No core du����ѥѥ���found!
+E (361) esp_core_dump_flash: No core dump partition found!
+SPLASH title at=586 duration=2000
+SPLASH names at=2625 duration=2000
+[  5002][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide0 NOT_FOUND
+[  5010][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide1 NOT_FOUND
+[  5018][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide3 NOT_FOUND
+[  5026][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide4 NOT_FOUND
+[  5034][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide5 NOT_FOUND
+[  5041][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide6 NOT_FOUND
+[  5049][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide7 NOT_FOUND
+[  5057][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide8 NOT_FOUND
+[  5064][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide9 NOT_FOUND
+
+MINIMAT READY heap=302604 flash=4194304 LittleFS=1 labs=10 uptime=5230
+HELP for commands. TEST runs 10 labs. 115200 baud.
+
+CONSOLE REBOOT RECOVERED "value=input('Recovery CONSOLE: ');;\n"
+> STATUS
+READY heap=302652 min_heap=292520 stack=30272 file=recover_1795948490_console.m view=0 bytes=36 fs=1 scroll=0 dirty=0 input=0
+
+> LOAD recover_1795948490_console.m
+BEGIN SCRIPT
+value=input('Recovery CONSOLE: ');
+END SCRIPT
+
+UPLOAD OK
+
+TAP OK
+TAP OK
+TEST lab01_matrices.m
+Energy table (kWh)
+12  15  18  14  16
+20  22  25  21  24
+8  9  10  11  12
+30  28  32  31  29
+Labs 1 and 4, all days
+12  15  18  14  16
+30  28  32  31  29
+50  100  150  200  250  300  350  400  450  500
+Lab 01 OK
+PASS lab01_matrices.m heap=300128 stack=22256
+TEST lab02_statistics.m
+Size / column mean / row mean
+3  5
+46.3333  53  57.3333  49.6667  46
+55.8
+41
+54.6
+Column maxima / sorted values
+55  59  65  56  51
+36  42  47  41  39
+48  58  60  52  48
+55  59  65  56  51
+-4  4
+-3  3
+Resistor powers
+0.81  0.368182  0.245455
+Lab 02 OK
+PASS lab02_statistics.m heap=299084 stack=22256
+TEST lab03_plotting.m
+
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+E (361) esp_core_dump_flash: No core du����ѥѥ���found!
+E (361) esp_core_dump_flash: No core dump partition found!
+SPLASH title at=586 duration=2000
+SPLASH names at=2625 duration=2000
+[  4888][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide0 NOT_FOUND
+[  4896][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide1 NOT_FOUND
+[  4904][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide3 NOT_FOUND
+[  4912][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide4 NOT_FOUND
+[  4920][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide5 NOT_FOUND
+[  4927][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide6 NOT_FOUND
+[  4935][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide7 NOT_FOUND
+[  4943][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide8 NOT_FOUND
+[  4950][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide9 NOT_FOUND
+
+MINIMAT READY heap=302620 flash=4194304 LittleFS=1 labs=10 uptime=5081
+HELP for commands. TEST runs 10 labs. 115200 baud.
+
+TEST REBOOT RECOVERED "value=input('Recovery TEST: ');;\n"
+> STATUS
+READY heap=302668 min_heap=292536 stack=30224 file=recover_1795948490_test.m view=0 bytes=33 fs=1 scroll=0 dirty=0 input=0
+
+> LOAD recover_1795948490_test.m
+BEGIN SCRIPT
+value=input('Recovery TEST: ');
+END SCRIPT
+
+> SAVE recover_1795948490_idle.m
+Saved recover_1795948490_idle.m
+
+TAP OK
+TAP OK
+
+> STATUS
+READY heap=301800 min_heap=290664 stack=29300 file=recover_1795948490_idle.m view=0 bytes=33 fs=1 scroll=0 dirty=0 input=0
+
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+E (361) esp_core_dump_flash: No core du����ѥѥ���found!
+E (361) esp_core_dump_flash: No core dump partition found!
+SPLASH title at=586 duration=2000
+SPLASH names at=2625 duration=2000
+[  5055][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide0 NOT_FOUND
+[  5063][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide1 NOT_FOUND
+[  5071][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide3 NOT_FOUND
+[  5079][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide4 NOT_FOUND
+[  5087][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide5 NOT_FOUND
+[  5094][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide6 NOT_FOUND
+[  5102][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide7 NOT_FOUND
+[  5110][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide8 NOT_FOUND
+[  5117][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide9 NOT_FOUND
+
+MINIMAT READY heap=302620 flash=4194304 LittleFS=1 labs=10 uptime=5277
+HELP for commands. TEST runs 10 labs. 115200 baud.
+
+> STATUS
+READY heap=302668 min_heap=292536 stack=30224 file=recover_1795948490_idle.m view=0 bytes=33 fs=1 scroll=0 dirty=0 input=0
+
+IDLE AUTOSAVE SOURCE AND FILENAME SURVIVED REBOOT
+UPLOAD OK
+
+> clear;kept=42;recover_1795948490_frame(1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1);
+ERROR recover_1795948490_frame.m:1:1: Workspace memory limit
+
+> assert(kept==42);
+REPL OK
+
+> [a,b]=two_resistors(100,200);assert(a==300);assert(abs(b-66.6667)<0.001);
+REPL OK
+
+> [a,b]=two_resistors(100,200);assert(a==300);assert(abs(b-66.6667)<0.001);
+REPL OK
+
+> [a,b]=two_resistors(100,200);assert(a==300);assert(abs(b-66.6667)<0.001);
+REPL OK
+
+> [a,b]=two_resistors(100,200);assert(a==300);assert(abs(b-66.6667)<0.001);
+REPL OK
+
+> [a,b]=two_resistors(100,200);assert(a==300);assert(abs(b-66.6667)<0.001);
+REPL OK
+
+> [a,b]=two_resistors(100,200);assert(a==300);assert(abs(b-66.6667)<0.001);
+REPL OK
+
+> clear;clf;
+REPL OK
+
+RUN RECOVERY TESTS PASSED: RUN, CLEAR_RUN, console, TEST and idle recovery survived five real reboots; failed parameter binding preserved caller state
+> REMOVE recover_1795948490_run.m
+REMOVED recover_1795948490_run.m
+
+> REMOVE recover_1795948490_clear_run.m
+REMOVED recover_1795948490_clear_run.m
+
+> REMOVE recover_1795948490_console.m
+REMOVED recover_1795948490_console.m
+
+> REMOVE recover_1795948490_test.m
+REMOVED recover_1795948490_test.m
+
+> REMOVE recover_1795948490_idle.m
+REMOVED recover_1795948490_idle.m
+
+> REMOVE recover_1795948490_frame.m
+REMOVED recover_1795948490_frame.m
+
+> LOAD lab03_plotting.m
+BEGIN SCRIPT
+% Experiment 3 - RC circuit curves
+clear; figure;
+t=linspace(0,0.05,160); R=1000; C=0.00001;
+vc=5*(1-exp(-t/(R*C))); vr=5-vc;
+plot(t,vc,'g-'); hold on; plot(t,vr,'r-');
+grid on; title('RC charge: green Vc / red Vr');
+xlabel('Time (s)'); ylabel('Voltage (V)');
+assert(abs(vc(end)-4.96631)<0.001);
+disp('Lab 03 OK');
+END SCRIPT
+
+> BEGIN
+READY send script; .END on its own line finishes; .ABORT cancels
+
+> .END
+UPLOAD OK
+
+> EDITOR

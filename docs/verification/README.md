@@ -1,12 +1,12 @@
 # Hardware verification
 
-Verified 2026-11-29T13:24:06.115099+03:00 (Asia/Baghdad).
+Verified 2026-11-29T13:41:53.703750+03:00 (Asia/Baghdad).
 
 The firmware is flashed on the connected ESP32. The device was left in the editor with `lab03_plotting.m` loaded. Its LittleFS contains the ten lab scripts and the `two_resistors.m` helper; temporary verification scripts were removed.
 
 | Requirement | Evidence |
 | --- | --- |
-| Lightweight C++ float/complex matrix interpreter; no Octave | `lib/MiniMat/`; final build: 29,896 bytes static RAM, 833,001 bytes program flash |
+| Lightweight C++ float/complex matrix interpreter; no Octave | `lib/MiniMat/`; final build: 29,896 bytes static RAM, 833,581 bytes program flash |
 | Required matrix operators, indexing, constructors and maths | [Native tests](native.log), [core tests](../../tests/core.cpp), [manual helpers](../../tests/manual_helpers.m), and on-device assertions in [board log](board.log) |
 | `for`, `while`, `if/elseif/else/end`, nested execution | Core tests, labs 5–6, and [resource-limit recovery](limits.log) |
 | `conv`, `fft`, `ifft`, `filter`, `tf`, `step` | Lab 10 assertions executed on-device; core tests also check feedback filtering and a first-order step response |
@@ -15,7 +15,7 @@ The firmware is flashed on the connected ESP32. The device was left in the edito
 | Editor, keyboard, Save As, file picker, Clear, Back | Production tap-dispatch tests in [board log](board.log) and [UI/storage log](ui-storage.log); actual [editor LCD readback](editor.png) |
 | Auto-scaled plots, labels, grid, hold, stem, subplots, console | Actual LCD readbacks: [measurement cursors](plot-cursors.png), [enlarged panel](plot-panel-enlarged.png), [workspace](workspace.png), [matrix inspector](matrix-inspector.png), [command prompt](command-console.png), [guide](guided-lab.png), [reading editor](editor-reading.png), [error position](error-location.png), [RC plot](plot.png), [subplots/stem](subplots.png), [console](console.png) |
 | Compile and flash connected ESP32 | [Build/upload log](build-upload.log), including esptool flash hash verification |
-| Ten labs without heap/stack crashes | Three consecutive firmware suites each passed 10/10. Lowest free heap recorded in those suites: **237,988 bytes**. [Repeated-suite log](repeated-suites.log) records the current binary; [board log](board.log) records broader interaction/recovery checks |
+| Ten labs without heap/stack crashes | Three consecutive firmware suites each passed 10/10. Lowest free heap recorded in those suites: **237,920 bytes**. [Repeated-suite log](repeated-suites.log) records the current binary; [board log](board.log) records broader interaction/recovery checks |
 | Cleanup and persistence | [Cleanup record](filesystem-cleanup.json) and [final reboot/readback/execution check](final-check.log) |
 
 The new [workflow acceptance log](upgrades.log) exercises bounded editor undo/redo, selection and clipboard, keyboard visibility, indentation/templates, source-error navigation (including a separate function file), workspace and matrix views, on-device command history, plot cursors/zoom/pan/panels, guided parameter entry, and all ten guided experiments on the ESP32. [Numerical tests](../../tests/upgrades.cpp) compare reference FFTs, scaled solves and analytic responses; the [precision benchmark](precision-benchmark.log) informed retaining float storage with selected double intermediates. [Manual coverage audit](../lab-coverage.md) distinguishes the guides from original manual tasks.
@@ -23,6 +23,8 @@ The new [workflow acceptance log](upgrades.log) exercises bounded editor undo/re
 Native tests passed with AddressSanitizer, UndefinedBehaviorSanitizer and float-cast-overflow checks, including 100 randomized complex linear-system residual checks and 3,000 malformed scripts. Hardware tests also verified input, cancellation, oversized arrays, execution limits, deep nesting, recursion, and workspace exhaustion, followed by successful interpreter reuse.
 
 The keyboard/menu tests injected coordinates into the same handler called by XPT2046. The actual touch controller responded over the shared SPI bus and reported idle pressure zero. **Physical stylus presses were not performed remotely.** Four-point calibration is available under MENU if taps need adjustment. LCD screenshots were read from the display's memory, rather than rendered by a host mock.
+
+Execution recovery: [five real reboot checks](run-recovery.log) verify pending edits before RUN, CLEAR_RUN, console execution and TEST, plus idle source/filename autosave. Named script files remain unchanged until SAVE. The same device test rejects an oversized parameter workspace and then reuses the caller variables and ordinary functions. [Native fault-injection tests](../../tests/recovery.cpp) additionally throw during named and anonymous parameter binding to verify restoration of caller state and call depth.
 
 A [resource stress run](resource-edges.log) verifies recovery after a 16 KB token-heavy script exhausts available parser memory, workspace overflow via assignments and symbols, the execution checkpoint limit, and rejected invalid character-array writes. The interpreter is reused successfully after each failure.
 
@@ -36,4 +38,4 @@ This is the documented MATLAB R2011-style educational subset, with single-precis
 
 The SDK's boot message about a missing core-dump partition is a configuration diagnostic; the lab suites did not produce a panic, stack-smashing report, or crash reset.
 
-Application SHA-256: `27f6d7a31f0ffbe801b90576a85b66870ce5ae033197e2c854c200ab8dbd88f5`. Binary sizes and source fingerprints are in [manifest.json](manifest.json). The exported application image matches the PlatformIO build byte for byte; the merged image includes its bootloader and partition table.
+Application SHA-256: `16fd6db8f99b6c1fdd7a299607b15d80dbe43b91d204ac7e86bba0d1e48210d5`. Binary sizes and source fingerprints are in [manifest.json](manifest.json). The exported application image matches the PlatformIO build byte for byte; the merged image includes its bootloader and partition table.

@@ -10,6 +10,8 @@ full=root/'output/firmware/minimat-cyd-2.4-full.bin'
 assert sha(app)==sha(root/'.pio/build/cyd/firmware.bin')
 assert 'ALL TESTS PASSED' in read('native.log') and 'ROBUSTNESS PASSED' in read('native.log')
 assert 'UPGRADE TESTS PASSED' in read('native.log')
+assert 'RECOVERY TESTS PASSED' in read('native.log')
+assert 'RUN RECOVERY TESTS PASSED' in read('run-recovery.log')
 assert 'UPGRADE HARDWARE TESTS PASSED' in read('upgrades.log')
 assert 'RESOURCE EDGE TESTS PASSED' in read('resource-edges.log')
 board=read('board.log');final=read('final-check.log')
@@ -41,6 +43,7 @@ manifest={
  'rgb_pins_pending':True,
  'ldr_pin_pending':True,
  'six_workflow_upgrades_verified':'UPGRADE HARDWARE TESTS PASSED' in read('upgrades.log'),
+ 'execution_reboot_recovery_verified':'RUN RECOVERY TESTS PASSED' in read('run-recovery.log'),
  'settings_upgrade_and_reboot_tested':'PERSISTENCE PASSED' in read('persistence.log'),
  'default_rotation':3,
  'default_inversion':True,
@@ -73,6 +76,8 @@ The new [workflow acceptance log](upgrades.log) exercises bounded editor undo/re
 Native tests passed with AddressSanitizer, UndefinedBehaviorSanitizer and float-cast-overflow checks, including 100 randomized complex linear-system residual checks and 3,000 malformed scripts. Hardware tests also verified input, cancellation, oversized arrays, execution limits, deep nesting, recursion, and workspace exhaustion, followed by successful interpreter reuse.
 
 The keyboard/menu tests injected coordinates into the same handler called by XPT2046. The actual touch controller responded over the shared SPI bus and reported idle pressure zero. **Physical stylus presses were not performed remotely.** Four-point calibration is available under MENU if taps need adjustment. LCD screenshots were read from the display's memory, rather than rendered by a host mock.
+
+Execution recovery: [five real reboot checks](run-recovery.log) verify pending edits before RUN, CLEAR_RUN, console execution and TEST, plus idle source/filename autosave. Named script files remain unchanged until SAVE. The same device test rejects an oversized parameter workspace and then reuses the caller variables and ordinary functions. [Native fault-injection tests](../../tests/recovery.cpp) additionally throw during named and anonymous parameter binding to verify restoration of caller state and call depth.
 
 A [resource stress run](resource-edges.log) verifies recovery after a 16 KB token-heavy script exhausts available parser memory, workspace overflow via assignments and symbols, the execution checkpoint limit, and rejected invalid character-array writes. The interpreter is reused successfully after each failure.
 

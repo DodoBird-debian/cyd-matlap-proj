@@ -8,21 +8,21 @@ load:0x3fff0030,len:1184
 load:0x40078000,len:13232
 load:0x40080400,len:3028
 entry 0x400805e4
-E (361) esp_core_dump_flash: No core dum���ѥѥ���found!
+E (361) esp_core_dump_flash: No core du����ѥѥ���found!
 E (361) esp_core_dump_flash: No core dump partition found!
 SPLASH title at=586 duration=2000
-SPLASH names at=2624 duration=2000
-[  4997][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide0 NOT_FOUND
-[  5005][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide1 NOT_FOUND
-[  5014][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide3 NOT_FOUND
-[  5021][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide4 NOT_FOUND
-[  5029][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide5 NOT_FOUND
-[  5037][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide6 NOT_FOUND
-[  5044][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide7 NOT_FOUND
-[  5052][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide8 NOT_FOUND
-[  5060][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide9 NOT_FOUND
+SPLASH names at=2625 duration=2000
+[  4889][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide0 NOT_FOUND
+[  4897][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide1 NOT_FOUND
+[  4906][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide3 NOT_FOUND
+[  4913][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide4 NOT_FOUND
+[  4921][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide5 NOT_FOUND
+[  4929][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide6 NOT_FOUND
+[  4936][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide7 NOT_FOUND
+[  4944][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide8 NOT_FOUND
+[  4952][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide9 NOT_FOUND
 
-MINIMAT READY heap=302340 flash=4194304 LittleFS=1 labs=10 uptime=5230
+MINIMAT READY heap=302340 flash=4194304 LittleFS=1 labs=10 uptime=5115
 HELP for commands. TEST runs 10 labs. 115200 baud.
 
 > DEVICE
@@ -208,21 +208,21 @@ load:0x3fff0030,len:1184
 load:0x40078000,len:13232
 load:0x40080400,len:3028
 entry 0x400805e4
-E (361) esp_core_dump_flash: No core dum���ѥѥ���found!
+E (361) esp_core_dump_flash: No core du����ѥѥ���found!
 E (361) esp_core_dump_flash: No core dump partition found!
 SPLASH title at=585 duration=2000
-SPLASH names at=2623 duration=2000
-[  4996][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide0 NOT_FOUND
-[  5004][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide1 NOT_FOUND
-[  5013][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide3 NOT_FOUND
-[  5020][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide4 NOT_FOUND
-[  5028][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide5 NOT_FOUND
-[  5036][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide6 NOT_FOUND
-[  5044][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide7 NOT_FOUND
-[  5051][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide8 NOT_FOUND
-[  5059][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide9 NOT_FOUND
+SPLASH names at=2624 duration=2000
+[  4888][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide0 NOT_FOUND
+[  4896][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide1 NOT_FOUND
+[  4905][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide3 NOT_FOUND
+[  4912][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide4 NOT_FOUND
+[  4920][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide5 NOT_FOUND
+[  4927][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide6 NOT_FOUND
+[  4935][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide7 NOT_FOUND
+[  4943][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide8 NOT_FOUND
+[  4950][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide9 NOT_FOUND
 
-MINIMAT READY heap=302196 flash=4194304 LittleFS=1 labs=10 uptime=5230
+MINIMAT READY heap=302196 flash=4194304 LittleFS=1 labs=10 uptime=5114
 HELP for commands. TEST runs 10 labs. 115200 baud.
 
 > DEVICE
@@ -258,7 +258,7 @@ DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phas
 
 > 12
 
-[OK] Done in 658 ms heap=301452
+[OK] Done in 1008 ms heap=301452
 
 > RUN
 INPUT Voltage:
@@ -328,21 +328,21 @@ load:0x3fff0030,len:1184
 load:0x40078000,len:13232
 load:0x40080400,len:3028
 entry 0x400805e4
-E (361) esp_core_dump_flash: No core dum���ѥѥ���found!
+E (361) esp_core_dump_flash: No core du����ѥѥ���found!
 E (361) esp_core_dump_flash: No core dump partition found!
 SPLASH title at=585 duration=2000
-SPLASH names at=2623 duration=2000
-[  4999][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide0 NOT_FOUND
-[  5007][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide1 NOT_FOUND
-[  5016][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide3 NOT_FOUND
-[  5023][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide4 NOT_FOUND
-[  5031][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide5 NOT_FOUND
-[  5039][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide6 NOT_FOUND
-[  5047][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide7 NOT_FOUND
-[  5054][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide8 NOT_FOUND
-[  5062][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide9 NOT_FOUND
+SPLASH names at=2624 duration=2000
+[  4891][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide0 NOT_FOUND
+[  4899][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide1 NOT_FOUND
+[  4908][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide3 NOT_FOUND
+[  4916][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide4 NOT_FOUND
+[  4923][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide5 NOT_FOUND
+[  4931][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide6 NOT_FOUND
+[  4939][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide7 NOT_FOUND
+[  4946][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide8 NOT_FOUND
+[  4954][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide9 NOT_FOUND
 
-MINIMAT READY heap=302624 flash=4194304 LittleFS=1 labs=10 uptime=5200
+MINIMAT READY heap=302624 flash=4194304 LittleFS=1 labs=10 uptime=5085
 HELP for commands. TEST runs 10 labs. 115200 baud.
 
 > BUFFER
@@ -423,13 +423,13 @@ TAP OK
 TAP OK
 
 > STATUS
-READY heap=301832 min_heap=292568 stack=25312 file=review_quick.m view=1 bytes=4 fs=1 scroll=33 dirty=0 input=0
+READY heap=301832 min_heap=292492 stack=25328 file=review_quick.m view=1 bytes=4 fs=1 scroll=33 dirty=0 input=0
 
 > TAP 295 228
 TAP OK
 
 > STATUS
-READY heap=301832 min_heap=292568 stack=25312 file=review_quick.m view=1 bytes=4 fs=1 scroll=23 dirty=0 input=0
+READY heap=301832 min_heap=292492 stack=25328 file=review_quick.m view=1 bytes=4 fs=1 scroll=23 dirty=0 input=0
 
 > char(NaN);
 ERROR <console>:1:9: Character code must be an integer 0..255

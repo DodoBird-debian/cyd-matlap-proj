@@ -8,21 +8,21 @@ load:0x3fff0030,len:1184
 load:0x40078000,len:13232
 load:0x40080400,len:3028
 entry 0x400805e4
-E (361) esp_core_dump_flash: No core dum���ѥѥ���found!
+E (361) esp_core_dump_flash: No core du����ѥѥ���found!
 E (361) esp_core_dump_flash: No core dump partition found!
-SPLASH title at=586 duration=2000
+SPLASH title at=585 duration=2000
 SPLASH names at=2624 duration=2000
-[  4910][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide0 NOT_FOUND
-[  4918][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide1 NOT_FOUND
-[  4927][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide3 NOT_FOUND
-[  4935][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide4 NOT_FOUND
-[  4942][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide5 NOT_FOUND
-[  4950][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide6 NOT_FOUND
-[  4958][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide7 NOT_FOUND
-[  4965][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide8 NOT_FOUND
-[  4973][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide9 NOT_FOUND
+[  5042][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide0 NOT_FOUND
+[  5050][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide1 NOT_FOUND
+[  5059][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide3 NOT_FOUND
+[  5066][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide4 NOT_FOUND
+[  5074][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide5 NOT_FOUND
+[  5082][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide6 NOT_FOUND
+[  5089][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide7 NOT_FOUND
+[  5097][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide8 NOT_FOUND
+[  5105][E][Preferences.cpp:483] getString(): nvs_get_str len fail: guide9 NOT_FOUND
 
-MINIMAT READY heap=302340 flash=4194304 LittleFS=1 labs=10 uptime=5135
+MINIMAT READY heap=302196 flash=4194304 LittleFS=1 labs=10 uptime=5288
 HELP for commands. TEST runs 10 labs. 115200 baud.
 
 lab01_matrices.m
@@ -61,7 +61,7 @@ Labs 1 and 4, all days
 50  100  150  200  250  300  350  400  450  500
 Lab 01 OK
 
-[OK] Done in 28 ms heap=299444
+[OK] Done in 31 ms heap=299300
 
 BEGIN SCRIPT
 % Experiment 2 - statistics and elementwise operators
@@ -95,7 +95,7 @@ Resistor powers
 0.81  0.368182  0.245455
 Lab 02 OK
 
-[OK] Done in 45 ms heap=298952
+[OK] Done in 48 ms heap=298808
 
 BEGIN SCRIPT
 % Experiment 3 - RC circuit curves
@@ -111,7 +111,7 @@ END SCRIPT
 
 Lab 03 OK
 
-[OK] Done in 37 ms heap=291124
+[OK] Done in 38 ms heap=290980
 
 BEGIN SCRIPT
 % Experiment 4 - series RLC impedance
@@ -131,7 +131,7 @@ Current = 1.2000 A, phase = 0.48 deg
 Power factor = 1.0000
 Lab 04 OK
 
-[OK] Done in 30 ms heap=294576
+[OK] Done in 32 ms heap=294432
 
 BEGIN SCRIPT
 % Experiment 5 - script decisions and formatted output
@@ -154,7 +154,7 @@ Power = 0.54 W
 Resistor overloaded
 Lab 05 OK
 
-[OK] Done in 16 ms heap=295256
+[OK] Done in 17 ms heap=295112
 
 BEGIN SCRIPT
 % Experiment 6 - for / while / continue / break
@@ -189,7 +189,7 @@ Resistor powers
 First sum above 100: N=14 S=105
 Lab 06 OK
 
-[OK] Done in 181 ms heap=294312
+[OK] Done in 228 ms heap=294168
 
 BEGIN SCRIPT
 % Experiment 7 - text, ASCII, number bases
@@ -218,7 +218,7 @@ Load current = 0.35 A
 5D
 Lab 07 OK
 
-[OK] Done in 58 ms heap=293880
+[OK] Done in 62 ms heap=293736
 
 BEGIN SCRIPT
 % Experiment 8 - numerical systems and polynomial roots
@@ -255,7 +255,7 @@ Symbolic system solutions
 2.77778  4.6875  5
 Lab 08 OK
 
-[OK] Done in 103 ms heap=291356
+[OK] Done in 108 ms heap=291160
 
 BEGIN SCRIPT
 % Experiment 9 - symbolic and numerical calculus
@@ -289,7 +289,7 @@ Derivative
 ((-4*x)+(4*(x^3)))
 Lab 09 OK
 
-[OK] Done in 1658 ms heap=288772
+[OK] Done in 1739 ms heap=288672
 
 BEGIN SCRIPT
 % Experiment 10 - communications / filter / FFT
@@ -311,7 +311,7 @@ END SCRIPT
 SNR = 16.48 dB
 Lab 10 OK
 
-[OK] Done in 2472 ms heap=282180
+[OK] Done in 2503 ms heap=282036
 
 BEGIN SCRIPT
 function [Rs,Rp] = two_resistors(R1,R2)
@@ -320,4 +320,4 @@ Rp=R1*R2/(R1+R2);
 end
 END SCRIPT
 
-READY heap=282532 min_heap=235788 stack=16960 file=lab03_plotting.m view=0 bytes=315 fs=1 scroll=0 dirty=0 input=0
+READY heap=282372 min_heap=235216 stack=16992 file=lab03_plotting.m view=0 bytes=315 fs=1 scroll=0 dirty=0 input=0

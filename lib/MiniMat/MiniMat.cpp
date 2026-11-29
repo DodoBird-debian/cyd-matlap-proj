@@ -18,6 +18,27 @@ struct SourceScope {
     current = std::move(previous);
   }
 };
+// Install a callee workspace only after any required copy succeeds. Restore
+// the caller on every exit, including allocation/guard failures while binding
+// parameters (which happen before the function body starts executing).
+struct VariableFrame {
+  std::map<std::string, Value>& current;
+  std::map<std::string, Value> saved;
+  int& depth;
+  VariableFrame(std::map<std::string, Value>& current, int& depth, bool inherit)
+      : current(current), depth(depth) {
+    std::map<std::string, Value> local;
+    if (inherit)
+      local = current;
+    saved = std::move(current);
+    current = std::move(local);
+    ++depth;
+  }
+  ~VariableFrame() {
+    current = std::move(saved);
+    --depth;
+  }
+};
 static void need(bool b, const std::string& s) {
   if (!b)
     throw Error(s);
@@ -790,20 +811,16 @@ Value Engine::call(const std::string& n, const std::vector<Value>& a) {
     Value fn = vars.at(n);
     need(fn.parameters.size() == a.size(), "Anonymous function argument count");
     need(callDepth < 4, "Function recursion limit");
-    auto saved = vars;
-    for (size_t i = 0; i < a.size(); ++i) vars[fn.parameters[i]] = a[i];
-    ++callDepth;
-    try {
-      Value result = evaluate(lex(fn.functionBody));
-      vars = std::move(saved);
-      --callDepth;
-      return result;
-    } catch (...) {
-      vars = std::move(saved);
-      --callDepth;
-      throw;
+    VariableFrame frame(vars, callDepth, true);
+    for (size_t i = 0; i < a.size(); ++i) {
+      if (guard)
+        guard();
+      vars[fn.parameters[i]] = a[i];
+      checkWorkspace();
     }
+    return evaluate(lex(fn.functionBody));
   }
+
   auto arity = [&](int lo, int hi) {
     need(int(a.size()) >= lo && int(a.size()) <= hi, n + ": wrong number of arguments");
   };
@@ -1685,38 +1702,39 @@ Value Engine::call(const std::string& n, const std::vector<Value>& a) {
         if (identifier(h[i]))
           params.push_back(h[i].s);
       need(params.size() == a.size(), "Function input count mismatch");
-      auto saved = std::move(vars);
-      vars.clear();
-      for (size_t i = 0; i < a.size(); ++i) vars[params[i]] = a[i];
-      ++callDepth;
       std::vector<Value> result;
-      try {
-        size_t last = st.size();
-        int blocks = 0;
-        for (size_t k = 1; k < st.size(); ++k) {
-          const auto& command = st[k].t[0].s;
-          if (command == "for" || command == "while" || command == "if")
-            ++blocks;
-          if (command == "end") {
-            if (blocks == 0) {
-              last = k;
-              break;
-            }
-            --blocks;
+      {
+        VariableFrame frame(vars, callDepth, false);
+        try {
+          for (size_t i = 0; i < a.size(); ++i) {
+            if (guard)
+              guard();
+            vars[params[i]] = a[i];
+            checkWorkspace();
           }
+          size_t last = st.size();
+          int blocks = 0;
+          for (size_t k = 1; k < st.size(); ++k) {
+            const auto& command = st[k].t[0].s;
+            if (command == "for" || command == "while" || command == "if")
+              ++blocks;
+            if (command == "end") {
+              if (blocks == 0) {
+                last = k;
+                break;
+              }
+              --blocks;
+            }
+          }
+          execute(st, 1, last);
+          for (auto& name : names) {
+            need(vars.count(name), "Function output not assigned");
+            result.push_back(vars.at(name));
+          }
+        } catch (const Error& error) {
+          throw error.located(sourceName, h[0].line, h[0].column);
         }
-        execute(st, 1, last);
-        for (auto& name : names) {
-          need(vars.count(name), "Function output not assigned");
-          result.push_back(vars.at(name));
-        }
-      } catch (...) {
-        vars = std::move(saved);
-        --callDepth;
-        throw;
       }
-      vars = std::move(saved);
-      --callDepth;
       outputs = result;
       return result.empty() ? Value() : result[0];
     }

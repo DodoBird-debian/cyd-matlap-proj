@@ -19,3 +19,6 @@ tmp/robustness-test
 tmp/device-test
 "$CXX" "${flags[@]}" -Ilib/UiSupport -Iinclude "${objects[@]}" tests/upgrades.cpp -o tmp/upgrades-test
 tmp/upgrades-test
+
+"$CXX" "${flags[@]}" "${objects[@]}" tests/recovery.cpp -o tmp/recovery-test
+tmp/recovery-test
