@@ -1,22 +1,22 @@
 {
-  "verified_at": "2026-11-29T17:54:32.703270+03:00",
+  "verified_at": "2026-12-07T04:58:04.801264+03:00",
   "target": "ESP32-2432S024R profile; connected ESP32-D0WD-V3 revision 3.1, 4 MiB flash",
   "application": {
     "path": "output/firmware/minimat-cyd-2.4-app.bin",
-    "bytes": 847920,
-    "sha256": "0c984908818356819de3909007e85f71dfb84c55984db9e1c907a1be72bc3de3",
+    "bytes": 847968,
+    "sha256": "e183a7c11cc965cac1b802fc26c368c87946b778aa6db70ff9faa96f4d2382e1",
     "flash_address": "0x10000"
   },
   "merged_image": {
     "path": "output/firmware/minimat-cyd-2.4-full.bin",
-    "bytes": 913456,
-    "sha256": "6bd9292ca3f42cde6b3e9e8bbd45af5e0e2fe3a322cb70563a2f13f7b32a6a2c",
+    "bytes": 913504,
+    "sha256": "da919e74a2b82570b9faed68c267b3667c9db2139dcec8a7ea4c042164c056cd",
     "flash_address": "0x0"
   },
   "source_sha256": {
     "platformio.ini": "be1a4777eb60f4a55265acfd2a50bb69050d1a8051ec16c864ec68e6b807bebb",
     "partitions.csv": "d7646ed2e14014c713ff841963924d0a368e4f6f767cf2c08afb353cdbc84ca0",
-    "src/main.cpp": "62867958c4cbee044e2c92e68ad3e0eb445865d51dfb85f35c5b8c37f59c13d0",
+    "src/main.cpp": "5722f06b0b7ce02ace2bcc6d35c736a3f7992664c7297f7b41deff9208dd03c0",
     "lib/MiniMat/MiniMat.cpp": "bce31fe987f02e0f89c319bc1344ac68edca9e95fc397fc24195fa87f35cadd3",
     "lib/MiniMat/Symbolic.cpp": "d6978b74d12d599a6896af3d7344d4159540377fb018d6f9a5289b9047b16061",
     "lib/MiniMat/MiniMat.h": "3f0d88ab60f3c80bff34dd8ed790ef86b1a280bfe81597d85f6f153858b566b0",
@@ -25,7 +25,7 @@
     "lib/DeviceSupport/PlotMath.h": "345ce808af2d90df5cb0d2624d14435490f07ca5e6857c6620166887fa7b8c0b",
     "lib/UiSupport/UiSupport.h": "a67e7efeb0acd369fd4d0f27dbc1cbe6fc8d94eea06a0fa1d4e3de5add85defd",
     "include/BuiltinLabs.h": "5d53984e8feaea126b7564490cae8dad7275e79a3bddd9c2c59145fd55b952f9",
-    "include/DeviceConfig.h": "c513bf44ddb590fd9a93d6e302df442146ab90dfb290c69e017de55d1ea70f11",
+    "include/DeviceConfig.h": "9a9b4ca633453050b801d3f4e18a60ffcf65b261f6ea6ade43bc41584ad316b4",
     "include/LabGuides.h": "b217350067f415f0fde4849c476a81f6d0d54c4a8a980814d833e59e7ff72545",
     "data/lab01_matrices.m": "aaf4c041133c5f49d5f86b881cb0020a8da139cf8fcd14033d7b9ebcb54e8576",
     "data/lab02_statistics.m": "ab842f4614edcaa7c22d7127a0d3d99448a3288a3f3c7ff454201c325b504a1c",
@@ -59,9 +59,9 @@
       "minimum_free_heap_bytes": 237840
     }
   ],
-  "final_status": "READY heap=282252 min_heap=235396 stack=13392 file=lab03_plotting.m view=0 bytes=315 fs=1 scroll=0 dirty=0 input=0",
-  "left_ready_status": "READY heap=302388 min_heap=292256 stack=30224 file=lab03_plotting.m view=0 bytes=315 fs=1 scroll=0 dirty=0 input=0",
-  "left_device_settings": "DEVICE rotation=3 touch_rotation=1 cal=200,3800,200,3800 swap=0 reference=1 phase=ready rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002",
+  "final_status": "READY heap=299692 min_heap=238360 stack=13184 file=lab03_plotting.m view=0 bytes=361 fs=1 scroll=0 dirty=0 input=0",
+  "left_ready_status": "READY heap=299692 min_heap=238360 stack=13184 file=lab03_plotting.m view=0 bytes=361 fs=1 scroll=0 dirty=0 input=0",
+  "left_device_settings": "DEVICE rotation=3 touch_rotation=1 cal=570,3770,280,3850 swap=1 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002",
   "physical_stylus_tested": false,
   "rgb_pins_pending": true,
   "ldr_pin_pending": true,
@@ -72,5 +72,31 @@
   "settings_upgrade_and_reboot_tested": true,
   "default_rotation": 3,
   "default_inversion": true,
-  "boot_lab_provisioning_verified": true
+  "boot_lab_provisioning_verified": true,
+  "earlier_broad_verification_at": "2026-11-29T17:54:32.703270+03:00",
+  "latest_validation_scope": [
+    "Four-name splash LCD readback and two-second boot timing",
+    "Confirmed calibrated/swapped touch settings on device",
+    "10/10 built-in lab suite on restored interpreter",
+    "Editor source retained across validation",
+    "Device unit suite under AddressSanitizer and UndefinedBehaviorSanitizer"
+  ],
+  "splash_names": [
+    "Abbas Fadhil",
+    "Ali Yasser",
+    "Hisham Al-Fateh",
+    "Hassan Safaa"
+  ],
+  "touch_raw_calibration": {
+    "x": [
+      280,
+      3850
+    ],
+    "y": [
+      570,
+      3770
+    ],
+    "swap_xy": true,
+    "screen_rotation": 3
+  }
 }

@@ -1,5 +1,7 @@
 # Hardware verification
 
+Latest application update (2026-12-07): restored the interpreter with four student names and the confirmed swapped touch ranges (raw X 280–3850, Y 570–3770). The [return check](interpreter-return.log) verifies the four-name splash, active calibration, all ten built-in labs, and preservation of the current editor buffer. The exported binaries and source fingerprints are current; the broader regression evidence below is from the earlier review.
+
 Verified 2026-11-29T17:54:32.703270+03:00 (Asia/Baghdad).
 
 The firmware is flashed on the connected ESP32. The device was left in the editor with `lab03_plotting.m` loaded. Its LittleFS contains the ten lab scripts and the `two_resistors.m` helper; temporary verification scripts were removed.
@@ -32,7 +34,7 @@ A [resource stress run](resource-edges.log) verifies recovery after a 16 KB toke
 
 Device settings and edge-case review: [hardware review](device-review.log), [device menu/input checks](device-final.log), [conversion guards](conversion-edges.log), and [extreme plotting checks](plot-edges.log). Static calibration, sampling rotation, display flip, colour defaults and optional GPIOs are in [DeviceConfig.h](../../include/DeviceConfig.h). Settings are versioned/checksummed in NVS. [Upgrade and reboot tests](persistence.log) verified preservation of display preferences across the firmware upgrade and repeated hardware resets, including pending automatic brightness and its direction. [Device unit tests](device-tests.log) check inverse brightness mapping across the full ADC range.
 
-Startup shows the green, doubled-size [title](splash-title.png) for two seconds, then the [five names](splash-names.png) for two seconds. The same production drawing routines were previewed for these memory readbacks; Serial timestamps verify the timed boot transitions. [Display settings](device-settings.png), a [light editor](editor-light.png), and the [unassigned step-response plot](step.png) were also captured. Inversion defaults ON for the reported panel. LCD-memory screenshots cannot measure optical inversion; the physical setting can be toggled from the menu.
+Startup shows the green, doubled-size [title](splash-title.png) for two seconds, then the [four names](splash-names.png) for two seconds. The same production drawing routines were previewed for these memory readbacks; Serial timestamps verify the timed boot transitions. [Display settings](device-settings.png), a [light editor](editor-light.png), and the [unassigned step-response plot](step.png) were also captured. Inversion defaults ON for the reported panel. LCD-memory screenshots cannot measure optical inversion; the physical setting can be toggled from the menu.
 
 RGB status logic and optional LDR mapping are implemented and tested, but **physical RGB/LDR activation is pending the GPIO assignments and LED polarity**. No unknown outputs or ADC input are enabled. Auto brightness can be saved before the pin is assigned: [WAIT PIN screen](autobrightness-pending.png). It retains manual brightness until an input is configured. The default inverse range maps nominal 0 V to maximum brightness and 3.3 V to minimum; the adjacent button switches direction.
 

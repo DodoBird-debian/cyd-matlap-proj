@@ -8,15 +8,17 @@ inline constexpr int ScreenRotation = 3;      // 1 = old orientation, 3 = 180 de
 inline constexpr bool ScreenInverted = true;  // Corrects this panel's white/magenta inversion.
 inline constexpr bool LightTheme = false;     // Dark by default; runtime menu can switch it.
 inline constexpr int TouchRotation = 1;       // XPT2046 sampling rotation (0..3).
-inline const device::Calibration TouchCalibration{200, 3800, 200, 3800, false, 1};
+inline const device::Calibration TouchCalibration{570, 3770, 280, 3850, true, 1};
+// Raw controller X=280..3850, Y=570..3770; bounds above follow the X/Y swap.
 // x0,x1,y0,y1,swapAxes,reference display rotation. Endpoints may be reversed.
 inline const device::RgbPins StatusRgb{-1, -1, -1, false};  // R,G,B,common-anode/active-low.
 // Disabled until the GPIOs and divider are known. Use an ADC1 input, <=3.3 V.
 inline const device::Brightness Backlight{-1, 4095, 0, false, 180, 40, 255};
 inline constexpr uint32_t SplashMilliseconds = 2000;  // Per page, total four seconds.
 inline constexpr const char* SplashTitle = "matlap interpruter";
-inline constexpr const char* SplashNames[] = {"abbas fadhil", "hassan saffa", "hisham alfateh",
-                                              "zaid samir", "ali yasser"};
+inline constexpr const char* SplashNames[] = {"Abbas Fadhil", "Ali Yasser", "Hisham Al-Fateh",
+                                              "Hassan Safaa"};
+inline constexpr unsigned SplashNameCount = sizeof(SplashNames) / sizeof(SplashNames[0]);
 inline device::Settings defaults() {
   return {TouchCalibration, ScreenRotation, StatusRgb, Backlight, ScreenInverted, LightTheme};
 }

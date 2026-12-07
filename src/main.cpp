@@ -264,7 +264,11 @@ void drawSplashPage(int page) {
   } else {
     tft.drawCentreString("by", 160, 26, 2);
     tft.setTextColor(INK, BG);
-    for (int i = 0; i < 5; ++i) tft.drawCentreString(config::SplashNames[i], 160, 60 + i * 28, 2);
+    int y = 120 - ((int(config::SplashNameCount) - 1) * 32 + tft.fontHeight(2)) / 2;
+    for (const char* name : config::SplashNames) {
+      tft.drawCentreString(name, 160, y, 2);
+      y += 32;
+    }
   }
 }
 void showSplash() {
@@ -272,7 +276,8 @@ void showSplash() {
   Serial.printf("SPLASH title at=%u duration=%u\n", millis(), config::SplashMilliseconds);
   splashWait();
   drawSplashPage(1);
-  Serial.printf("SPLASH names at=%u duration=%u\n", millis(), config::SplashMilliseconds);
+  Serial.printf("SPLASH names at=%u duration=%u count=%u\n", millis(), config::SplashMilliseconds,
+                config::SplashNameCount);
   splashWait();
 }
 
