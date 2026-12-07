@@ -14,7 +14,7 @@
     "partitions.csv": "d7646ed2e14014c713ff841963924d0a368e4f6f767cf2c08afb353cdbc84ca0",
     "debugging/src/TouchAccuracy.h": "925b6a7bb9765d791f8594144d7f7f1899c520a83cb92e10a115de9ddc799ea7"
   },
-  "currently_flashed": true,
+  "currently_flashed": false,
   "default_swap_xy": true,
   "raw_limits_are_before_swap": true,
   "extrema_namespace": "cyd-touch",
@@ -58,5 +58,6 @@
   "accuracy_targets": 9,
   "native_target_round_trips_passed": 36,
   "physical_touch_samples_observed": true,
-  "controlled_stylus_placement_tested": false
+  "controlled_stylus_placement_tested": false,
+  "handoff_active_firmware_note": "At the 2026-12-07 handoff the last flashed target is the main cyd interpreter, firmware commit a76a716. Original diagnostic hashes/settings remain historical build snapshots, not current source fingerprints."
 }

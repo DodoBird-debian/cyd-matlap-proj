@@ -1,0 +1,75 @@
+{
+  "prepared_date": "2026-12-07",
+  "timezone": "Asia/Baghdad",
+  "firmware_baseline_commit": "a76a7163a68e9e36947e972ea3f1af9cfcb7f1ca",
+  "remote_main_at_initial_audit": "a76a7163a68e9e36947e972ea3f1af9cfcb7f1ca",
+  "scope": "Documentation and host-only verification. No Serial open, device reset, flash, FS operation or hardware settings change.",
+  "current_production_source_hashes_verified": 24,
+  "images_verified": {
+    "application": {
+      "path": "output/firmware/minimat-cyd-2.4-app.bin",
+      "bytes": 848064,
+      "sha256": "3b32c0149c42847221d6d2533f6a6cd65e54399544315a66109645d9e25ca840",
+      "flash_address": "0x10000"
+    },
+    "merged_image": {
+      "path": "output/firmware/minimat-cyd-2.4-full.bin",
+      "bytes": 913600,
+      "sha256": "f949637d498d2e0418f28b3f478670e2883e9065808b821f75520b2458beed73",
+      "flash_address": "0x0"
+    }
+  },
+  "native_markers_verified": [
+    "ALL TESTS PASSED",
+    "ROBUSTNESS PASSED",
+    "TOUCH SETTLING TESTS PASSED",
+    "DEVICE TESTS PASSED",
+    "UPGRADE TESTS PASSED",
+    "RECOVERY TESTS PASSED",
+    "INTERPRETER EDGE SCRIPT PASSED",
+    "INTERPRETER ROUND TWO SCRIPT PASSED",
+    "INTERPRETER REVIEW PASSED"
+  ],
+  "accuracy_round_trips": 36,
+  "markdown_links_checked": 132,
+  "broken_links_or_anchors": [],
+  "requirements": {
+    "detailed_clear_handoff": {
+      "evidence": "HANDOFF.md",
+      "sections": 15,
+      "words": 8650
+    },
+    "testing_procedures": {
+      "evidence": "HANDOFF.md section 11; current host logs; inspected tools sources",
+      "status": "covered"
+    },
+    "calibration_history_and_method": {
+      "evidence": "HANDOFF.md sections 6-8; DeviceConfig.h; TouchAccuracy.h; device/touch records",
+      "status": "covered"
+    },
+    "completed_work": {
+      "evidence": "HANDOFF.md sections 2-4, 9, 12 and 15; repository commits",
+      "status": "covered"
+    },
+    "requested_result_and_remaining_work": {
+      "evidence": "HANDOFF.md sections 2, 7, 8 and 13",
+      "status": "covered; physical settling confirmation and production optional GPIO integration explicitly pending"
+    },
+    "current_firmware_and_delivery": {
+      "evidence": "production manifest, SHA checks, baseline/remote equality",
+      "status": "verified from files and recorded runtime; no live Serial interrogation"
+    },
+    "data_preservation_and_restore": {
+      "evidence": "HANDOFF.md sections 9-11; partition table and inspected helper side effects",
+      "status": "covered"
+    },
+    "evidence_limits": {
+      "evidence": "HANDOFF.md sections 3, 6-8, 11 and 15",
+      "status": "historical/current, synthetic/physical and knowledge/activation distinguished"
+    }
+  },
+  "historical_evidence_note": "Existing MCU results retain original scope/dates. Current host tests do not prove physical first-touch stabilization.",
+  "working_tree_note": "User schematic image remains untracked and untouched; original local manual references remain ignored.",
+  "runtime_code_or_firmware_modified": false,
+  "audit_status": "passed"
+}

@@ -1,5 +1,7 @@
 # CYD MiniMat
 
+**Developer handoff:** [HANDOFF.md](HANDOFF.md) records the current firmware, exact calibration, hardware findings, testing procedures, outstanding work and recovery instructions.
+
 Standalone C++ firmware for the **ESP32-2432S024R 2.4-inch CYD**, with an ILI9341 320×240 landscape display, XPT2046 resistive touch, a script editor, plots, and a MATLAB R2011-style mini-interpreter. No Octave, network connection, or computer is needed after flashing.
 
 ## Use the board
@@ -85,7 +87,7 @@ ScreenRotation = 3; // 1 = original; 3 = 180-degree flip
 ScreenInverted = true;
 LightTheme = false;
 TouchRotation = 1; // XPT2046 sampling rotation, independent of TFT rotation
-TouchCalibration{200, 3800, 200, 3800, false, 1};
+TouchCalibration{570, 3770, 280, 3850, true, 1}; // raw X 280..3850, Y 570..3770 before swap
 StatusRgb{-1, -1, -1, false};
 Backlight{-1, 4095, 0, false, 180, 40, 255};
 ```
@@ -94,7 +96,9 @@ Calibration fields are `x0, x1, y0, y1, swapAxes, referenceRotation`. Endpoints 
 
 **Display inversion and theme are separate controls.** Inversion defaults to ON for the reported white-background/magenta-text panel behavior. Theme defaults to DARK. Both can be changed from the device settings menu or over Serial, and persist across reboot.
 
-RGB output and LDR sampling are **disabled until their pins are supplied**. RGB configuration is R/G/B GPIO order plus an active-low/common-anode flag. GPIO validation rejects flash, display/touch, UART, SD, input-only, duplicate and conflicting assignments. LDR inputs use ADC1 (32, 34, 35 or 39), with a divider output within 0–3.3 V. The default uses the complete nominal 0–3.3 V / 0–4095 ADC range in **inverse** mode: 0 V requests maximum brightness and 3.3 V requests minimum brightness. The adjacent **LDR: INVERSE/NORMAL** button or `LDRMODE` command reverses it. Measured dark/bright ADC endpoints can also be supplied. Automatic brightness uses smoothing and hysteresis, and never intentionally turns the backlight off. Its ON/OFF choice persists even before a pin is assigned: **Auto: WAIT PIN** keeps manual brightness and performs no ADC sampling until a valid pin is configured. Manual brightness overrides automatic mode. LEDC raw readback uses 256 for 100% duty even though the user setting is 255.
+RGB output and LDR sampling are **still disabled in the normal interpreter defaults and last recorded production settings**. Diagnostics identified red GPIO4, green GPIO17, blue GPIO16 (active LOW), and LDR GPIO34; see [the handoff](HANDOFF.md#8-rgb-and-ldr-findings-and-production-integration) before enabling them. The known physical divider has an approximate 1.65 V dark limit; the generic brightness mapping described below is not a measured calibration of that divider.
+
+RGB configuration is R/G/B GPIO order plus an active-low/common-anode flag. GPIO validation rejects flash, display/touch, UART, SD, input-only, duplicate and conflicting assignments. LDR inputs use ADC1 (32, 34, 35 or 39), with a divider output within 0–3.3 V. The default uses the complete nominal 0–3.3 V / 0–4095 ADC range in **inverse** mode: 0 V requests maximum brightness and 3.3 V requests minimum brightness. The adjacent **LDR: INVERSE/NORMAL** button or `LDRMODE` command reverses it. Measured dark/bright ADC endpoints can also be supplied. Automatic brightness uses smoothing and hysteresis, and never intentionally turns the backlight off. Its ON/OFF choice persists even before a pin is assigned: **Auto: WAIT PIN** keeps manual brightness and performs no ADC sampling until a valid pin is configured. Manual brightness overrides automatic mode. LEDC raw readback uses 256 for 100% duty even though the user setting is 255.
 
 | Phase | RGB status colour |
 | --- | --- |

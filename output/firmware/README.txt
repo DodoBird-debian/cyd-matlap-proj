@@ -18,8 +18,12 @@ files are preserved. Serial commands use 115200 baud.
 Device-settings revision:
 - Landscape rotation 3 (180 degrees from the original build), inversion ON,
   dark theme, and two 2-second startup pages.
-- GPIOs for RGB and LDR are disabled until supplied. Edit DeviceConfig.h or
-  use the RGB/LDR Serial commands; settings persist in NVS.
+- Known wiring: red GPIO4, green GPIO17, blue GPIO16, active LOW; LDR GPIO34.
+  Production RGB/LDR settings remain disabled pending deliberate integration.
+  See ../../HANDOFF.md for tested ADC modes, ranges and runtime commands.
+- Current measured touch: raw X 280..3850, Y 570..3770, axes swapped.
+  New physical presses settle 50 ms before fresh coordinate registration.
+- Four names: Abbas Fadhil, Ali Yasser, Hisham Al-Fateh, Hassan Safaa.
 
 Workflow revision:
 - Editor keyboard toggle, reading mode, bounded undo/redo, selection/clipboard,

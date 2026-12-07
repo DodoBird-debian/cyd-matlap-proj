@@ -1,5 +1,7 @@
 # Hardware verification
 
+For the current developer overview and exact test/activation status, read [HANDOFF.md](../../HANDOFF.md). Earlier acceptance evidence below remains dated to its original runs.
+
 Touch update (2026-12-07): physical presses now wait 50 ms before reading a fresh coordinate. [Timing/device tests](device-tests.log) cover settling boundaries, release, held contacts, invalid samples and timer wrap; the [board check](touch-settle.log) confirms the interpreter is running with the current names/calibration and preserves the editor. Physical first-touch stability remains for the user to confirm.
 
 Latest application update (2026-12-07): restored the interpreter with four student names and the confirmed swapped touch ranges (raw X 280–3850, Y 570–3770). The [return check](interpreter-return.log) verifies the four-name splash, active calibration, all ten built-in labs, and preservation of the current editor buffer. The exported binaries and source fingerprints are current; the broader regression evidence below is from the earlier review.
@@ -10,7 +12,7 @@ The firmware is flashed on the connected ESP32. The device was left in the edito
 
 | Requirement | Evidence |
 | --- | --- |
-| Lightweight C++ float/complex matrix interpreter; no Octave | `lib/MiniMat/`; final build: 29,896 bytes static RAM, 847,561 bytes program flash |
+| Lightweight C++ float/complex matrix interpreter; no Octave | `lib/MiniMat/`; Nov 29 recorded build: 29,896 bytes static RAM, 847,561 bytes program flash; latest build is recorded in `build-upload.log` |
 | Required matrix operators, indexing, constructors and maths | [Native tests](native.log), [core tests](../../tests/core.cpp), [manual helpers](../../tests/manual_helpers.m), and on-device assertions in [board log](board.log) |
 | `for`, `while`, `if/elseif/else/end`, nested execution | Core tests, labs 5–6, and [resource-limit recovery](limits.log) |
 | `conv`, `fft`, `ifft`, `filter`, `tf`, `step` | Lab 10 assertions executed on-device; core tests also check feedback filtering and a first-order step response |
@@ -19,7 +21,7 @@ The firmware is flashed on the connected ESP32. The device was left in the edito
 | Editor, keyboard, Save As, file picker, Clear, Back | Production tap-dispatch tests in [board log](board.log) and [UI/storage log](ui-storage.log); actual [editor LCD readback](editor.png) |
 | Auto-scaled plots, labels, grid, hold, stem, subplots, console | Actual LCD readbacks: [measurement cursors](plot-cursors.png), [enlarged panel](plot-panel-enlarged.png), [workspace](workspace.png), [matrix inspector](matrix-inspector.png), [command prompt](command-console.png), [guide](guided-lab.png), [reading editor](editor-reading.png), [error position](error-location.png), [RC plot](plot.png), [subplots/stem](subplots.png), [console](console.png) |
 | Compile and flash connected ESP32 | [Build/upload log](build-upload.log), including esptool flash hash verification |
-| Ten labs without heap/stack crashes | Three consecutive firmware suites each passed 10/10. Lowest free heap recorded in those suites: **237,840 bytes**. [Repeated-suite log](repeated-suites.log) records the current binary; [board log](board.log) records broader interaction/recovery checks |
+| Ten labs without heap/stack crashes | Three consecutive firmware suites each passed 10/10. Lowest free heap recorded in those suites: **237,840 bytes**. [Repeated-suite log](repeated-suites.log) records the earlier review binary; [board log](board.log) records broader interaction/recovery checks |
 | Cleanup and persistence | [Cleanup record](filesystem-cleanup.json) and [final reboot/readback/execution check](final-check.log) |
 
 The new [workflow acceptance log](upgrades.log) exercises bounded editor undo/redo, selection and clipboard, keyboard visibility, indentation/templates, source-error navigation (including a separate function file), workspace and matrix views, on-device command history, plot cursors/zoom/pan/panels, guided parameter entry, and all ten guided experiments on the ESP32. [Numerical tests](../../tests/upgrades.cpp) compare reference FFTs, scaled solves and analytic responses; the [precision benchmark](precision-benchmark.log) informed retaining float storage with selected double intermediates. [Manual coverage audit](../lab-coverage.md) distinguishes the guides from original manual tasks.
@@ -38,10 +40,10 @@ Device settings and edge-case review: [hardware review](device-review.log), [dev
 
 Startup shows the green, doubled-size [title](splash-title.png) for two seconds, then the [four names](splash-names.png) for two seconds. The same production drawing routines were previewed for these memory readbacks; Serial timestamps verify the timed boot transitions. [Display settings](device-settings.png), a [light editor](editor-light.png), and the [unassigned step-response plot](step.png) were also captured. Inversion defaults ON for the reported panel. LCD-memory screenshots cannot measure optical inversion; the physical setting can be toggled from the menu.
 
-RGB status logic and optional LDR mapping are implemented and tested, but **physical RGB/LDR activation is pending the GPIO assignments and LED polarity**. No unknown outputs or ADC input are enabled. Auto brightness can be saved before the pin is assigned: [WAIT PIN screen](autobrightness-pending.png). It retains manual brightness until an input is configured. The default inverse range maps nominal 0 V to maximum brightness and 3.3 V to minimum; the adjacent button switches direction.
+RGB status logic and optional LDR mapping are implemented and tested. The wiring is now known (red=4, green=17, blue=16, active LOW; LDR=34), but **the production defaults and last recorded settings still disable these optional GPIOs**. Integration and physical brightness checks remain pending; see the handoff. The following generic default mapping is not the measured range of the actual divider. Auto brightness can be saved before the pin is assigned: [WAIT PIN screen](autobrightness-pending.png). It retains manual brightness until an input is configured. The default inverse range maps nominal 0 V to maximum brightness and 3.3 V to minimum; the adjacent button switches direction.
 
 This is the documented MATLAB R2011-style educational subset, with single-precision numeric arrays and bounded symbolic/control functionality. See the [project guide](../../README.md) for supported syntax and limits. `step` returns response samples when assigned and draws a response when called without an assignment; full MATLAB toolbox/window-manager behavior is outside this mini-interpreter.
 
 The SDK's boot message about a missing core-dump partition is a configuration diagnostic; the lab suites did not produce a panic, stack-smashing report, or crash reset.
 
-Application SHA-256: `0c984908818356819de3909007e85f71dfb84c55984db9e1c907a1be72bc3de3`. Binary sizes and source fingerprints are in [manifest.json](manifest.json). The exported application image matches the PlatformIO build byte for byte; the merged image includes its bootloader and partition table.
+Application SHA-256: `3b32c0149c42847221d6d2533f6a6cd65e54399544315a66109645d9e25ca840`. Binary sizes and source fingerprints are in [manifest.json](manifest.json). The exported application image matches the PlatformIO build byte for byte; the merged image includes its bootloader and partition table.

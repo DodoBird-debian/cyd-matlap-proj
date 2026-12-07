@@ -1,6 +1,6 @@
 # CYD LDR / LED hardware calibrator
 
-The separate [touch-only tracing sketch](TOUCH.md) is the active diagnostic target. It swaps X/Y and records lifetime raw touch limits.
+The separate [touch-only tracing sketch](TOUCH.md) swaps X/Y and records lifetime raw touch limits. These are optional diagnostic targets; the last flashed application is now the main interpreter. See [the full handoff](../HANDOFF.md) for the current state and which target to use.
 
 A separate PlatformIO firmware for the connected ESP32 2.4-inch CYD. It does not run the interpreter. Its partition layout matches the interpreter, it never mounts LittleFS, and it only **reads** the interpreter's display/touch settings. Range writes use the separate `cyd-debug` NVS namespace. LED state resets to OFF on every boot.
 

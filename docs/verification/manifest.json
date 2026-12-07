@@ -63,8 +63,8 @@
   "left_ready_status": "READY heap=302236 min_heap=292180 stack=23968 file=lab03_plotting.m view=0 bytes=376 fs=1 scroll=0 dirty=0 input=0",
   "left_device_settings": "DEVICE rotation=3 touch_rotation=1 cal=570,3770,280,3850 swap=1 reference=1 phase=ready rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002",
   "physical_stylus_tested": false,
-  "rgb_pins_pending": true,
-  "ldr_pin_pending": true,
+  "rgb_pins_pending": false,
+  "ldr_pin_pending": false,
   "six_workflow_upgrades_verified": true,
   "interpreter_edge_cases_verified": true,
   "interpreter_second_review_verified": true,
@@ -100,5 +100,16 @@
   "interpreter_return_verified_at": "2026-12-07T04:58:04.801264+03:00",
   "touch_settle_ms": 50,
   "touch_settle_boundary_tests_passed": true,
-  "physical_settling_stability_observed_remotely": false
+  "physical_settling_stability_observed_remotely": false,
+  "rgb_activation_pending": true,
+  "ldr_activation_pending": true,
+  "known_hardware": {
+    "red_gpio": 4,
+    "green_gpio": 17,
+    "blue_gpio": 16,
+    "rgb_active_low": true,
+    "ldr_gpio": 34,
+    "source": "supplied schematic plus user colour confirmation; diagnosed separately from production settings"
+  },
+  "handoff_state_note": "2026-12-07 documentation audit corrected pin-knowledge flags. Optional production GPIO activation remains pending; no firmware/settings change or new board interrogation occurred."
 }

@@ -52,6 +52,8 @@
     "atten": 0,
     "swap": 1
   },
-  "currently_flashed_target": "touch-debug",
-  "latest_hardware_rebuild_note": "Label-only ADC 2.5 dB spelling and explicit swap=true rebuilt after hardware acceptance; on the tested base_swap=false profile both swaps are equivalent."
+  "currently_flashed_target": "cyd",
+  "latest_hardware_rebuild_note": "Label-only ADC 2.5 dB spelling and explicit swap=true rebuilt after hardware acceptance; on the tested base_swap=false profile both swaps are equivalent.",
+  "active_target_at_original_verification": "touch-debug",
+  "handoff_active_firmware_note": "At the 2026-12-07 handoff the last flashed target is the main cyd interpreter, firmware commit a76a716. Original diagnostic hashes/settings remain historical build snapshots, not current source fingerprints."
 }

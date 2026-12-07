@@ -1,0 +1,95 @@
+Energy table (kWh)
+12  15  18  14  16
+20  22  25  21  24
+8  9  10  11  12
+30  28  32  31  29
+Labs 1 and 4, all days
+12  15  18  14  16
+30  28  32  31  29
+50  100  150  200  250  300  350  400  450  500
+Lab 01 OK
+PASS data/lab01_matrices.m
+Size / column mean / row mean
+3  5
+46.3333  53  57.3333  49.6667  46
+55.8
+41
+54.6
+Column maxima / sorted values
+55  59  65  56  51
+36  42  47  41  39
+48  58  60  52  48
+55  59  65  56  51
+-4  4
+-3  3
+Resistor powers
+0.81  0.368182  0.245455
+Lab 02 OK
+PASS data/lab02_statistics.m
+Lab 03 OK
+PASS data/lab03_plotting.m
+Z (ohm)
+100-0.83012i
+Current = 1.2000 A, phase = 0.48 deg
+Power factor = 1.0000
+Lab 04 OK
+PASS data/lab04_complex.m
+Power = 0.54 W
+Resistor overloaded
+Lab 05 OK
+PASS data/lab05_decisions.m
+Resistor powers
+0.81  0.405  0.27  0.2025  0.162
+First sum above 100: N=14 S=105
+Lab 06 OK
+PASS data/lab06_loops.m
+Vol
+VOLTAGE
+65  66  67
+ABC
+Load current = 0.35 A
+01011101
+0  1  0  1  1  1  0  1
+5D
+Lab 07 OK
+PASS data/lab07_text_bits.m
+Mesh currents (A)
+1.26316
+0.315789
+Roots of x^2-5x+6
+3
+2
+(((8+(12*x))+(6*(x^2)))+(x^3))
+(3+x)
+Symbolic system solutions
+4
+-3
+3
+-4
+2.77778  4.6875  5
+Lab 08 OK
+PASS data/lab08_systems.m
+Integrated current = 1.9955 C
+Derivative
+((-4*x)+(4*(x^3)))
+Lab 09 OK
+PASS data/lab09_calculus.m
+SNR = 16.48 dB
+Lab 10 OK
+PASS data/lab10_signals.m
+Symbolic and anonymous function tests OK
+PASS tests/symbolic.m
+PASS tests/plotting.m
+Manual helper functions OK
+PASS tests/manual_helpers.m
+ALL TESTS PASSED
+ROBUSTNESS PASSED: bounds, control flow, complex solves, functions, plots, 3000 malformed inputs
+TOUCH SETTLING TESTS PASSED: 50 ms boundary, short/held presses, invalid samples, debounce and timer wrap
+DEVICE TESTS PASSED: rotation, mirrored/swapped calibration, jitter, corrupt settings, pin conflicts, brightness, LED phases
+UPGRADE TESTS PASSED: editor history/selection, plot transforms, source locations, reference FFT, scaled solves, analytic step responses, all 10 guides at min/default/max
+RECOVERY TESTS PASSED: caller variables, function handles and call depth survive binding failures; parameter workspaces remain bounded
+void output
+INTERPRETER EDGE SCRIPT PASSED
+INTERPRETER ROUND TWO SCRIPT PASSED
+1
+INTERPRETER REVIEW PASSED: literals, nested indexing, answer values, closures, empty reductions, statistical normalization, large finite ranges, 125 power chains and 100 randomized assignments
