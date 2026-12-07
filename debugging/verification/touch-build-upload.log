@@ -32,8 +32,8 @@ Linking .pio/build/touch-debug/firmware.elf
 Retrieving maximum program size .pio/build/touch-debug/firmware.elf
 Checking size .pio/build/touch-debug/firmware.elf
 Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
-RAM:   [=         ]   6.9% (used 22636 bytes from 327680 bytes)
-Flash: [==        ]  16.4% (used 322373 bytes from 1966080 bytes)
+RAM:   [=         ]   6.9% (used 22664 bytes from 327680 bytes)
+Flash: [==        ]  16.5% (used 325141 bytes from 1966080 bytes)
 Building .pio/build/touch-debug/firmware.bin with action:
   "$PYTHONEXE" "$OBJCOPY" --chip esp32 elf2image --flash_mode ${__get_board_flash_mode(__env__)} --flash_freq ${__get_board_f_image(__env__)} --flash_size 4MB --elf-sha256-offset 0xb0 -o $TARGET $SOURCES
 Building .pio/build/touch-debug/firmware.bin
@@ -49,7 +49,7 @@ Using manually specified: /dev/ttyUSB0
 Uploading .pio/build/touch-debug/firmware.bin
 esptool.py v4.5.1
 Serial port /dev/ttyUSB0
-Connecting....
+Connecting......
 Chip is ESP32-D0WD-V3 (revision v3.1)
 Features: WiFi, BT, Dual Core, 240MHz, VRef calibration in efuse, Coding Scheme None
 Crystal is 40MHz
@@ -63,40 +63,40 @@ Configuring flash size...
 Flash will be erased from 0x00001000 to 0x00005fff...
 Flash will be erased from 0x00008000 to 0x00008fff...
 Flash will be erased from 0x0000e000 to 0x0000ffff...
-Flash will be erased from 0x00010000 to 0x0005efff...
+Flash will be erased from 0x00010000 to 0x0005ffff...
 Compressed 17536 bytes to 12202...
 Writing at 0x00001000... (100 %)
-Wrote 17536 bytes (12202 compressed) at 0x00001000 in 0.5 seconds (effective 260.5 kbit/s)...
+Wrote 17536 bytes (12202 compressed) at 0x00001000 in 0.5 seconds (effective 260.1 kbit/s)...
 Hash of data verified.
 Compressed 3072 bytes to 129...
 Writing at 0x00008000... (100 %)
-Wrote 3072 bytes (129 compressed) at 0x00008000 in 0.1 seconds (effective 476.3 kbit/s)...
+Wrote 3072 bytes (129 compressed) at 0x00008000 in 0.0 seconds (effective 500.1 kbit/s)...
 Hash of data verified.
 Compressed 8192 bytes to 47...
 Writing at 0x0000e000... (100 %)
-Wrote 8192 bytes (47 compressed) at 0x0000e000 in 0.1 seconds (effective 642.3 kbit/s)...
+Wrote 8192 bytes (47 compressed) at 0x0000e000 in 0.1 seconds (effective 640.9 kbit/s)...
 Hash of data verified.
-Compressed 322736 bytes to 180818...
+Compressed 325504 bytes to 182768...
 Writing at 0x00010000... (8 %)
-Writing at 0x0001b352... (16 %)
-Writing at 0x00028338... (25 %)
-Writing at 0x0002d91d... (33 %)
-Writing at 0x00032fac... (41 %)
-Writing at 0x0003872b... (50 %)
-Writing at 0x0003dd1c... (58 %)
-Writing at 0x000432ea... (66 %)
-Writing at 0x000485bf... (75 %)
-Writing at 0x0004e8fa... (83 %)
-Writing at 0x00058d91... (91 %)
-Writing at 0x0005e945... (100 %)
-Wrote 322736 bytes (180818 compressed) at 0x00010000 in 4.5 seconds (effective 578.3 kbit/s)...
+Writing at 0x0001b37b... (16 %)
+Writing at 0x000283f6... (25 %)
+Writing at 0x0002d9dd... (33 %)
+Writing at 0x000330bf... (41 %)
+Writing at 0x00038646... (50 %)
+Writing at 0x0003de29... (58 %)
+Writing at 0x00043433... (66 %)
+Writing at 0x00048692... (75 %)
+Writing at 0x0004e250... (83 %)
+Writing at 0x00057e34... (91 %)
+Writing at 0x0005e8cc... (100 %)
+Wrote 325504 bytes (182768 compressed) at 0x00010000 in 4.5 seconds (effective 573.1 kbit/s)...
 Hash of data verified.
 
 Leaving...
 Hard resetting via RTS pin...
-========================= [SUCCESS] Took 10.21 seconds =========================
+========================= [SUCCESS] Took 10.82 seconds =========================
 
 Environment    Status    Duration
 -------------  --------  ------------
-touch-debug    SUCCESS   00:00:10.208
-========================= 1 succeeded in 00:00:10.208 =========================
+touch-debug    SUCCESS   00:00:10.821
+========================= 1 succeeded in 00:00:10.821 =========================

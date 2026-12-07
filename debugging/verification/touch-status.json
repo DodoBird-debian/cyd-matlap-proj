@@ -5,13 +5,16 @@
   "z": 0,
   "px": -1,
   "py": -1,
-  "have": 0,
-  "min_x": -1,
-  "max_x": -1,
-  "min_y": -1,
-  "max_y": -1,
+  "have": 1,
+  "min_x": 281,
+  "max_x": 3844,
+  "min_y": 570,
+  "max_y": 3769,
   "points": 0,
   "strokes": 0,
   "dirty": 0,
-  "heap": 347384
+  "heap": 347360,
+  "target": 0,
+  "dx": 0,
+  "dy": 0
 }

@@ -8,6 +8,7 @@
 
 #include "../../include/DeviceConfig.h"
 #include "DeviceSupport.h"
+#include "TouchAccuracy.h"
 
 TFT_eSPI tft;
 XPT2046_Touchscreen touch(33, 36);
@@ -18,6 +19,7 @@ bool streaming = false, overflow = false;
 int minX = 4095, maxX = 0, minY = 4095, maxY = 0;
 int rawX = -1, rawY = -1, pressure = 0, pixelX = -1, pixelY = -1;
 int previousX = -1, previousY = -1;
+int accuracyTarget = -1, errorX = 0, errorY = 0;
 uint32_t points = 0, strokes = 0, lastPoint = 0, lastSave = 0, lastHud = 0, lastPrint = 0;
 String line;
 constexpr uint16_t Colors[] = {TFT_CYAN, TFT_GREEN, TFT_YELLOW, TFT_MAGENTA, TFT_WHITE};
@@ -75,28 +77,53 @@ void hud() {
             (dirty ? "  SAVING" : "  SAVED"));
   tft.drawFastHLine(0, 64, 320, 0x4208);
 }
+void targets() {
+  for (int i = 0; i < 9; ++i) {
+    auto target = touchtest::Targets[i];
+    uint16_t color = i == accuracyTarget ? TFT_YELLOW : 0x7BEF;
+    tft.drawCircle(target.x, target.y, 7, color);
+    tft.drawFastHLine(target.x - 10, target.y, 21, color);
+    tft.drawFastVLine(target.x, target.y - 10, 21, color);
+    label(target.x + 10, target.y - 10, String(i + 1), 1, color);
+  }
+}
+void accuracy() {
+  tft.fillRect(0, 230, 320, 10, TFT_BLACK);
+  if (accuracyTarget < 0)
+    label(5, 231, "Tap targets 1..9 to check accuracy.", 1, TFT_GREEN);
+  else {
+    float error = std::sqrt(float(errorX * errorX + errorY * errorY));
+    label(5, 231,
+          "T" + String(accuracyTarget + 1) + " dx=" + String(errorX) + " dy=" + String(errorY) +
+              " error=" + String(error, 1) + "px",
+          1, TFT_YELLOW);
+  }
+}
 void clearInk() {
   tft.fillScreen(TFT_BLACK);
   for (int x = 16; x < 320; x += 32)
     for (int y = 80; y < 224; y += 32) tft.drawPixel(x, y, 0x4208);
-  label(5, 231, "Draw to edges. Serial: CLEAR / SAVE", 1, TFT_GREEN);
+  accuracyTarget = -1;
+  down = false;
+  targets();
+  accuracy();
   previousX = previousY = -1;
   hud();
 }
 void status() {
   Serial.printf(
       "TOUCHSTAT swap=%d raw_x=%d raw_y=%d z=%d px=%d py=%d "
-      "have=%d min_x=%d max_x=%d min_y=%d max_y=%d points=%u strokes=%u dirty=%d heap=%u\n",
+      "have=%d min_x=%d max_x=%d min_y=%d max_y=%d points=%u strokes=%u dirty=%d heap=%u "
+      "target=%d dx=%d dy=%d\n",
       swapXY, rawX, rawY, pressure, pixelX, pixelY, haveLimits, haveLimits ? minX : -1,
       haveLimits ? maxX : -1, haveLimits ? minY : -1, haveLimits ? maxY : -1, unsigned(points),
-      unsigned(strokes), dirty, ESP.getFreeHeap());
+      unsigned(strokes), dirty, ESP.getFreeHeap(), accuracyTarget + 1, errorX, errorY);
 }
 void point(int x, int y, int z, bool measured) {
   if (x < 0 || x > 4095 || y < 0 || y > 4095 || z < 400 || z > 8190)
     return;
   device::Point mapped;
-  auto calibration = display.calibration;
-  calibration.swapAxes = swapXY;
+  auto calibration = touchtest::calibration(swapXY, display.calibration.referenceRotation);
   if (!device::mapTouch(calibration, display.screenRotation, x, y, mapped))
     return;
   rawX = x;
@@ -105,6 +132,13 @@ void point(int x, int y, int z, bool measured) {
   pixelX = mapped.x;
   pixelY = mapped.y;
   if (measured) {
+    if (!down || accuracyTarget < 0) {
+      accuracyTarget = touchtest::nearest(pixelX, pixelY);
+      targets();
+    }
+    errorX = pixelX - touchtest::Targets[accuracyTarget].x;
+    errorY = pixelY - touchtest::Targets[accuracyTarget].y;
+    accuracy();
     if (!haveLimits || x < minX || x > maxX || y < minY || y > maxY) {
       minX = std::min(minX, x);
       maxX = std::max(maxX, x);
@@ -251,10 +285,10 @@ void setup() {
   if (ready)
     loadRecord(prefs.getULong64("limits", 0));
   clearInk();
-  Serial.printf("CONFIG screen=%d ref=%d x0=%d x1=%d y0=%d y1=%d base_swap=%d touch_rotation=%d\n",
-                display.screenRotation, display.calibration.referenceRotation,
-                display.calibration.x0, display.calibration.x1, display.calibration.y0,
-                display.calibration.y1, display.calibration.swapAxes, config::TouchRotation);
+  Serial.printf(
+      "CONFIG screen=%d ref=%d raw_x0=%d raw_x1=%d raw_y0=%d raw_y1=%d touch_rotation=%d\n",
+      display.screenRotation, display.calibration.referenceRotation, touchtest::RawXMin,
+      touchtest::RawXMax, touchtest::RawYMin, touchtest::RawYMax, config::TouchRotation);
   Serial.println("CYD TOUCH TRACE READY; HELP for commands.");
   status();
 }

@@ -8,185 +8,227 @@ load:0x3fff0030,len:1184
 load:0x40078000,len:13232
 load:0x40080400,len:3028
 entry 0x400805e4
-E (171) esp_core_dump_flash: No core �ff�partition found!
-E (171) esp_core_dump_flash: No core dump partition found!
-CONFIG screen=3 ref=1 x0=200 x1=3800 y0=200 y1=3800 base_swap=0 touch_rotation=1
+E (172) esp_core_dump_flash: No core �f��partition found!
+E (172) esp_core_dump_flash: No core dump partition found!
+CONFIG screen=3 ref=1 raw_x0=280 raw_x1=3850 raw_y0=570 raw_y1=3770 touch_rotation=1
 CYD TOUCH TRACE READY; HELP for commands.
-TOUCHSTAT swap=1 raw_x=-1 raw_y=-1 z=0 px=-1 py=-1 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=1 raw_x=-1 raw_y=-1 z=0 px=-1 py=-1 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
 > STATUS
-TOUCHSTAT swap=1 raw_x=-1 raw_y=-1 z=0 px=-1 py=-1 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=1 raw_x=-1 raw_y=-1 z=0 px=-1 py=-1 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
 > SWAP ON
 SWAP OK
-TOUCHSTAT swap=1 raw_x=-1 raw_y=-1 z=0 px=-1 py=-1 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=1 raw_x=-1 raw_y=-1 z=0 px=-1 py=-1 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
 > SWAP ON
 SWAP OK
-TOUCHSTAT swap=1 raw_x=-1 raw_y=-1 z=0 px=-1 py=-1 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=1 raw_x=-1 raw_y=-1 z=0 px=-1 py=-1 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
 > STATUS
-TOUCHSTAT swap=1 raw_x=-1 raw_y=-1 z=0 px=-1 py=-1 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=1 raw_x=-1 raw_y=-1 z=0 px=-1 py=-1 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
-> DOT 200 3800
+> DOT 280 570
 DOT OK (synthetic; lifetime limits unchanged)
-TOUCHSTAT swap=1 raw_x=200 raw_y=3800 z=600 px=0 py=239 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=1 raw_x=280 raw_y=570 z=600 px=319 py=239 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
 > STATUS
-TOUCHSTAT swap=1 raw_x=200 raw_y=3800 z=600 px=0 py=239 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=1 raw_x=280 raw_y=570 z=600 px=319 py=239 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
-> DOT 3800 200
+> DOT 3850 3770
 DOT OK (synthetic; lifetime limits unchanged)
-TOUCHSTAT swap=1 raw_x=3800 raw_y=200 z=600 px=319 py=0 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=1 raw_x=3850 raw_y=3770 z=600 px=0 py=0 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
 > STATUS
-TOUCHSTAT swap=1 raw_x=3800 raw_y=200 z=600 px=319 py=0 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=1 raw_x=3850 raw_y=3770 z=600 px=0 py=0 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
+
+> DOT 280 3770
+DOT OK (synthetic; lifetime limits unchanged)
+TOUCHSTAT swap=1 raw_x=280 raw_y=3770 z=600 px=0 py=239 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
+
+> STATUS
+TOUCHSTAT swap=1 raw_x=280 raw_y=3770 z=600 px=0 py=239 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
+
+> DOT 3850 570
+DOT OK (synthetic; lifetime limits unchanged)
+TOUCHSTAT swap=1 raw_x=3850 raw_y=570 z=600 px=319 py=0 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
+
+> STATUS
+TOUCHSTAT swap=1 raw_x=3850 raw_y=570 z=600 px=319 py=0 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
 > DOT 0 0
 DOT OK (synthetic; lifetime limits unchanged)
-TOUCHSTAT swap=1 raw_x=0 raw_y=0 z=600 px=319 py=239 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=1 raw_x=0 raw_y=0 z=600 px=319 py=239 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
 > STATUS
-TOUCHSTAT swap=1 raw_x=0 raw_y=0 z=600 px=319 py=239 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=1 raw_x=0 raw_y=0 z=600 px=319 py=239 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
 > DOT 4095 4095
 DOT OK (synthetic; lifetime limits unchanged)
-TOUCHSTAT swap=1 raw_x=4095 raw_y=4095 z=600 px=0 py=0 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=1 raw_x=4095 raw_y=4095 z=600 px=0 py=0 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
 > STATUS
-TOUCHSTAT swap=1 raw_x=4095 raw_y=4095 z=600 px=0 py=0 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=1 raw_x=4095 raw_y=4095 z=600 px=0 py=0 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
 > DOT 2000 2000
 DOT OK (synthetic; lifetime limits unchanged)
-TOUCHSTAT swap=1 raw_x=2000 raw_y=2000 z=600 px=159 py=119 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=1 raw_x=2000 raw_y=2000 z=600 px=176 py=124 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
 > SWAP OFF
 SWAP OK
-TOUCHSTAT swap=0 raw_x=2000 raw_y=2000 z=600 px=159 py=119 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=0 raw_x=2000 raw_y=2000 z=600 px=176 py=124 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
 > STATUS
-TOUCHSTAT swap=0 raw_x=2000 raw_y=2000 z=600 px=159 py=119 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=0 raw_x=2000 raw_y=2000 z=600 px=176 py=124 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
-> DOT 200 3800
+> DOT 280 570
 DOT OK (synthetic; lifetime limits unchanged)
-TOUCHSTAT swap=0 raw_x=200 raw_y=3800 z=600 px=319 py=0 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=0 raw_x=280 raw_y=570 z=600 px=319 py=239 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
 > STATUS
-TOUCHSTAT swap=0 raw_x=200 raw_y=3800 z=600 px=319 py=0 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=0 raw_x=280 raw_y=570 z=600 px=319 py=239 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
-> DOT 3800 200
+> DOT 3850 3770
 DOT OK (synthetic; lifetime limits unchanged)
-TOUCHSTAT swap=0 raw_x=3800 raw_y=200 z=600 px=0 py=239 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=0 raw_x=3850 raw_y=3770 z=600 px=0 py=0 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
 > STATUS
-TOUCHSTAT swap=0 raw_x=3800 raw_y=200 z=600 px=0 py=239 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=0 raw_x=3850 raw_y=3770 z=600 px=0 py=0 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
+
+> DOT 280 3770
+DOT OK (synthetic; lifetime limits unchanged)
+TOUCHSTAT swap=0 raw_x=280 raw_y=3770 z=600 px=319 py=0 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
+
+> STATUS
+TOUCHSTAT swap=0 raw_x=280 raw_y=3770 z=600 px=319 py=0 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
+
+> DOT 3850 570
+DOT OK (synthetic; lifetime limits unchanged)
+TOUCHSTAT swap=0 raw_x=3850 raw_y=570 z=600 px=0 py=239 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
+
+> STATUS
+TOUCHSTAT swap=0 raw_x=3850 raw_y=570 z=600 px=0 py=239 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
 > DOT 0 0
 DOT OK (synthetic; lifetime limits unchanged)
-TOUCHSTAT swap=0 raw_x=0 raw_y=0 z=600 px=319 py=239 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=0 raw_x=0 raw_y=0 z=600 px=319 py=239 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
 > STATUS
-TOUCHSTAT swap=0 raw_x=0 raw_y=0 z=600 px=319 py=239 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=0 raw_x=0 raw_y=0 z=600 px=319 py=239 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
 > DOT 4095 4095
 DOT OK (synthetic; lifetime limits unchanged)
-TOUCHSTAT swap=0 raw_x=4095 raw_y=4095 z=600 px=0 py=0 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=0 raw_x=4095 raw_y=4095 z=600 px=0 py=0 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
 > STATUS
-TOUCHSTAT swap=0 raw_x=4095 raw_y=4095 z=600 px=0 py=0 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=0 raw_x=4095 raw_y=4095 z=600 px=0 py=0 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
 > DOT 2000 2000
 DOT OK (synthetic; lifetime limits unchanged)
-TOUCHSTAT swap=0 raw_x=2000 raw_y=2000 z=600 px=159 py=119 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=0 raw_x=2000 raw_y=2000 z=600 px=165 py=132 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
 > SWAP ON
 SWAP OK
-TOUCHSTAT swap=1 raw_x=2000 raw_y=2000 z=600 px=159 py=119 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=1 raw_x=2000 raw_y=2000 z=600 px=165 py=132 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
 > STATUS
-TOUCHSTAT swap=1 raw_x=2000 raw_y=2000 z=600 px=159 py=119 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=1 raw_x=2000 raw_y=2000 z=600 px=165 py=132 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
-> DOT 200 3800
+> DOT 280 570
 DOT OK (synthetic; lifetime limits unchanged)
-TOUCHSTAT swap=1 raw_x=200 raw_y=3800 z=600 px=0 py=239 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=1 raw_x=280 raw_y=570 z=600 px=319 py=239 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
 > STATUS
-TOUCHSTAT swap=1 raw_x=200 raw_y=3800 z=600 px=0 py=239 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=1 raw_x=280 raw_y=570 z=600 px=319 py=239 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
-> DOT 3800 200
+> DOT 3850 3770
 DOT OK (synthetic; lifetime limits unchanged)
-TOUCHSTAT swap=1 raw_x=3800 raw_y=200 z=600 px=319 py=0 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=1 raw_x=3850 raw_y=3770 z=600 px=0 py=0 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
 > STATUS
-TOUCHSTAT swap=1 raw_x=3800 raw_y=200 z=600 px=319 py=0 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=1 raw_x=3850 raw_y=3770 z=600 px=0 py=0 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
+
+> DOT 280 3770
+DOT OK (synthetic; lifetime limits unchanged)
+TOUCHSTAT swap=1 raw_x=280 raw_y=3770 z=600 px=0 py=239 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
+
+> STATUS
+TOUCHSTAT swap=1 raw_x=280 raw_y=3770 z=600 px=0 py=239 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
+
+> DOT 3850 570
+DOT OK (synthetic; lifetime limits unchanged)
+TOUCHSTAT swap=1 raw_x=3850 raw_y=570 z=600 px=319 py=0 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
+
+> STATUS
+TOUCHSTAT swap=1 raw_x=3850 raw_y=570 z=600 px=319 py=0 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
 > DOT 0 0
 DOT OK (synthetic; lifetime limits unchanged)
-TOUCHSTAT swap=1 raw_x=0 raw_y=0 z=600 px=319 py=239 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=1 raw_x=0 raw_y=0 z=600 px=319 py=239 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
 > STATUS
-TOUCHSTAT swap=1 raw_x=0 raw_y=0 z=600 px=319 py=239 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=1 raw_x=0 raw_y=0 z=600 px=319 py=239 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
 > DOT 4095 4095
 DOT OK (synthetic; lifetime limits unchanged)
-TOUCHSTAT swap=1 raw_x=4095 raw_y=4095 z=600 px=0 py=0 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=1 raw_x=4095 raw_y=4095 z=600 px=0 py=0 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
 > STATUS
-TOUCHSTAT swap=1 raw_x=4095 raw_y=4095 z=600 px=0 py=0 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=1 raw_x=4095 raw_y=4095 z=600 px=0 py=0 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
 > DOT 2000 2000
 DOT OK (synthetic; lifetime limits unchanged)
-TOUCHSTAT swap=1 raw_x=2000 raw_y=2000 z=600 px=159 py=119 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=1 raw_x=2000 raw_y=2000 z=600 px=176 py=124 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=11 strokes=1 dirty=0 heap=347360 target=3 dx=-2 dy=-1
 
 > DOT -1 100
 ERROR invalid command
 
 > STATUS
-TOUCHSTAT swap=1 raw_x=2000 raw_y=2000 z=600 px=159 py=119 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=1 raw_x=2553 raw_y=783 z=1403 px=298 py=87 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=32 strokes=1 dirty=0 heap=347360 target=3 dx=-1 dy=3
 
 > DOT 4096 100
 ERROR invalid command
 
 > STATUS
-TOUCHSTAT swap=1 raw_x=2000 raw_y=2000 z=600 px=159 py=119 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=1 raw_x=2551 raw_y=783 z=1401 px=298 py=87 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=54 strokes=1 dirty=0 heap=347360 target=3 dx=-1 dy=3
 
 > DOT 10 20 junk
 ERROR invalid command
 
 > STATUS
-TOUCHSTAT swap=1 raw_x=2000 raw_y=2000 z=600 px=159 py=119 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=1 raw_x=2551 raw_y=781 z=1407 px=298 py=87 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=77 strokes=1 dirty=0 heap=347360 target=3 dx=-1 dy=3
 
 > DOT 999999999999999999999 1
 ERROR invalid command
 
 > STATUS
-TOUCHSTAT swap=1 raw_x=2000 raw_y=2000 z=600 px=159 py=119 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347336
+TOUCHSTAT swap=1 raw_x=2572 raw_y=790 z=1392 px=297 py=86 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=99 strokes=1 dirty=0 heap=347312 target=3 dx=-2 dy=2
 
 > XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 ERROR command too long
 
 > STATUS
-TOUCHSTAT swap=1 raw_x=2000 raw_y=2000 z=600 px=159 py=119 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347256
+TOUCHSTAT swap=1 raw_x=2553 raw_y=802 z=1352 px=296 py=87 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=123 strokes=1 dirty=0 heap=347232 target=3 dx=-3 dy=3
 
 > DOT 2000 2000
 DOT OK (synthetic; lifetime limits unchanged)
-TOUCHSTAT swap=1 raw_x=2000 raw_y=2000 z=600 px=159 py=119 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347256
+TOUCHSTAT swap=1 raw_x=2000 raw_y=2000 z=600 px=176 py=124 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=134 strokes=1 dirty=0 heap=347232 target=3 dx=-5 dy=5
 
 > STATUS
-TOUCHSTAT swap=1 raw_x=2000 raw_y=2000 z=600 px=159 py=119 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347256
+TOUCHSTAT swap=1 raw_x=2522 raw_y=821 z=1384 px=294 py=89 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=143 strokes=1 dirty=0 heap=347232 target=3 dx=-5 dy=5
 
 > STATUS
-TOUCHSTAT swap=1 raw_x=2000 raw_y=2000 z=600 px=159 py=119 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347256
+TOUCHSTAT swap=1 raw_x=2625 raw_y=807 z=1386 px=295 py=82 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=169 strokes=1 dirty=0 heap=347232 target=3 dx=-4 dy=-2
 
 > CLEAR
 CLEAR OK; lifetime limits retained
 
 > STATUS
-TOUCHSTAT swap=1 raw_x=2000 raw_y=2000 z=600 px=159 py=119 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347256
+TOUCHSTAT swap=1 raw_x=2625 raw_y=807 z=1386 px=295 py=82 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=169 strokes=1 dirty=0 heap=347232 target=0 dx=-4 dy=-2
 
 > SAVE
 SAVE OK
-TOUCHSTAT swap=1 raw_x=2000 raw_y=2000 z=600 px=159 py=119 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347256
+TOUCHSTAT swap=1 raw_x=2625 raw_y=807 z=1386 px=295 py=82 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=169 strokes=1 dirty=0 heap=347232 target=0 dx=-4 dy=-2
 
 ets Jul 29 2019 12:21:46
 
@@ -198,13 +240,13 @@ load:0x3fff0030,len:1184
 load:0x40078000,len:13232
 load:0x40080400,len:3028
 entry 0x400805e4
-E (171) esp_core_dump_flash: No core �ff�partition found!
-E (171) esp_core_dump_flash: No core dump partition found!
-CONFIG screen=3 ref=1 x0=200 x1=3800 y0=200 y1=3800 base_swap=0 touch_rotation=1
+E (172) esp_core_dump_flash: No core �f��partition found!
+E (172) esp_core_dump_flash: No core dump partition found!
+CONFIG screen=3 ref=1 raw_x0=280 raw_x1=3850 raw_y0=570 raw_y1=3770 touch_rotation=1
 CYD TOUCH TRACE READY; HELP for commands.
-TOUCHSTAT swap=1 raw_x=-1 raw_y=-1 z=0 px=-1 py=-1 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=1 raw_x=-1 raw_y=-1 z=0 px=-1 py=-1 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
 > STATUS
-TOUCHSTAT swap=1 raw_x=-1 raw_y=-1 z=0 px=-1 py=-1 have=0 min_x=-1 max_x=-1 min_y=-1 max_y=-1 points=0 strokes=0 dirty=0 heap=347384
+TOUCHSTAT swap=1 raw_x=-1 raw_y=-1 z=0 px=-1 py=-1 have=1 min_x=281 max_x=3844 min_y=570 max_y=3769 points=0 strokes=0 dirty=0 heap=347360 target=0 dx=0 dy=0
 
 TOUCH DEBUG VERIFIED: swapped/unswapped mapping, raw boundary clipping, synthetic DOT isolation, LCD pixel readback, clear retains limits, save/readback and reboot, no physical touches injected

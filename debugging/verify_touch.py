@@ -7,7 +7,7 @@ sys.path.insert(0,str(root/'tools'))
 from board import Board
 out=root/'debugging/verification';logs=[];b=Board();logs.append(b.boot)
 assert 'CYD TOUCH TRACE READY' in b.boot,b.boot
-config=dict((key,int(value)) for key,value in re.findall(r'(screen|ref|x0|x1|y0|y1|base_swap|touch_rotation)=(-?\d+)',b.boot))
+config=dict((key,int(value)) for key,value in re.findall(r'(screen|ref|raw_x0|raw_x1|raw_y0|raw_y1|touch_rotation)=(-?\d+)',b.boot))
 def cmd(value,marker=None):
  result=b.command(value,marker,15);logs.append('> '+value+'\n'+result)
  assert not any(t in result for t in ['Guru Meditation','Stack smashing','Brownout','abort() was called']),result
@@ -21,9 +21,11 @@ def parse(result):
  return fields
 def state():return parse(cmd('STATUS','TOUCHSTAT swap='))
 def expected(x,y,swap):
+ x=(x-config['raw_x0'])/(config['raw_x1']-config['raw_x0'])
+ y=(y-config['raw_y0'])/(config['raw_y1']-config['raw_y0'])
  if swap:x,y=y,x
- x=max(0,min(319,math.floor((x-config['x0'])*319/(config['x1']-config['x0'])+.5)))
- y=max(0,min(239,math.floor((y-config['y0'])*239/(config['y1']-config['y0'])+.5)))
+ x=max(0,min(319,math.floor(x*319+.5)))
+ y=max(0,min(239,math.floor(y*239+.5)))
  if config['screen']!=config['ref']:x,y=319-x,239-y
  return x,y
 def retained(before,after):
@@ -35,7 +37,7 @@ try:
  initial=state();cmd('SWAP ON','SWAP OK')
  for swap in [1,0,1]:
   cmd('SWAP '+('ON' if swap else 'OFF'),'SWAP OK')
-  for x,y in [(200,3800),(3800,200),(0,0),(4095,4095),(2000,2000)]:
+  for x,y in [(280,570),(3850,3770),(280,3770),(3850,570),(0,0),(4095,4095),(2000,2000)]:
    before=state();after=parse(cmd(f'DOT {x} {y}','DOT OK'))
    assert (after['px'],after['py'])==expected(x,y,swap),after
    retained(before,after)
