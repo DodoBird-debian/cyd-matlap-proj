@@ -1,5 +1,7 @@
 # Hardware verification
 
+Touch update (2026-12-07): physical presses now wait 50 ms before reading a fresh coordinate. [Timing/device tests](device-tests.log) cover settling boundaries, release, held contacts, invalid samples and timer wrap; the [board check](touch-settle.log) confirms the interpreter is running with the current names/calibration and preserves the editor. Physical first-touch stability remains for the user to confirm.
+
 Latest application update (2026-12-07): restored the interpreter with four student names and the confirmed swapped touch ranges (raw X 280–3850, Y 570–3770). The [return check](interpreter-return.log) verifies the four-name splash, active calibration, all ten built-in labs, and preservation of the current editor buffer. The exported binaries and source fingerprints are current; the broader regression evidence below is from the earlier review.
 
 Verified 2026-11-29T17:54:32.703270+03:00 (Asia/Baghdad).

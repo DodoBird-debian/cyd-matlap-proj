@@ -7,6 +7,34 @@
 #include "PlotMath.h"
 using namespace device;
 int main() {
+  // A tap uses a fresh coordinate only after 50 ms of uninterrupted contact.
+  TouchPress press;
+  assert(!press.ready(true, 1000));
+  assert(!press.ready(true, 1049));
+  assert(press.ready(true, 1050));
+  press.accept(1050);
+  assert(!press.ready(true, 1100));  // Held contacts never register twice.
+  assert(!press.ready(false, 1101));
+  assert(!press.ready(true, 1110));
+  assert(!press.ready(true, 1160));  // Prior 120 ms debounce remains in effect.
+  assert(press.ready(true, 1170));
+  press.accept(1170);
+  assert(!press.ready(false, 1200));
+  assert(!press.ready(true, 1300));
+  assert(!press.ready(false, 1349));  // Short touches are discarded.
+  assert(!press.ready(true, 1400));
+  assert(!press.ready(true, 1449));
+  assert(press.ready(true, 1450));
+  press.reject();  // Invalid final sample starts a new window.
+  assert(!press.ready(true, 1451));
+  assert(!press.ready(true, 1500));
+  assert(press.ready(true, 1501));
+  TouchPress wrapped;
+  assert(!wrapped.ready(true, UINT32_MAX - 20));
+  assert(!wrapped.ready(true, 28));
+  assert(wrapped.ready(true, 29));  // Settling arithmetic survives millis wrap.
+  std::cout << "TOUCH SETTLING TESTS PASSED: 50 ms boundary, short/held presses, invalid samples, "
+               "debounce and timer wrap\n";
   Calibration c;
   Point p;
   assert(c.valid());

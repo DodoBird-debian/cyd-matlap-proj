@@ -1,3 +1,3 @@
-READY heap=299692 min_heap=238360 stack=13184 file=lab03_plotting.m view=0 bytes=361 fs=1 scroll=0 dirty=0 input=0
+READY heap=302236 min_heap=292180 stack=23968 file=lab03_plotting.m view=0 bytes=376 fs=1 scroll=0 dirty=0 input=0
 
-DEVICE rotation=3 touch_rotation=1 cal=570,3770,280,3850 swap=1 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002
+DEVICE rotation=3 touch_rotation=1 cal=570,3770,280,3850 swap=1 reference=1 phase=ready rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002

@@ -50,8 +50,8 @@ bool symbols = false, shift = false, dirty = false, fsReady = false, running = f
 size_t cursor = 0;
 int topLine = 0, hscroll = 0, consoleScroll = 0, filePage = 0;
 bool showConsole = false;
-uint32_t editedAt = 0, lastTouch = 0;
-bool touchDown = false;
+uint32_t editedAt = 0;
+device::TouchPress touchPress;
 ui::Editor editState;
 ui::History commandHistory;
 ui::PlotTools plotTools;
@@ -1552,17 +1552,16 @@ void pollTouch() {
   if (digitalRead(36) == LOW)
     prepareTouch();
   bool down = digitalRead(36) == LOW && touch.touched();
-  if (!down) {
-    touchDown = false;
+  if (!touchPress.ready(down, millis()))
+    return;
+  // Get a fresh sample after the 50 ms settling window, never the first point.
+  prepareTouch();
+  TS_Point p = touch.getPoint();
+  if (p.z < 400 || p.z > 8190 || p.x < 0 || p.x > 4095 || p.y < 0 || p.y > 4095) {
+    touchPress.reject();
     return;
   }
-  if (touchDown || millis() - lastTouch < 120)
-    return;
-  TS_Point p = touch.getPoint();
-  if (p.z < 400)
-    return;
-  touchDown = true;
-  lastTouch = millis();
+  touchPress.accept(millis());
   handleRawTouch(p.x, p.y, p.z);
 }
 void executionTick() {
@@ -2269,7 +2268,7 @@ void setup() {
   }
   status = fsReady ? "Ready - MENU for 10 labs" : "LittleFS failed";
   setPhase(fsReady ? device::Phase::Ready : device::Phase::Error);
-  touchDown = digitalRead(36) == LOW;
+  touchPress.accepted = digitalRead(36) == LOW;
   draw();
   Serial.printf("\nMINIMAT READY heap=%u flash=%u LittleFS=%d labs=%d uptime=%u\n",
                 ESP.getFreeHeap(), ESP.getFlashChipSize(), fsReady, LAB_COUNT, millis());

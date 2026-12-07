@@ -1,27 +1,27 @@
 {
-  "verified_at": "2026-12-07T04:58:04.801264+03:00",
+  "verified_at": "2026-12-07T05:01:30.745763+03:00",
   "target": "ESP32-2432S024R profile; connected ESP32-D0WD-V3 revision 3.1, 4 MiB flash",
   "application": {
     "path": "output/firmware/minimat-cyd-2.4-app.bin",
-    "bytes": 847968,
-    "sha256": "e183a7c11cc965cac1b802fc26c368c87946b778aa6db70ff9faa96f4d2382e1",
+    "bytes": 848064,
+    "sha256": "3b32c0149c42847221d6d2533f6a6cd65e54399544315a66109645d9e25ca840",
     "flash_address": "0x10000"
   },
   "merged_image": {
     "path": "output/firmware/minimat-cyd-2.4-full.bin",
-    "bytes": 913504,
-    "sha256": "da919e74a2b82570b9faed68c267b3667c9db2139dcec8a7ea4c042164c056cd",
+    "bytes": 913600,
+    "sha256": "f949637d498d2e0418f28b3f478670e2883e9065808b821f75520b2458beed73",
     "flash_address": "0x0"
   },
   "source_sha256": {
     "platformio.ini": "be1a4777eb60f4a55265acfd2a50bb69050d1a8051ec16c864ec68e6b807bebb",
     "partitions.csv": "d7646ed2e14014c713ff841963924d0a368e4f6f767cf2c08afb353cdbc84ca0",
-    "src/main.cpp": "5722f06b0b7ce02ace2bcc6d35c736a3f7992664c7297f7b41deff9208dd03c0",
+    "src/main.cpp": "64e4b4ade5ee9af9e069418250702124cb7a164522c63dcb804d452be9020164",
     "lib/MiniMat/MiniMat.cpp": "bce31fe987f02e0f89c319bc1344ac68edca9e95fc397fc24195fa87f35cadd3",
     "lib/MiniMat/Symbolic.cpp": "d6978b74d12d599a6896af3d7344d4159540377fb018d6f9a5289b9047b16061",
     "lib/MiniMat/MiniMat.h": "3f0d88ab60f3c80bff34dd8ed790ef86b1a280bfe81597d85f6f153858b566b0",
     "lib/MiniMat/Symbolic.h": "04d2fc732a111d49ff4b6bb7c7ac248f2a8523d4b2edad72fbec5ecff5981bd2",
-    "lib/DeviceSupport/DeviceSupport.h": "10e23ef59d4fba9415ab4f5e7b08989d0e583205ded4343039a7a34e39763bda",
+    "lib/DeviceSupport/DeviceSupport.h": "04dd512a69e34f385b7983ae472a00b4c3cc66f8760b93a32b2d8a4fbb1f41cf",
     "lib/DeviceSupport/PlotMath.h": "345ce808af2d90df5cb0d2624d14435490f07ca5e6857c6620166887fa7b8c0b",
     "lib/UiSupport/UiSupport.h": "a67e7efeb0acd369fd4d0f27dbc1cbe6fc8d94eea06a0fa1d4e3de5add85defd",
     "include/BuiltinLabs.h": "5d53984e8feaea126b7564490cae8dad7275e79a3bddd9c2c59145fd55b952f9",
@@ -59,9 +59,9 @@
       "minimum_free_heap_bytes": 237840
     }
   ],
-  "final_status": "READY heap=299692 min_heap=238360 stack=13184 file=lab03_plotting.m view=0 bytes=361 fs=1 scroll=0 dirty=0 input=0",
-  "left_ready_status": "READY heap=299692 min_heap=238360 stack=13184 file=lab03_plotting.m view=0 bytes=361 fs=1 scroll=0 dirty=0 input=0",
-  "left_device_settings": "DEVICE rotation=3 touch_rotation=1 cal=570,3770,280,3850 swap=1 reference=1 phase=success rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002",
+  "final_status": "READY heap=302236 min_heap=292180 stack=23968 file=lab03_plotting.m view=0 bytes=376 fs=1 scroll=0 dirty=0 input=0",
+  "left_ready_status": "READY heap=302236 min_heap=292180 stack=23968 file=lab03_plotting.m view=0 bytes=376 fs=1 scroll=0 dirty=0 input=0",
+  "left_device_settings": "DEVICE rotation=3 touch_rotation=1 cal=570,3770,280,3850 swap=1 reference=1 phase=ready rgb=-1,-1,-1 active_low=0 led_enabled=0 ldr=-1 dark=4095 bright=0 auto=0 duty=180 adc=-1 pwm=180 inversion=1 theme=dark auto_active=0 ldr_mode=inverse gpio_outputs=0800ef84,00000002",
   "physical_stylus_tested": false,
   "rgb_pins_pending": true,
   "ldr_pin_pending": true,
@@ -75,11 +75,9 @@
   "boot_lab_provisioning_verified": true,
   "earlier_broad_verification_at": "2026-11-29T17:54:32.703270+03:00",
   "latest_validation_scope": [
-    "Four-name splash LCD readback and two-second boot timing",
-    "Confirmed calibrated/swapped touch settings on device",
-    "10/10 built-in lab suite on restored interpreter",
-    "Editor source retained across validation",
-    "Device unit suite under AddressSanitizer and UndefinedBehaviorSanitizer"
+    "50 ms threshold, short/held contacts, rejected samples, debounce and timer wrap under sanitizers",
+    "Device rotation/calibration/settings unit suite",
+    "Connected-board boot, four-name count, retained calibration, Serial REPL and unchanged editor buffer"
   ],
   "splash_names": [
     "Abbas Fadhil",
@@ -98,5 +96,9 @@
     ],
     "swap_xy": true,
     "screen_rotation": 3
-  }
+  },
+  "interpreter_return_verified_at": "2026-12-07T04:58:04.801264+03:00",
+  "touch_settle_ms": 50,
+  "touch_settle_boundary_tests_passed": true,
+  "physical_settling_stability_observed_remotely": false
 }

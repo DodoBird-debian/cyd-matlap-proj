@@ -1,1 +1,2 @@
+TOUCH SETTLING TESTS PASSED: 50 ms boundary, short/held presses, invalid samples, debounce and timer wrap
 DEVICE TESTS PASSED: rotation, mirrored/swapped calibration, jitter, corrupt settings, pin conflicts, brightness, LED phases

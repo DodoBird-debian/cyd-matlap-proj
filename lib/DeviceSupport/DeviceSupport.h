@@ -11,6 +11,34 @@ constexpr int Width = 320, Height = 240;
 constexpr bool landscape(int rotation) {
   return rotation == 1 || rotation == 3;
 }
+// Ignore the unstable start of a press without blocking Serial or the UI.
+// Coordinates are intentionally not stored here: read them only when ready().
+struct TouchPress {
+  bool pending = false, accepted = false, hasAccepted = false;
+  uint32_t started = 0, lastAccepted = 0;
+  bool ready(bool down, uint32_t now) {
+    if (!down) {
+      pending = accepted = false;
+      return false;
+    }
+    if (accepted)
+      return false;
+    if (!pending) {
+      pending = true;
+      started = now;
+      return false;
+    }
+    return uint32_t(now - started) >= 50 && (!hasAccepted || uint32_t(now - lastAccepted) >= 120);
+  }
+  void accept(uint32_t now) {
+    accepted = hasAccepted = true;
+    pending = false;
+    lastAccepted = now;
+  }
+  void reject() {
+    pending = false;
+  }
+};
 struct Point {
   int x = 0, y = 0;
 };
